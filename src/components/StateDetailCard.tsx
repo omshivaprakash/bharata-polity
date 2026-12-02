@@ -1,0 +1,310 @@
+import React from 'react';
+import { STATES_DATA, TOTALS, type DelimitationEra, type RegionId } from '../data/indiaData';
+import { formatIndianNumber, getStateName, type LangCode, type TranslationPack } from '../i18n';
+
+interface StateDetailCardProps {
+  stateId: string;
+  lang: LangCode;
+  t: TranslationPack;
+  era: DelimitationEra;
+  eraSeats: Record<string, number | null>;
+  rsSeatsMap: Record<string, number>;
+}
+
+const REGION_BADGE: Record<RegionId, { color: string; bg: string }> = {
+  north: { color: 'var(--bloc-north)', bg: 'var(--bloc-north-bg)' },
+  south: { color: 'var(--bloc-south)', bg: 'var(--bloc-south-bg)' },
+  west: { color: 'var(--bloc-west)', bg: 'var(--bloc-west-bg)' },
+  east: { color: 'var(--bloc-east)', bg: 'var(--bloc-east-bg)' },
+  northeast: { color: 'var(--bloc-ne)', bg: 'var(--bloc-ne-bg)' },
+  islands: { color: 'var(--bloc-islands)', bg: 'var(--bloc-islands-bg)' },
+};
+
+export const StateDetailCard: React.FC<StateDetailCardProps> = ({
+  stateId,
+  lang,
+  t,
+  era,
+  eraSeats,
+  rsSeatsMap,
+}) => {
+  const state = STATES_DATA.find((s) => s.id === stateId) ?? STATES_DATA[0];
+  const seats = eraSeats[state.id];
+  const totalEraSeats = Object.values(eraSeats).reduce<number>((a, b) => a + (b ?? 0), 0) || 543;
+  const rsSeats = rsSeatsMap[state.id] ?? state.rsCurrent;
+
+  const regionNameMap: Record<RegionId, string> = {
+    north: t.regionNorth,
+    south: t.regionSouth,
+    west: t.regionWest,
+    east: t.regionEast,
+    northeast: t.regionNortheast,
+    islands: t.regionIslands,
+  };
+
+  const badge = REGION_BADGE[state.region];
+  const delta = seats !== null ? seats - state.lsCurrent : null;
+  const citizensPerMpCurrent = state.lsCurrent > 0 ? state.pop2026K / 100 / state.lsCurrent : null;
+  const citizensPerMpEra = seats && seats > 0 ? state.pop2026K / 100 / seats : null;
+  const nationalAvgCitizensPerMp = TOTALS.pop2026K / 100 / TOTALS.lsCurrent;
+
+  const gsdpShare = (state.gsdpLakhCr / TOTALS.gsdpLakhCr) * 100;
+  const gstShare = (state.gstCr / TOTALS.gstCr) * 100;
+  const lsShare = seats !== null ? (seats / totalEraSeats) * 100 : 0;
+
+  return (
+    <aside
+      aria-label={getStateName(state.id, lang, state.name)}
+      className="flex flex-col gap-4 rounded-xl border border-[var(--border)] bg-[var(--bg-elevated)] p-4 sm:p-5"
+    >
+      {/* Header */}
+      <div className="flex flex-wrap items-start justify-between gap-2 border-b border-[var(--border)] pb-3">
+        <div>
+          <div className="flex flex-wrap items-center gap-2">
+            <h2 className="text-xl font-bold tracking-tight text-[var(--text)]">
+              {getStateName(state.id, lang, state.name)}
+            </h2>
+            {lang !== 'en' && (
+              <span className="text-xs font-medium text-[var(--text-muted)]">({state.name})</span>
+            )}
+          </div>
+          <div className="mt-1 flex flex-wrap items-center gap-2 text-xs">
+            <span
+              className="rounded-full px-2.5 py-0.5 font-semibold"
+              style={{ color: badge.color, backgroundColor: badge.bg }}
+            >
+              {regionNameMap[state.region]}
+            </span>
+            <span className="rounded-full border border-[var(--border)] px-2 py-0.5 text-[var(--text-muted)]">
+              {state.type === 'ut' ? t.stateTypeUt : t.stateTypeState}
+            </span>
+            {state.hindiBelt && (
+              <span className="rounded-full border border-[var(--border)] px-2 py-0.5 text-[var(--text-muted)]">
+                {t.hindiBeltLabel}
+              </span>
+            )}
+          </div>
+        </div>
+      </div>
+
+      {/* Parliamentary Power KPIs */}
+      <div className="grid grid-cols-2 gap-3">
+        <div className="rounded-lg border border-[var(--border)] bg-[var(--bg-subtle)] p-3">
+          <div className="text-xs font-medium text-[var(--text-muted)]">{t.lokSabha}</div>
+          <div className="mt-1 flex items-baseline gap-2">
+            <span className="text-2xl font-bold tabular-nums text-[var(--text)]">
+              {seats === null ? '—' : seats}
+            </span>
+            {delta !== null && delta !== 0 && era !== 'era1952' && era !== 'era1967' && (
+              <span
+                className="rounded px-1.5 py-0.5 text-xs font-bold tabular-nums"
+                style={{
+                  color: delta > 0 ? 'var(--gain)' : 'var(--loss)',
+                  backgroundColor: delta > 0 ? 'var(--gain-bg)' : 'var(--loss-bg)',
+                }}
+              >
+                {delta > 0 ? `+${delta}` : delta}
+              </span>
+            )}
+          </div>
+          <div className="mt-0.5 text-xs text-[var(--text-muted)] tabular-nums">
+            {lsShare.toFixed(1)}% ({t.eraCurrent.split(' ')[0]}: {state.lsCurrent})
+          </div>
+        </div>
+
+        <div className="rounded-lg border border-[var(--border)] bg-[var(--bg-subtle)] p-3">
+          <div className="text-xs font-medium text-[var(--text-muted)]">{t.rajyaSabha}</div>
+          <div className="mt-1 flex items-baseline gap-2">
+            <span className="text-2xl font-bold tabular-nums text-[var(--text)]">{rsSeats}</span>
+            <span className="text-xs text-[var(--text-muted)] tabular-nums">
+              ({((rsSeats / TOTALS.rsElected) * 100).toFixed(1)}%)
+            </span>
+          </div>
+          <div className="mt-0.5 text-xs text-[var(--text-muted)] tabular-nums">
+            {t.seats}: {rsSeats} / 233
+          </div>
+        </div>
+      </div>
+
+      {/* Historical note if applicable */}
+      {era === 'era1952' && state.ls1952Note && (
+        <div className="rounded-lg border border-[var(--border)] bg-[var(--accent-bg)] px-3 py-2 text-xs text-[var(--accent-text)]">
+          {state.ls1952Note}
+        </div>
+      )}
+      {era === 'era1967' && state.ls1967Note && (
+        <div className="rounded-lg border border-[var(--border)] bg-[var(--accent-bg)] px-3 py-2 text-xs text-[var(--accent-text)]">
+          {state.ls1967Note}
+        </div>
+      )}
+      {era === 'current' && state.ls1977Undivided && (
+        <div className="rounded-lg border border-[var(--border)] bg-[var(--bg-subtle)] px-3 py-2 text-xs text-[var(--text-muted)]">
+          1977 pre-split: {state.ls1977Undivided}
+        </div>
+      )}
+
+      {/* Demographic & Voter Weight */}
+      <div className="rounded-lg border border-[var(--border)] p-3">
+        <div className="mb-2 flex items-center justify-between text-xs font-semibold uppercase tracking-wide text-[var(--text-muted)]">
+          <span>{t.citizensPerMp}</span>
+          <span className="tabular-nums">TFR: {state.tfr.toFixed(1)}</span>
+        </div>
+        <div className="grid grid-cols-3 gap-2 text-xs">
+          <div>
+            <div className="text-[var(--text-muted)]">1971</div>
+            <div className="font-semibold tabular-nums">
+              {(state.pop1971K / 10000).toFixed(2)} {t.unitCrore}
+            </div>
+          </div>
+          <div>
+            <div className="text-[var(--text-muted)]">2011</div>
+            <div className="font-semibold tabular-nums">
+              {(state.pop2011K / 10000).toFixed(2)} {t.unitCrore}
+            </div>
+          </div>
+          <div>
+            <div className="text-[var(--text-muted)]">2026 est.</div>
+            <div className="font-semibold tabular-nums">
+              {(state.pop2026K / 10000).toFixed(2)} {t.unitCrore}
+            </div>
+          </div>
+        </div>
+        {citizensPerMpCurrent !== null && (
+          <div className="mt-2.5 border-t border-[var(--border)] pt-2 text-xs">
+            <div className="flex justify-between">
+              <span className="text-[var(--text-muted)]">{t.citizensPerMp} (543):</span>
+              <span className="font-bold tabular-nums">
+                {citizensPerMpCurrent.toFixed(1)} {t.unitLakh}
+              </span>
+            </div>
+            {citizensPerMpEra !== null && Math.abs(citizensPerMpEra - citizensPerMpCurrent) > 0.2 && (
+              <div className="mt-0.5 flex justify-between">
+                <span className="text-[var(--text-muted)]">{t.citizensPerMp} ({totalEraSeats}):</span>
+                <span className="font-bold tabular-nums text-[var(--accent-text)]">
+                  {citizensPerMpEra.toFixed(1)} {t.unitLakh}
+                </span>
+              </div>
+            )}
+            <div className="mt-0.5 flex justify-between text-[var(--text-muted)]">
+              <span>{t.allIndia} avg (543):</span>
+              <span className="tabular-nums">
+                {nationalAvgCitizensPerMp.toFixed(1)} {t.unitLakh}
+              </span>
+            </div>
+          </div>
+        )}
+      </div>
+
+      {/* Economy & Fiscal Transfers */}
+      <div className="rounded-lg border border-[var(--border)] p-3">
+        <div className="mb-2 text-xs font-semibold uppercase tracking-wide text-[var(--text-muted)]">
+          {t.tabFiscalEconomy}
+        </div>
+        <dl className="grid grid-cols-2 gap-x-3 gap-y-2 text-xs">
+          <div>
+            <dt className="text-[var(--text-muted)]">{t.gsdpLabel}</dt>
+            <dd className="font-bold tabular-nums text-sm">
+              ₹{state.gsdpLakhCr.toFixed(2)} {t.unitLakhCr.replace('₹ ', '')}
+              <span className="ml-1 text-xs font-normal text-[var(--text-muted)]">
+                ({gsdpShare.toFixed(1)}%)
+              </span>
+            </dd>
+          </div>
+          <div>
+            <dt className="text-[var(--text-muted)]">{t.perCapitaGsdp}</dt>
+            <dd className="font-bold tabular-nums text-sm">
+              ₹{formatIndianNumber(state.perCapitaGsdpK * 1000)}
+            </dd>
+          </div>
+          <div>
+            <dt className="text-[var(--text-muted)]">{t.gstCollection}</dt>
+            <dd className="font-bold tabular-nums text-sm">
+              ₹{formatIndianNumber(state.gstCr)} {t.unitCrore}
+              <span className="ml-1 text-xs font-normal text-[var(--text-muted)]">
+                ({gstShare.toFixed(1)}%)
+              </span>
+            </dd>
+          </div>
+          <div>
+            <dt className="text-[var(--text-muted)]">{t.returnPerRupeeLabel}</dt>
+            <dd className="font-bold tabular-nums text-sm">
+              {state.returnPerRupee !== null ? (
+                <span
+                  style={{
+                    color: state.returnPerRupee < 1 ? 'var(--accent-text)' : 'var(--gain)',
+                  }}
+                >
+                  ₹{state.returnPerRupee.toFixed(2)}
+                </span>
+              ) : (
+                'UT Grant'
+              )}
+            </dd>
+          </div>
+          <div>
+            <dt className="text-[var(--text-muted)]">{t.fc15Label}</dt>
+            <dd className="font-semibold tabular-nums">
+              {state.fc15Share > 0 ? `${state.fc15Share.toFixed(3)}%` : 'Union UT Pool'}
+            </dd>
+          </div>
+          <div>
+            <dt className="text-[var(--text-muted)]">{t.fc16Label}</dt>
+            <dd className="font-semibold tabular-nums">
+              {state.fc16Share > 0 ? (
+                <>
+                  {state.fc16Share.toFixed(2)}%{' '}
+                  <span
+                    className="text-[11px]"
+                    style={{
+                      color:
+                        state.fc16Share >= state.fc15Share ? 'var(--gain)' : 'var(--loss)',
+                    }}
+                  >
+                    ({state.fc16Share >= state.fc15Share ? '+' : ''}
+                    {(state.fc16Share - state.fc15Share).toFixed(2)})
+                  </span>
+                </>
+              ) : (
+                'Union UT Pool'
+              )}
+            </dd>
+          </div>
+        </dl>
+
+        {/* Share comparison mini bars: Seat % vs GSDP % vs GST % */}
+        <div className="mt-3 space-y-1.5 border-t border-[var(--border)] pt-2.5 text-xs">
+          <div className="flex items-center gap-2">
+            <span className="w-24 shrink-0 text-[var(--text-muted)]">{t.lokSabha} %</span>
+            <div className="h-2 flex-1 overflow-hidden rounded-full bg-[var(--bg-muted)]">
+              <div
+                className="h-full rounded-full"
+                style={{ width: `${Math.min(100, lsShare * 4)}%`, backgroundColor: 'var(--bloc-north)' }}
+              />
+            </div>
+            <span className="w-12 text-right font-mono tabular-nums">{lsShare.toFixed(1)}%</span>
+          </div>
+          <div className="flex items-center gap-2">
+            <span className="w-24 shrink-0 text-[var(--text-muted)]">GSDP %</span>
+            <div className="h-2 flex-1 overflow-hidden rounded-full bg-[var(--bg-muted)]">
+              <div
+                className="h-full rounded-full"
+                style={{ width: `${Math.min(100, gsdpShare * 4)}%`, backgroundColor: 'var(--bloc-west)' }}
+              />
+            </div>
+            <span className="w-12 text-right font-mono tabular-nums">{gsdpShare.toFixed(1)}%</span>
+          </div>
+          <div className="flex items-center gap-2">
+            <span className="w-24 shrink-0 text-[var(--text-muted)]">GST %</span>
+            <div className="h-2 flex-1 overflow-hidden rounded-full bg-[var(--bg-muted)]">
+              <div
+                className="h-full rounded-full"
+                style={{ width: `${Math.min(100, gstShare * 4)}%`, backgroundColor: 'var(--bloc-south)' }}
+              />
+            </div>
+            <span className="w-12 text-right font-mono tabular-nums">{gstShare.toFixed(1)}%</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+  );
+};

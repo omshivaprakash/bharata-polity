@@ -1,0 +1,223 @@
+:root {
+  color-scheme: light dark;
+
+  /* Surface & Text Tokens */
+  --bg: light-dark(#f8f6f1, #0b1120);
+  --bg-elevated: light-dark(#ffffff, #131c31);
+  --bg-muted: light-dark(#efeae0, #1b2742);
+  --bg-subtle: light-dark(#f3efe6, #162038);
+  --border: light-dark(#d8d0c0, #293757);
+  --border-strong: light-dark(#b4a993, #3e527d);
+
+  --text: light-dark(#171d29, #f1f5f9);
+  --text-muted: light-dark(#4a5568, #94a3b8);
+  --text-subtle: light-dark(#64748b, #64748b);
+
+  /* Brand & Accent */
+  --accent: light-dark(#b45309, #f59e0b);
+  --accent-bg: light-dark(#fef3c7, #451a03);
+  --accent-text: light-dark(#92400e, #fcd34d);
+  --primary: light-dark(#1d4ed8, #60a5fa);
+  --primary-fg: light-dark(#ffffff, #091326);
+  --focus-ring: light-dark(#1d4ed8, #fbbf24);
+
+  /* Regional Bloc Colors (WCAG compliant accents + soft fills) */
+  --bloc-north: light-dark(#c2410c, #fb923c);
+  --bloc-north-bg: light-dark(#ffedd5, #431407);
+  --bloc-south: light-dark(#047857, #34d399);
+  --bloc-south-bg: light-dark(#d1fae5, #022c22);
+  --bloc-west: light-dark(#4338ca, #818cf8);
+  --bloc-west-bg: light-dark(#e0e7ff, #1e1b4b);
+  --bloc-east: light-dark(#b91c1c, #f87171);
+  --bloc-east-bg: light-dark(#fee2e2, #450a0a);
+  --bloc-ne: light-dark(#7e22ce, #c084fc);
+  --bloc-ne-bg: light-dark(#f3e8ff, #2e1065);
+  --bloc-islands: light-dark(#0369a1, #38bdf8);
+  --bloc-islands-bg: light-dark(#e0f2fe, #082f49);
+
+  /* Semantic Status */
+  --gain: light-dark(#15803d, #4ade80);
+  --gain-bg: light-dark(#dcfce7, #052e16);
+  --loss: light-dark(#b91c1c, #f87171);
+  --loss-bg: light-dark(#fee2e2, #450a0a);
+
+  --scrollbar-track: light-dark(#ece6da, #162038);
+  --scrollbar-thumb: light-dark(#9ca3af, #475569);
+  scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+  accent-color: var(--accent);
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+}
+
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    font-family: system-ui, -apple-system, 'Noto Sans', 'Noto Sans Devanagari', 'Noto Sans Kannada', 'Noto Sans Tamil', 'Noto Sans Telugu', 'Noto Sans Malayalam', 'Noto Sans Bengali', 'Noto Sans Gujarati', 'Noto Sans Oriya', 'Noto Sans Gurmukhi', sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--bg);
+    color: var(--text);
+  }
+}
+
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+.skip-link {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 100;
+  padding: 0.5rem 1rem;
+  border-radius: 0.5rem;
+  background: var(--primary);
+  color: var(--primary-fg);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+:where(a:any-link, button, input, select, [tabindex]):focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+/* Accessible Tabs Styling */
+[role='tab'] {
+  position: relative;
+  transition: color 0.15s ease, background-color 0.15s ease;
+}
+
+[role='tab'][aria-selected='true'] {
+  color: var(--accent-text);
+  background-color: var(--accent-bg);
+}
+
+[role='tab'][aria-selected='true']::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  border-block-end: 3px solid var(--accent);
+}
+
+/* Sortable Table */
+.table-wrapper {
+  overflow: auto;
+  max-inline-size: 100%;
+  max-block-size: min(620px, 75vh);
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+  background: var(--bg-elevated);
+}
+
+.data-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 0.875rem;
+}
+
+.data-table thead {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 2;
+  background: var(--bg-muted);
+}
+
+.data-table th,
+.data-table td {
+  padding: 0.65rem 0.75rem;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+  white-space: nowrap;
+}
+
+.data-table th:has(> button) {
+  padding: 0;
+}
+
+.data-table th > button {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  width: 100%;
+  min-height: 2.5rem;
+  padding: 0.65rem 0.75rem;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  text-align: left;
+}
+
+.data-table th > button:hover {
+  background: color-mix(in oklab, var(--text) 6%, transparent);
+}
+
+.data-table tbody th[scope='row'] {
+  position: sticky;
+  inset-inline-start: 0;
+  z-index: 1;
+  background: var(--bg-elevated);
+  font-weight: 600;
+}
+
+.data-table tbody tr:hover td,
+.data-table tbody tr:hover th[scope='row'] {
+  background: var(--bg-subtle);
+}
+
+.data-table tbody tr[data-selected='true'] td,
+.data-table tbody tr[data-selected='true'] th[scope='row'] {
+  background: var(--accent-bg);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (forced-colors: active) {
+  [role='tab'][aria-selected='true']::after {
+    border-block-end: 3px solid Highlight;
+  }
+  .card-surface {
+    border: 1px solid CanvasText;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

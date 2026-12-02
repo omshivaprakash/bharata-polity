@@ -1,0 +1,317 @@
+import React, { useMemo, useState } from 'react';
+import { FC_CRITERIA, STATES_DATA, TOTALS, type RegionId } from '../data/indiaData';
+import { formatIndianNumber, getStateName, type LangCode, type TranslationPack } from '../i18n';
+
+interface FiscalFederalismProps {
+  lang: LangCode;
+  t: TranslationPack;
+  eraSeats: Record<string, number | null>;
+  onSelectState: (id: string) => void;
+}
+
+const REGION_COLOR: Record<RegionId, string> = {
+  north: 'var(--bloc-north)',
+  south: 'var(--bloc-south)',
+  west: 'var(--bloc-west)',
+  east: 'var(--bloc-east)',
+  northeast: 'var(--bloc-ne)',
+  islands: 'var(--bloc-islands)',
+};
+
+export const FiscalFederalism: React.FC<FiscalFederalismProps> = ({
+  lang,
+  t,
+  eraSeats,
+  onSelectState,
+}) => {
+  const [yAxisMetric, setYAxisMetric] = useState<'gsdp' | 'gst'>('gst');
+  const [hoveredStateId, setHoveredStateId] = useState<string | null>(null);
+
+  const criteriaLabels: Record<(typeof FC_CRITERIA)[number]['key'], string> = {
+    incomeDistance: t.criteriaIncomeDistance,
+    population2011: t.criteriaPopulation2011,
+    area: t.criteriaArea,
+    demographicPerf: t.criteriaDemographicPerf,
+    forestEcology: t.criteriaForestEcology,
+    taxEffort: t.criteriaTaxEffort,
+    gdpContribution: t.criteriaGdpContribution,
+  };
+
+  const returnRanked = useMemo(() => {
+    return STATES_DATA.filter((s) => s.returnPerRupee !== null && s.lsCurrent >= 4)
+      .slice()
+      .sort((a, b) => (a.returnPerRupee ?? 0) - (b.returnPerRupee ?? 0));
+  }, []);
+
+  const topEconomyStates = useMemo(() => {
+    return STATES_DATA.slice()
+      .sort((a, b) => b.gstCr - a.gstCr)
+      .slice(0, 14);
+  }, []);
+
+  const totalEraSeats = Object.values(eraSeats).reduce<number>((a, b) => a + (b ?? 0), 0) || 543;
+
+  const scatterPoints = useMemo(() => {
+    return STATES_DATA.filter((s) => s.lsCurrent >= 4 || s.id === 'DL').map((s) => {
+      const lsPct = ((eraSeats[s.id] ?? s.lsCurrent) / totalEraSeats) * 100;
+      const econPct =
+        yAxisMetric === 'gsdp'
+          ? (s.gsdpLakhCr / TOTALS.gsdpLakhCr) * 100
+          : (s.gstCr / TOTALS.gstCr) * 100;
+      return { state: s, lsPct, econPct };
+    });
+  }, [eraSeats, totalEraSeats, yAxisMetric]);
+
+  const hoveredPoint = hoveredStateId
+    ? scatterPoints.find((p) => p.state.id === hoveredStateId) ?? null
+    : null;
+
+  return (
+    <div className="space-y-6">
+      {/* 15th vs 16th Finance Commission Horizontal Formula */}
+      <section className="rounded-xl border border-[var(--border)] bg-[var(--bg-elevated)] p-4 sm:p-5">
+        <h2 className="text-lg font-bold text-[var(--text)]">{t.fiscalTitle}</h2>
+        <p className="mt-1 text-sm text-[var(--text-muted)]">{t.fiscalDesc}</p>
+
+        <div className="mt-4 rounded-xl border border-[var(--border)] bg-[var(--bg-subtle)] p-4">
+          <h3 className="text-sm font-bold text-[var(--text)]">{t.fcFormulaTitle}</h3>
+          <p className="mt-1 text-xs text-[var(--text-muted)]">{t.fcVerticalNote}</p>
+
+          <div className="mt-4 space-y-3">
+            {FC_CRITERIA.map((c) => (
+              <div key={c.key} className="space-y-1">
+                <div className="flex flex-wrap items-center justify-between text-xs">
+                  <span className="font-semibold text-[var(--text)]">{criteriaLabels[c.key]}</span>
+                  <span className="font-mono tabular-nums text-[var(--text-muted)]">
+                    15th FC: <strong className="text-[var(--text)]">{c.fc15}%</strong> → 16th FC:{' '}
+                    <strong className="text-[var(--accent-text)]">{c.fc16}%</strong>
+                  </span>
+                </div>
+                <div className="grid grid-cols-1 gap-1 sm:grid-cols-2">
+                  <div className="h-2.5 overflow-hidden rounded-full bg-[var(--bg-muted)]">
+                    <div
+                      className="h-full rounded-full"
+                      style={{ width: `${(c.fc15 / 50) * 100}%`, backgroundColor: 'var(--primary)' }}
+                    />
+                  </div>
+                  <div className="h-2.5 overflow-hidden rounded-full bg-[var(--bg-muted)]">
+                    <div
+                      className="h-full rounded-full"
+                      style={{ width: `${(c.fc16 / 50) * 100}%`, backgroundColor: 'var(--accent)' }}
+                    />
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Scatter Plot: Political Weight vs Economic Weight & Tax Return per Rupee */}
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+        <section className="rounded-xl border border-[var(--border)] bg-[var(--bg-elevated)] p-4 sm:p-5">
+          <div className="flex flex-wrap items-start justify-between gap-2">
+            <div>
+              <h3 className="text-base font-bold text-[var(--text)]">{t.powerVsEconomyTitle}</h3>
+              <p className="mt-1 text-xs text-[var(--text-muted)]">{t.powerVsEconomyDesc}</p>
+            </div>
+            <div className="flex rounded-lg border border-[var(--border)] bg-[var(--bg)] p-0.5 text-xs">
+              <button
+                type="button"
+                aria-pressed={yAxisMetric === 'gst'}
+                onClick={() => setYAxisMetric('gst')}
+                className={`rounded-md px-2.5 py-1 font-medium cursor-pointer ${
+                  yAxisMetric === 'gst'
+                    ? 'bg-[var(--accent-bg)] text-[var(--accent-text)] font-semibold'
+                    : 'text-[var(--text-muted)]'
+                }`}
+              >
+                GST %
+              </button>
+              <button
+                type="button"
+                aria-pressed={yAxisMetric === 'gsdp'}
+                onClick={() => setYAxisMetric('gsdp')}
+                className={`rounded-md px-2.5 py-1 font-medium cursor-pointer ${
+                  yAxisMetric === 'gsdp'
+                    ? 'bg-[var(--accent-bg)] text-[var(--accent-text)] font-semibold'
+                    : 'text-[var(--text-muted)]'
+                }`}
+              >
+                GSDP %
+              </button>
+            </div>
+          </div>
+
+          <svg viewBox="0 0 420 320" className="mt-3 w-full h-auto" role="img" aria-label={t.powerVsEconomyTitle}>
+            {/* Grid & Diagonal Parity Line */}
+            <line x1={48} y1={270} x2={395} y2={270} stroke="var(--border-strong)" />
+            <line x1={48} y1={20} x2={48} y2={270} stroke="var(--border-strong)" />
+            {/* 1:1 Parity line (max 18% on X, max 24% on Y) */}
+            <line
+              x1={48}
+              y1={270}
+              x2={48 + (18 / 18) * 340}
+              y2={270 - (18 / 24) * 240}
+              stroke="var(--border-strong)"
+              strokeDasharray="4 4"
+            />
+            <text x={280} y={76} fontSize={10} fill="var(--text-muted)">
+              Parity (1:1)
+            </text>
+
+            {/* Axis Labels */}
+            <text x={220} y={306} textAnchor="middle" fontSize={11} fill="var(--text-muted)">
+              {t.lokSabha} Seat Share (%) →
+            </text>
+            <text
+              x={14}
+              y={145}
+              textAnchor="middle"
+              fontSize={11}
+              fill="var(--text-muted)"
+              transform="rotate(-90 14 145)"
+            >
+              {yAxisMetric === 'gst' ? 'GST Share (%)' : 'GSDP Share (%)'} →
+            </text>
+
+            {/* Points */}
+            {scatterPoints.map((pt) => {
+              const x = 48 + Math.min(1, pt.lsPct / 18) * 340;
+              const y = 270 - Math.min(1, pt.econPct / 24) * 240;
+              const isHover = hoveredStateId === pt.state.id;
+              const labelOffsets: Record<string, [number, number]> = {
+                KA: [-22, -6],
+                TN: [8, 12],
+                GJ: [-22, 10],
+                AP: [8, 10],
+                RJ: [-20, -6],
+                MP: [8, 10],
+              };
+              const [dx, dy] = labelOffsets[pt.state.id] ?? [8, -4];
+              return (
+                <g
+                  key={pt.state.id}
+                  transform={`translate(${x}, ${y})`}
+                  className="cursor-pointer"
+                  onMouseEnter={() => setHoveredStateId(pt.state.id)}
+                  onMouseLeave={() => setHoveredStateId(null)}
+                  onClick={() => onSelectState(pt.state.id)}
+                >
+                  <circle
+                    r={isHover ? 8 : 5.5}
+                    fill={REGION_COLOR[pt.state.region]}
+                    fillOpacity={0.88}
+                    stroke="var(--bg-elevated)"
+                    strokeWidth={1.5}
+                  />
+                  {(pt.lsPct > 4 || pt.econPct > 5 || isHover) && (
+                    <text
+                      x={dx}
+                      y={dy}
+                      fontSize={10.5}
+                      fontWeight={700}
+                      fill="var(--text)"
+                    >
+                      {pt.state.id}
+                    </text>
+                  )}
+                </g>
+              );
+            })}
+          </svg>
+
+          <div className="mt-2 min-h-8 rounded-lg border border-[var(--border)] bg-[var(--bg-subtle)] px-3 py-1.5 text-xs">
+            {hoveredPoint ? (
+              <span className="font-semibold">
+                {getStateName(hoveredPoint.state.id, lang, hoveredPoint.state.name)}: {t.lokSabha}{' '}
+                {hoveredPoint.lsPct.toFixed(1)}% vs {yAxisMetric.toUpperCase()} {hoveredPoint.econPct.toFixed(1)}%
+              </span>
+            ) : (
+              <span className="text-[var(--text-muted)]">
+                Above dashed line = higher economic share than Parliament seat share (MH, KA, GJ, TN, HR, DL)
+              </span>
+            )}
+          </div>
+        </section>
+
+        {/* Return Per Rupee Contributed */}
+        <section className="rounded-xl border border-[var(--border)] bg-[var(--bg-elevated)] p-4 sm:p-5">
+          <h3 className="text-base font-bold text-[var(--text)]">{t.returnPerRupeeLabel}</h3>
+          <p className="mt-1 text-xs text-[var(--text-muted)]">{t.perRupeeExplainer}</p>
+
+          <div className="mt-4 space-y-2">
+            {returnRanked.map((s) => {
+              const val = s.returnPerRupee ?? 1;
+              const isContributor = val < 1;
+              const barPct = isContributor
+                ? Math.min(100, val * 100)
+                : Math.min(100, (val / 7.5) * 100);
+              return (
+                <button
+                  key={s.id}
+                  type="button"
+                  onClick={() => onSelectState(s.id)}
+                  className="grid w-full grid-cols-[130px_1fr_65px] items-center gap-2 rounded px-1.5 py-1 text-left text-xs hover:bg-[var(--bg-subtle)] cursor-pointer"
+                >
+                  <span className="truncate font-semibold text-[var(--text)]">
+                    {getStateName(s.id, lang, s.name)}
+                  </span>
+                  <div className="h-3.5 w-full overflow-hidden rounded-full bg-[var(--bg-muted)]">
+                    <div
+                      className="h-full rounded-full"
+                      style={{
+                        width: `${Math.max(4, barPct)}%`,
+                        backgroundColor: isContributor ? 'var(--accent)' : 'var(--gain)',
+                      }}
+                    />
+                  </div>
+                  <span
+                    className="text-right font-mono font-bold tabular-nums"
+                    style={{ color: isContributor ? 'var(--accent-text)' : 'var(--gain)' }}
+                  >
+                    ₹{val.toFixed(2)}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+        </section>
+      </div>
+
+      {/* Top GST & GSDP Contributors */}
+      <section className="rounded-xl border border-[var(--border)] bg-[var(--bg-elevated)] p-4 sm:p-5">
+        <h3 className="text-base font-bold text-[var(--text)]">
+          {t.gstCollection} &amp; {t.gsdpLabel} (Top 14 States/UTs)
+        </h3>
+        <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          {topEconomyStates.map((s, i) => (
+            <button
+              key={s.id}
+              type="button"
+              onClick={() => onSelectState(s.id)}
+              className="flex flex-col rounded-lg border border-[var(--border)] bg-[var(--bg-subtle)] p-3 text-left hover:border-[var(--accent)] cursor-pointer"
+            >
+              <div className="flex items-center justify-between">
+                <span className="text-sm font-bold text-[var(--text)]">
+                  #{i + 1} {getStateName(s.id, lang, s.name)}
+                </span>
+                <span className="text-xs font-mono text-[var(--text-muted)]">
+                  16th FC: {s.fc16Share > 0 ? `${s.fc16Share.toFixed(2)}%` : 'UT'}
+                </span>
+              </div>
+              <div className="mt-2 flex justify-between text-xs tabular-nums">
+                <span className="text-[var(--text-muted)]">
+                  GST: <strong className="text-[var(--text)]">₹{formatIndianNumber(s.gstCr)} Cr</strong>
+                </span>
+                <span className="text-[var(--text-muted)]">
+                  GSDP: <strong className="text-[var(--text)]">₹{s.gsdpLakhCr.toFixed(2)}L Cr</strong>
+                </span>
+              </div>
+            </button>
+          ))}
+        </div>
+      </section>
+    </div>
+  );
+};
