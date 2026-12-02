@@ -1,5 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import {
+  DELIMITATION_VOTES,
   STATES_DATA,
   computeProjectedRajyaSabha,
   computeWebsterApportionment,
@@ -224,6 +225,113 @@ export const HistoricalCompare: React.FC<HistoricalCompareProps> = ({
                   </div>
                 </div>
               </button>
+            );
+          })}
+        </div>
+      </section>
+
+      {/* Parliamentary Voting Record: Who Voted For & Against Delimitation Bills (1976–2026) */}
+      <section className="rounded-xl border border-[var(--border)] bg-[var(--bg-elevated)] p-4 sm:p-5">
+        <h2 className="text-lg font-bold text-[var(--text)]">
+          How Political Parties Voted on Delimitation Bills (1976–2026)
+        </h2>
+        <p className="mt-1 text-xs text-[var(--text-muted)]">
+          Recorded parliamentary votes, party alignments, and stated federal positions across India’s major delimitation constitutional amendments and bills.
+        </p>
+
+        <div className="mt-4 space-y-4">
+          {DELIMITATION_VOTES.map((v) => {
+            const statusColor =
+              v.outcome === 'passed'
+                ? 'var(--gain)'
+                : v.outcome === 'defeated'
+                ? 'var(--loss)'
+                : 'var(--accent-text)';
+            const statusBg =
+              v.outcome === 'passed'
+                ? 'var(--gain-bg)'
+                : v.outcome === 'defeated'
+                ? 'var(--loss-bg)'
+                : 'var(--accent-bg)';
+            const statusLabel =
+              v.outcome === 'passed'
+                ? 'Enacted'
+                : v.outcome === 'defeated'
+                ? 'Defeated in LS'
+                : 'Passed LS · Pending RS/States';
+
+            return (
+              <article
+                key={v.id}
+                className="rounded-xl border border-[var(--border)] bg-[var(--bg-subtle)] p-4"
+              >
+                <div className="flex flex-wrap items-start justify-between gap-2">
+                  <div>
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span className="rounded bg-[var(--bg-elevated)] px-2 py-0.5 text-xs font-bold text-[var(--accent-text)] border border-[var(--border)]">
+                        {v.year}
+                      </span>
+                      <h3 className="text-sm font-bold text-[var(--text)] sm:text-base">
+                        {v.billName}
+                      </h3>
+                    </div>
+                    <p className="mt-1.5 text-xs text-[var(--text-muted)]">{v.summary}</p>
+                  </div>
+
+                  <span
+                    className="rounded-full px-2.5 py-0.5 text-xs font-bold shrink-0"
+                    style={{ color: statusColor, backgroundColor: statusBg }}
+                  >
+                    {statusLabel}
+                  </span>
+                </div>
+
+                {/* Tallies */}
+                <div className="mt-3 flex flex-wrap gap-3 text-xs font-mono tabular-nums">
+                  <span className="rounded-md border border-[var(--border)] bg-[var(--bg)] px-2.5 py-1">
+                    <strong>Lok Sabha:</strong> {v.lsVote}
+                  </span>
+                  <span className="rounded-md border border-[var(--border)] bg-[var(--bg)] px-2.5 py-1">
+                    <strong>Rajya Sabha:</strong> {v.rsVote}
+                  </span>
+                </div>
+
+                {/* FOR vs AGAINST Party Lists */}
+                <div className="mt-3 grid grid-cols-1 gap-3 md:grid-cols-2 text-xs">
+                  <div className="rounded-lg border border-[var(--border)] bg-[var(--bg-elevated)] p-2.5">
+                    <div className="font-bold text-[var(--gain)]">Voted FOR / Supported</div>
+                    <ul className="mt-1.5 flex flex-wrap gap-1.5">
+                      {v.votedFor.map((p) => (
+                        <li
+                          key={p}
+                          className="rounded bg-[var(--gain-bg)] px-2 py-0.5 font-medium text-[var(--text)]"
+                        >
+                          {p}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  <div className="rounded-lg border border-[var(--border)] bg-[var(--bg-elevated)] p-2.5">
+                    <div className="font-bold text-[var(--loss)]">Voted AGAINST / Opposed</div>
+                    <ul className="mt-1.5 flex flex-wrap gap-1.5">
+                      {v.votedAgainst.map((p) => (
+                        <li
+                          key={p}
+                          className="rounded bg-[var(--loss-bg)] px-2 py-0.5 font-medium text-[var(--text)]"
+                        >
+                          {p}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
+
+                <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2 text-[11px] text-[var(--text-muted)]">
+                  <span>{v.notes}</span>
+                  <span className="font-semibold">Sources: {v.sourceLabel}</span>
+                </div>
+              </article>
             );
           })}
         </div>

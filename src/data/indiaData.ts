@@ -1100,7 +1100,98 @@ export type DelimitationEra =
   | 'current'
   | 'proj543'
   | 'proj848'
+  | 'era132'
   | 'custom';
+
+export interface DelimitationVoteRecord {
+  id: string;
+  year: string;
+  billName: string;
+  outcome: 'passed' | 'defeated' | 'ls_passed';
+  lsVote: string;
+  rsVote: string;
+  summary: string;
+  votedFor: string[];
+  votedAgainst: string[];
+  notes: string;
+  sourceLabel: string;
+}
+
+export const DELIMITATION_VOTES: DelimitationVoteRecord[] = [
+  {
+    id: '42nd-1976',
+    year: 'Nov 1976',
+    billName: '42nd Constitutional Amendment Act, 1976',
+    outcome: 'passed',
+    lsVote: '366 For · 4 Against',
+    rsVote: 'Passed (0 Noes)',
+    summary: 'Froze inter-state Lok Sabha & Assembly seat allocations at the 1971 Census until 2000 to support family planning.',
+    votedFor: ['Indian National Congress (INC — Indira Gandhi Govt)', 'CPI (cooperated during early Emergency)'],
+    votedAgainst: ['4 dissenting Congress/Independent MPs (Major opposition leaders were jailed or boycotted during the Emergency)'],
+    notes: 'While the Janata Party later repealed many Emergency provisions (43rd/44th Amendments), the 1971 delimitation freeze was kept intact.',
+    sourceLabel: 'Digital Sansad / The Leaflet / Wikipedia',
+  },
+  {
+    id: '84th-2001',
+    year: 'Aug–Dec 2001',
+    billName: '84th Constitutional Amendment Act, 2001 (& 87th Amendment, 2003)',
+    outcome: 'passed',
+    lsVote: 'Passed by Special Majority (Broad Bipartisan Consensus)',
+    rsVote: 'Passed by Special Majority',
+    summary: 'Extended the 1971 inter-state seat freeze until after 2026; 87th Amendment (2003) updated internal boundary redrawing to the 2001 Census.',
+    votedFor: ['BJP & NDA Allies (DMK, TDP)', 'Indian National Congress (INC)', 'Left Parties (CPI, CPI(M))', 'Regional Parties'],
+    votedAgainst: ['No major organized party opposition'],
+    notes: 'Supported across party lines to avoid penalizing Southern and Eastern states that slowed population growth.',
+    sourceLabel: 'PRS India / Indian Express',
+  },
+  {
+    id: '106th-2023',
+    year: 'Sep 2023',
+    billName: '106th Constitutional Amendment Act, 2023 (Women’s Reservation)',
+    outcome: 'passed',
+    lsVote: '454 For · 2 Against',
+    rsVote: '214 For · 0 Against',
+    summary: 'Enacted 33% reservation for women in Lok Sabha & Assemblies, linked to implementation after the next Census and Delimitation.',
+    votedFor: ['BJP & NDA Allies', 'INC', 'DMK', 'TMC', 'SP', 'RJD', 'CPI / CPI(M)', 'BRS', 'YSRCP', 'BJD', 'AAP'],
+    votedAgainst: ['AIMIM (2 MPs: Asaduddin Owaisi & Imtiaz Jaleel)'],
+    notes: 'AIMIM opposed citing absence of OBC and Muslim women sub-quotas; Opposition parties backed the quota while criticizing the delimitation delay.',
+    sourceLabel: 'Digital Sansad / Morung Express / The Wire',
+  },
+  {
+    id: '131st-apr-2026',
+    year: 'Apr 17, 2026',
+    billName: 'Constitution (131st Amendment) Bill, 2026',
+    outcome: 'defeated',
+    lsVote: '298 For · 230 Against (Needed 352 of 528)',
+    rsVote: 'Did not reach Rajya Sabha',
+    summary: 'Proposed lifting the delimitation freeze on 2011 Census population and raising Lok Sabha ceiling to 850 seats to fast-track women’s quota.',
+    votedFor: ['BJP & core NDA MPs'],
+    votedAgainst: ['INC', 'DMK', 'NCP (SP)', 'Left (CPI, CPI(M))', 'SP', 'RJD', 'TMC', 'TDP expressed strong reservations'],
+    notes: 'Defeated by 54 votes in Lok Sabha after Southern and Opposition parties warned population-based redistricting would cut Southern political weight.',
+    sourceLabel: 'The Hindu / PRS India / Drishti IAS',
+  },
+  {
+    id: '132nd-dec-2026',
+    year: 'Dec 1, 2026',
+    billName: 'Constitution (132nd Amendment) Bill, 2026',
+    outcome: 'ls_passed',
+    lsVote: '363 For · 166 Against · 1 Abstained (Needed 354 of 529)',
+    rsVote: 'Requires RS 2/3 + ≥14 State Assemblies (Art. 368)',
+    summary: 'Mandates a uniform 50% seat increase across every State/UT (LS ceiling 850: 815 States + 35 UTs) and freezes inter-state shares until 2051.',
+    votedFor: ['BJP & NDA (TDP, JD(U), Shiv Sena-Shinde)', 'DMK (22 MPs)', 'NCP (SP) (7 MPs)', 'SAD', 'Cross-voting / supporting MPs (sections of TMC / YSRCP / AAP / others)'],
+    votedAgainst: ['Indian National Congress (INC)', 'SP', 'RJD', 'Left (CPI, CPI(M))', 'BRS', 'BJD', 'AIMIM', 'Official INDIA bloc stance (TMC, AAP, Shiv Sena UBT)'],
+    notes: 'DMK and NCP(SP) shifted from April opposition to support after the uniform 50% formula and 2051 inter-state freeze were added.',
+    sourceLabel: 'The Hindu / PRS India / The Wire / Udayavani',
+  },
+];
+
+export function computeUniform50Expansion(): Record<string, number> {
+  const seats: Record<string, number> = {};
+  for (const s of STATES_DATA) {
+    seats[s.id] = Math.round(s.lsCurrent * 1.5);
+  }
+  return seats;
+}
 
 export function computeWebsterApportionment(
   totalSeats: number,

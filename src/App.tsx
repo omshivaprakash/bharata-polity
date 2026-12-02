@@ -17,6 +17,7 @@ import {
 import {
   STATES_DATA,
   computeProjectedRajyaSabha,
+  computeUniform50Expansion,
   computeWebsterApportionment,
   type DelimitationEra,
   type RegionId,
@@ -49,6 +50,7 @@ const VALID_ERAS = new Set<DelimitationEra>([
   'current',
   'proj543',
   'proj848',
+  'era132',
   'custom',
 ]);
 const VALID_METRICS = new Set<MapMetric>([
@@ -177,6 +179,9 @@ export function App() {
     if (era === 'proj848') {
       return computeWebsterApportionment(848, true);
     }
+    if (era === 'era132') {
+      return computeUniform50Expansion();
+    }
     return computeWebsterApportionment(customSeats, protectFloor);
   }, [era, customSeats, protectFloor]);
 
@@ -225,6 +230,8 @@ export function App() {
     current: t.eraNoteCurrent,
     proj543: t.eraNoteProj543,
     proj848: t.eraNoteProj848,
+    era132:
+      'Constitution (132nd Amendment) Bill, 2026 (passed Lok Sabha 363–166 on Dec 1, 2026): uniform +50% seat increase across all states (~815 seats) with inter-state shares frozen until 2051.',
     custom: t.eraNoteCustom,
   };
 
@@ -371,6 +378,7 @@ export function App() {
                       ['current', t.eraCurrent],
                       ['proj543', t.eraProj543],
                       ['proj848', t.eraProj848],
+                      ['era132', '132nd Bill (+50% · 2051 Freeze)'],
                       ['custom', t.eraCustom],
                     ] as [DelimitationEra, string][]
                   ).map(([id, label]) => {

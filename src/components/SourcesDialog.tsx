@@ -17,8 +17,12 @@ const SOURCE_GROUPS = [
         url: 'https://www.eci.gov.in/',
       },
       {
-        title: 'Digital Sansad (Parliament of India) — Lok Sabha & Rajya Sabha Composition',
+        title: 'Digital Sansad (Parliament of India) — Lok Sabha & Rajya Sabha Composition and Divisions',
         url: 'https://sansad.in/',
+      },
+      {
+        title: 'The Hindu — Parliamentary Coverage on Constitution (131st & 132nd Amendment) Bills, 2026',
+        url: 'https://www.thehindu.com/',
       },
       {
         title: 'Carnegie Endowment — "India’s Emerging Crisis of Representation" (Vaishnav & Hintson, 2019)',
