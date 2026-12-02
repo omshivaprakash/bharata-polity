@@ -34,6 +34,12 @@ interface StateGeoProps {
   st_code?: string;
 }
 
+interface PcGeoProps {
+  state_ut_name?: string;
+  ls_seat_name?: string;
+  unique_id?: string;
+}
+
 const REGION_DOT_COLOR: Record<RegionId, string> = {
   north: 'var(--bloc-north)',
   south: 'var(--bloc-south)',
@@ -89,8 +95,11 @@ export const IndiaMap: React.FC<IndiaMapProps> = ({
   highlightRegion,
   onHighlightRegionChange,
 }) => {
+  const [mapLayer, setMapLayer] = useState<'states' | 'pc'>('states');
   const [geoCollection, setGeoCollection] = useState<FeatureCollection<Geometry, StateGeoProps> | null>(null);
+  const [pcCollection, setPcCollection] = useState<FeatureCollection<Geometry, PcGeoProps> | null>(null);
   const [hoveredId, setHoveredId] = useState<string | null>(null);
+  const [hoveredPc, setHoveredPc] = useState<{ seat: string; stateId: string } | null>(null);
   const [loadError, setLoadError] = useState<string | null>(null);
 
   useEffect(() => {
@@ -113,11 +122,37 @@ export const IndiaMap: React.FC<IndiaMapProps> = ({
     };
   }, []);
 
+  useEffect(() => {
+    if (mapLayer !== 'pc' || pcCollection) return;
+    let active = true;
+    fetch(`${import.meta.env.BASE_URL}data/india-pc-topo.json`)
+      .then((res) => {
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        return res.json();
+      })
+      .then((topo: Topology<{ india_ls_seats_543: GeometryCollection<PcGeoProps> }>) => {
+        if (!active) return;
+        const fc = feature(
+          topo,
+          topo.objects.india_ls_seats_543
+        ) as FeatureCollection<Geometry, PcGeoProps>;
+        setPcCollection(fc);
+      })
+      .catch((err) => {
+        if (active) setLoadError(String(err));
+      });
+    return () => {
+      active = false;
+    };
+  }, [mapLayer, pcCollection]);
+
   const stateByCode = useMemo(() => {
     const map = new Map<string, StatePolityData>();
     for (const s of STATES_DATA) {
       map.set(s.stCode, s);
       map.set(s.geoName.toLowerCase(), s);
+      map.set(s.name.toLowerCase(), s);
+      if (s.pcGeoName) map.set(s.pcGeoName.toLowerCase(), s);
     }
     return map;
   }, []);
@@ -153,6 +188,30 @@ export const IndiaMap: React.FC<IndiaMapProps> = ({
     return { paths: computed, centroids: centMap };
   }, [geoCollection, stateByCode]);
 
+  const pcPaths = useMemo(() => {
+    if (mapLayer !== 'pc' || !pcCollection || !geoCollection) return [];
+    const projection = geoMercator().fitExtent(
+      [
+        [18, 16],
+        [562, 624],
+      ],
+      geoCollection
+    );
+    const pathGen = geoPath(projection);
+
+    return pcCollection.features.map((feat, i) => {
+      const stName = String(feat.properties?.state_ut_name ?? '').toLowerCase();
+      const seatName = String(feat.properties?.ls_seat_name ?? '');
+      const state = stateByCode.get(stName);
+      return {
+        key: feat.properties?.unique_id ?? `pc-${i}`,
+        d: pathGen(feat) ?? '',
+        seatName,
+        state,
+      };
+    });
+  }, [mapLayer, pcCollection, geoCollection, stateByCode]);
+
   function getMetricValue(s: StatePolityData): number | null {
     const seats = eraSeats[s.id];
     switch (metric) {
@@ -164,7 +223,7 @@ export const IndiaMap: React.FC<IndiaMapProps> = ({
         return rsSeatsMap[s.id] ?? s.rsCurrent;
       case 'citizensPerMp': {
         if (!seats || seats <= 0) return null;
-        return s.pop2026K / 100 / seats; // in Lakhs per MP
+        return s.pop2026K / 100 / seats;
       }
       case 'gsdp':
         return s.gsdpLakhCr;
@@ -202,7 +261,6 @@ export const IndiaMap: React.FC<IndiaMapProps> = ({
 
     if (metric === 'returnPerRupee') {
       if (val < 1) {
-        // Net contributor (lower return -> deeper amber/crimson)
         const norm = Math.min(1, (1 - val) / 0.9);
         return interpolateColor(norm, [
           [254, 243, 199],
@@ -210,7 +268,6 @@ export const IndiaMap: React.FC<IndiaMapProps> = ({
           [180, 83, 9],
         ]);
       } else {
-        // Net recipient (>1 -> emerald/teal)
         const norm = Math.min(1, (val - 1) / 5.5);
         return interpolateColor(norm, [
           [209, 250, 229],
@@ -259,6 +316,9 @@ export const IndiaMap: React.FC<IndiaMapProps> = ({
   }
 
   const hoveredState = hoveredId ? STATES_DATA.find((s) => s.id === hoveredId) ?? null : null;
+  const hoveredPcState = hoveredPc
+    ? STATES_DATA.find((s) => s.id === hoveredPc.stateId) ?? null
+    : null;
 
   const metricOptions: { id: MapMetric; label: string }[] = [
     { id: 'lsSeats', label: t.metricLokSabha },
@@ -280,7 +340,6 @@ export const IndiaMap: React.FC<IndiaMapProps> = ({
     { id: 'northeast', label: t.regionNortheast },
   ];
 
-  // Small/island states and UTs that benefit from easy pill buttons beneath the map
   const quickMicroStates = ['DL', 'CH', 'GA', 'SK', 'PY', 'DN', 'AN', 'LD', 'LA'];
 
   return (
@@ -288,14 +347,42 @@ export const IndiaMap: React.FC<IndiaMapProps> = ({
       {/* Map Controls */}
       <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[var(--border)] bg-[var(--bg-elevated)] p-3">
         <div className="flex flex-wrap items-center gap-2">
-          <label htmlFor="map-metric-select" className="text-xs font-semibold uppercase tracking-wide text-[var(--text-muted)]">
-            {t.mapMetricLabel}:
+          {/* Layer Switch: 36 States vs 543 Constituencies */}
+          <div className="flex rounded-lg border border-[var(--border-strong)] bg-[var(--bg)] p-0.5 text-xs">
+            <button
+              type="button"
+              aria-pressed={mapLayer === 'states'}
+              onClick={() => setMapLayer('states')}
+              className={`rounded-md px-2.5 py-1 font-semibold cursor-pointer ${
+                mapLayer === 'states'
+                  ? 'bg-[var(--accent-bg)] text-[var(--accent-text)]'
+                  : 'text-[var(--text-muted)]'
+              }`}
+            >
+              {t.stateMapBtn}
+            </button>
+            <button
+              type="button"
+              aria-pressed={mapLayer === 'pc'}
+              onClick={() => setMapLayer('pc')}
+              className={`rounded-md px-2.5 py-1 font-semibold cursor-pointer ${
+                mapLayer === 'pc'
+                  ? 'bg-[var(--accent-bg)] text-[var(--accent-text)]'
+                  : 'text-[var(--text-muted)]'
+              }`}
+            >
+              {t.pcDrilldownBtn}
+            </button>
+          </div>
+
+          <label htmlFor="map-metric-select" className="visually-hidden">
+            {t.mapMetricLabel}
           </label>
           <select
             id="map-metric-select"
             value={metric}
             onChange={(e) => onMetricChange(e.target.value as MapMetric)}
-            className="rounded-lg border border-[var(--border-strong)] bg-[var(--bg)] px-3 py-1.5 text-sm font-medium text-[var(--text)]"
+            className="rounded-lg border border-[var(--border-strong)] bg-[var(--bg)] px-2.5 py-1 text-sm font-medium text-[var(--text)]"
           >
             {metricOptions.map((opt) => (
               <option key={opt.id} value={opt.id}>
@@ -335,13 +422,13 @@ export const IndiaMap: React.FC<IndiaMapProps> = ({
           </div>
         )}
 
-        {!geoCollection && !loadError && (
+        {(!geoCollection || (mapLayer === 'pc' && !pcCollection)) && !loadError && (
           <div className="flex h-[420px] items-center justify-center text-sm text-[var(--text-muted)]">
             Loading India Map...
           </div>
         )}
 
-        {geoCollection && (
+        {geoCollection && (mapLayer === 'states' || pcCollection) && (
           <div className="relative mx-auto max-w-[580px]">
             <svg
               viewBox="0 0 580 640"
@@ -349,111 +436,145 @@ export const IndiaMap: React.FC<IndiaMapProps> = ({
               role="img"
               aria-label={t.appTitle}
             >
-              <g>
-                {paths.map(({ d, state, key }) => {
-                  if (!d) return null;
-                  const isSelected = state?.id === selectedId;
-                  const isHovered = state?.id === hoveredId;
-                  const isDimmed =
-                    highlightRegion !== 'all' && state && state.region !== highlightRegion;
+              {mapLayer === 'states' ? (
+                <>
+                  <g>
+                    {paths.map(({ d, state, key }) => {
+                      if (!d) return null;
+                      const isSelected = state?.id === selectedId;
+                      const isHovered = state?.id === hoveredId;
+                      const isDimmed =
+                        highlightRegion !== 'all' && state && state.region !== highlightRegion;
 
-                  const fill = state ? getFillColor(state) : 'var(--bg-muted)';
-                  const stateLabel = state ? getStateName(state.id, lang, state.name) : key;
-                  const metricText = state ? formatMetricDisplay(state) : '';
+                      const fill = state ? getFillColor(state) : 'var(--bg-muted)';
+                      const stateLabel = state ? getStateName(state.id, lang, state.name) : key;
+                      const metricText = state ? formatMetricDisplay(state) : '';
 
-                  return (
-                    <path
-                      key={key}
-                      d={d}
-                      fill={fill}
-                      fillOpacity={isDimmed ? 0.25 : 0.94}
-                      stroke={
-                        isSelected
-                          ? 'var(--primary)'
-                          : isHovered
-                          ? 'var(--text)'
-                          : 'var(--bg-elevated)'
+                      return (
+                        <path
+                          key={key}
+                          d={d}
+                          fill={fill}
+                          fillOpacity={isDimmed ? 0.25 : 0.94}
+                          stroke={
+                            isSelected
+                              ? 'var(--primary)'
+                              : isHovered
+                              ? 'var(--text)'
+                              : 'var(--bg-elevated)'
+                          }
+                          strokeWidth={isSelected ? 2.4 : isHovered ? 1.6 : 0.8}
+                          className="cursor-pointer transition-opacity duration-150"
+                          tabIndex={state ? 0 : -1}
+                          role={state ? 'button' : undefined}
+                          aria-label={state ? `${stateLabel}: ${metricText}` : undefined}
+                          aria-pressed={state ? isSelected : undefined}
+                          onMouseEnter={() => state && setHoveredId(state.id)}
+                          onMouseLeave={() => setHoveredId(null)}
+                          onFocus={() => state && setHoveredId(state.id)}
+                          onBlur={() => setHoveredId(null)}
+                          onClick={() => state && onSelectState(state.id)}
+                          onKeyDown={(e) => {
+                            if (state && (e.key === 'Enter' || e.key === ' ')) {
+                              e.preventDefault();
+                              onSelectState(state.id);
+                            }
+                          }}
+                        />
+                      );
+                    })}
+                  </g>
+
+                  <g pointerEvents="none">
+                    {STATES_DATA.map((s) => {
+                      if (
+                        ['DL', 'CH', 'GA', 'SK', 'PY', 'DN', 'LD', 'AN', 'TR', 'ML', 'MN', 'MZ', 'NL'].includes(
+                          s.id
+                        )
+                      ) {
+                        return null;
                       }
-                      strokeWidth={isSelected ? 2.4 : isHovered ? 1.6 : 0.8}
-                      className="cursor-pointer transition-opacity duration-150"
-                      tabIndex={state ? 0 : -1}
-                      role={state ? 'button' : undefined}
-                      aria-label={state ? `${stateLabel}: ${metricText}` : undefined}
-                      aria-pressed={state ? isSelected : undefined}
-                      onMouseEnter={() => state && setHoveredId(state.id)}
-                      onMouseLeave={() => setHoveredId(null)}
-                      onFocus={() => state && setHoveredId(state.id)}
-                      onBlur={() => setHoveredId(null)}
-                      onClick={() => state && onSelectState(state.id)}
-                      onKeyDown={(e) => {
-                        if (state && (e.key === 'Enter' || e.key === ' ')) {
-                          e.preventDefault();
-                          onSelectState(state.id);
-                        }
-                      }}
-                    />
-                  );
-                })}
-              </g>
+                      const pos = centroids.get(s.id);
+                      if (!pos) return null;
+                      const isDimmed = highlightRegion !== 'all' && s.region !== highlightRegion;
+                      if (isDimmed) return null;
 
-              {/* Seat count / Metric labels on major states */}
-              <g pointerEvents="none">
-                {STATES_DATA.map((s) => {
-                  // Skip tiny dense labels on map; shown as pills below
-                  if (['DL', 'CH', 'GA', 'SK', 'PY', 'DN', 'LD', 'AN', 'TR', 'ML', 'MN', 'MZ', 'NL'].includes(s.id)) {
-                    return null;
-                  }
-                  const pos = centroids.get(s.id);
-                  if (!pos) return null;
-                  const isDimmed = highlightRegion !== 'all' && s.region !== highlightRegion;
-                  if (isDimmed) return null;
+                      const val = getMetricValue(s);
+                      if (val === null) return null;
+                      const shortVal =
+                        metric === 'seatChange'
+                          ? val > 0
+                            ? `+${val}`
+                            : `${val}`
+                          : metric === 'returnPerRupee'
+                          ? `₹${val.toFixed(1)}`
+                          : metric === 'fc16Share'
+                          ? `${val.toFixed(1)}%`
+                          : metric === 'gsdp'
+                          ? `${Math.round(val)}`
+                          : metric === 'gst'
+                          ? `${Math.round(val / 1000)}k`
+                          : metric === 'citizensPerMp'
+                          ? `${Math.round(val)}L`
+                          : `${val}`;
 
-                  const val = getMetricValue(s);
-                  if (val === null) return null;
-                  const shortVal =
-                    metric === 'seatChange'
-                      ? val > 0
-                        ? `+${val}`
-                        : `${val}`
-                      : metric === 'returnPerRupee'
-                      ? `₹${val.toFixed(1)}`
-                      : metric === 'fc16Share'
-                      ? `${val.toFixed(1)}%`
-                      : metric === 'gsdp'
-                      ? `${Math.round(val)}`
-                      : metric === 'gst'
-                      ? `${Math.round(val / 1000)}k`
-                      : metric === 'citizensPerMp'
-                      ? `${Math.round(val)}L`
-                      : `${val}`;
+                      return (
+                        <g key={`lbl-${s.id}`} transform={`translate(${pos[0]}, ${pos[1]})`}>
+                          <rect
+                            x={-16}
+                            y={-9}
+                            width={32}
+                            height={18}
+                            rx={4}
+                            fill="var(--bg-elevated)"
+                            fillOpacity={0.85}
+                            stroke="var(--border)"
+                            strokeWidth={0.6}
+                          />
+                          <text
+                            textAnchor="middle"
+                            dominantBaseline="central"
+                            fontSize={10.5}
+                            fontWeight={700}
+                            fill="var(--text)"
+                            className="tabular-nums"
+                          >
+                            {shortVal}
+                          </text>
+                        </g>
+                      );
+                    })}
+                  </g>
+                </>
+              ) : (
+                <>
+                  {/* 543 Parliamentary Constituencies Layer */}
+                  <g>
+                    {pcPaths.map(({ key, d, seatName, state }) => {
+                      if (!d) return null;
+                      const isSelectedState = state?.id === selectedId;
+                      const isDimmed =
+                        highlightRegion !== 'all' && state && state.region !== highlightRegion;
+                      const fill = state ? getFillColor(state) : 'var(--bg-muted)';
 
-                  return (
-                    <g key={`lbl-${s.id}`} transform={`translate(${pos[0]}, ${pos[1]})`}>
-                      <rect
-                        x={-16}
-                        y={-9}
-                        width={32}
-                        height={18}
-                        rx={4}
-                        fill="var(--bg-elevated)"
-                        fillOpacity={0.85}
-                        stroke="var(--border)"
-                        strokeWidth={0.6}
-                      />
-                      <text
-                        textAnchor="middle"
-                        dominantBaseline="central"
-                        fontSize={10.5}
-                        fontWeight={700}
-                        fill="var(--text)"
-                        className="tabular-nums"
-                      >
-                        {shortVal}
-                      </text>
-                    </g>
-                  );
-                })}
-              </g>
+                      return (
+                        <path
+                          key={key}
+                          d={d}
+                          fill={fill}
+                          fillOpacity={isDimmed ? 0.2 : isSelectedState ? 0.98 : 0.72}
+                          stroke={isSelectedState ? 'var(--primary)' : 'var(--bg-elevated)'}
+                          strokeWidth={isSelectedState ? 0.9 : 0.35}
+                          className="cursor-pointer transition-opacity duration-150"
+                          onMouseEnter={() => state && setHoveredPc({ seat: seatName, stateId: state.id })}
+                          onMouseLeave={() => setHoveredPc(null)}
+                          onClick={() => state && onSelectState(state.id)}
+                        />
+                      );
+                    })}
+                  </g>
+                </>
+              )}
             </svg>
 
             {/* Hover readout bar */}
@@ -461,7 +582,23 @@ export const IndiaMap: React.FC<IndiaMapProps> = ({
               className="mt-2 flex min-h-10 items-center justify-between rounded-lg border border-[var(--border)] bg-[var(--bg-subtle)] px-3 py-1.5 text-sm"
               aria-live="polite"
             >
-              {hoveredState ? (
+              {mapLayer === 'pc' && hoveredPc && hoveredPcState ? (
+                <>
+                  <div className="flex items-center gap-2 font-semibold">
+                    <span
+                      className="inline-block h-2.5 w-2.5 rounded-full"
+                      style={{ backgroundColor: REGION_DOT_COLOR[hoveredPcState.region] }}
+                    />
+                    <span>{hoveredPc.seat}</span>
+                    <span className="text-xs font-normal text-[var(--text-muted)]">
+                      ({getStateName(hoveredPcState.id, lang, hoveredPcState.name)})
+                    </span>
+                  </div>
+                  <div className="font-mono text-xs font-bold text-[var(--accent-text)] tabular-nums">
+                    {formatMetricDisplay(hoveredPcState)}
+                  </div>
+                </>
+              ) : hoveredState ? (
                 <>
                   <div className="flex items-center gap-2 font-semibold">
                     <span
@@ -478,7 +615,11 @@ export const IndiaMap: React.FC<IndiaMapProps> = ({
                   </div>
                 </>
               ) : (
-                <span className="text-xs text-[var(--text-muted)]">{t.selectStatePrompt}</span>
+                <span className="text-xs text-[var(--text-muted)]">
+                  {mapLayer === 'pc'
+                    ? `${t.pcCountLabel}: 543 — ${t.selectStatePrompt}`
+                    : t.selectStatePrompt}
+                </span>
               )}
             </div>
           </div>

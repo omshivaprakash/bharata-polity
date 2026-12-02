@@ -1,6 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import { ArrowUpDown, ArrowUp, ArrowDown } from 'lucide-react';
-import { STATES_DATA, type RegionId } from '../data/indiaData';
+import { STATES_DATA, computeWomenSeats, type RegionId } from '../data/indiaData';
 import { formatIndianNumber, getStateName, type LangCode, type TranslationPack } from '../i18n';
 
 interface StatesDataTableProps {
@@ -10,6 +10,7 @@ interface StatesDataTableProps {
   rsSeatsMap: Record<string, number>;
   selectedId: string;
   onSelectState: (id: string) => void;
+  womenQuota: boolean;
 }
 
 type SortKey =
@@ -31,6 +32,7 @@ export const StatesDataTable: React.FC<StatesDataTableProps> = ({
   rsSeatsMap,
   selectedId,
   onSelectState,
+  womenQuota,
 }) => {
   const [search, setSearch] = useState('');
   const [regionFilter, setRegionFilter] = useState<RegionId | 'all'>('all');
@@ -195,6 +197,8 @@ export const StatesDataTable: React.FC<StatesDataTableProps> = ({
                   <SortIcon k="lsEra" />
                 </button>
               </th>
+              <th scope="col">Gen / SC / ST</th>
+              {womenQuota && <th scope="col">♀ 33%</th>}
               <th scope="col" aria-sort={sortKey === 'rsSeats' ? sortDir : undefined}>
                 <button
                   type="button"
@@ -300,6 +304,14 @@ export const StatesDataTable: React.FC<StatesDataTableProps> = ({
                       </span>
                     )}
                   </td>
+                  <td className="tabular-nums text-xs text-[var(--text-muted)]">
+                    {s.lsGeneral} / {s.lsSC} / {s.lsST}
+                  </td>
+                  {womenQuota && (
+                    <td className="tabular-nums font-semibold text-[var(--accent-text)]">
+                      {computeWomenSeats(lsModel)}
+                    </td>
+                  )}
                   <td className="tabular-nums">{rsVal}</td>
                   <td className="tabular-nums">
                     {(s.pop2026K / 10000).toFixed(2)} {t.unitCrore}

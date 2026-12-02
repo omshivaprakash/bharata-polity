@@ -4,34 +4,38 @@ export interface StatePolityData {
   id: string;
   stCode: string;
   geoName: string; // Matches st_nm in public/data/india-topo.json
+  pcGeoName?: string; // Matches state_ut_name in public/data/india-pc-topo.json if different
   name: string;
   type: 'state' | 'ut';
   region: RegionId;
   hindiBelt: boolean;
 
   // Parliamentary Seats
-  ls1952: number | null; // null if part of another state in 1952
+  ls1952: number | null;
   ls1952Note?: string;
   ls1967: number | null;
   ls1967Note?: string;
-  ls1977: number; // Modern-boundary attribution (or undivided note)
+  ls1977: number;
   ls1977Undivided?: string;
   lsCurrent: number; // Current 1971-freeze allocation (total 543)
+  lsGeneral: number; // Unreserved seats (total 412)
+  lsSC: number; // Scheduled Caste reserved seats (total 84)
+  lsST: number; // Scheduled Tribe reserved seats (total 47)
   rsCurrent: number; // Current Rajya Sabha elected seats (total 233 + 12 nominated = 245)
 
-  // Population (in Thousands, so exact Citizens per MP can be computed cleanly)
-  pop1971K: number; // 1971 Census (adjusted to modern boundaries where split)
-  pop2011K: number; // 2011 Census
-  pop2026K: number; // 2026 Projected (NCP / MoHFW)
-  tfr: number; // Total Fertility Rate (NFHS-5)
+  // Population (in Thousands)
+  pop1971K: number;
+  pop2011K: number;
+  pop2026K: number;
+  tfr: number;
 
   // Economy & Fiscal Federalism
-  gsdpLakhCr: number; // FY 2024-25 Nominal GSDP (₹ Lakh Crore)
-  perCapitaGsdpK: number; // Approximate Per Capita NSDP/GSDP (₹ Thousands)
-  gstCr: number; // Annual Domestic GST Collection FY 2023-24 (₹ Crore)
-  fc15Share: number; // 15th Finance Commission (2021-26) horizontal % share
-  fc16Share: number; // 16th Finance Commission (2026-31) horizontal % share
-  returnPerRupee: number | null; // Estimated central tax returned per ₹1 contributed (economic studies / state comparisons)
+  gsdpLakhCr: number;
+  perCapitaGsdpK: number;
+  gstCr: number;
+  fc15Share: number;
+  fc16Share: number;
+  returnPerRupee: number | null;
 }
 
 export const STATES_DATA: StatePolityData[] = [
@@ -48,6 +52,9 @@ export const STATES_DATA: StatePolityData[] = [
     ls1977: 80,
     ls1977Undivided: '85 (incl. Uttarakhand)',
     lsCurrent: 80,
+    lsGeneral: 63,
+    lsSC: 17,
+    lsST: 0,
     rsCurrent: 31,
     pop1971K: 83849,
     pop2011K: 199812,
@@ -73,6 +80,9 @@ export const STATES_DATA: StatePolityData[] = [
     ls1967: 45,
     ls1977: 48,
     lsCurrent: 48,
+    lsGeneral: 39,
+    lsSC: 5,
+    lsST: 4,
     rsCurrent: 19,
     pop1971K: 50412,
     pop2011K: 112374,
@@ -97,6 +107,9 @@ export const STATES_DATA: StatePolityData[] = [
     ls1967: 40,
     ls1977: 42,
     lsCurrent: 42,
+    lsGeneral: 30,
+    lsSC: 10,
+    lsST: 2,
     rsCurrent: 16,
     pop1971K: 44312,
     pop2011K: 91276,
@@ -124,6 +137,9 @@ export const STATES_DATA: StatePolityData[] = [
     ls1977: 40,
     ls1977Undivided: '54 (incl. Jharkhand)',
     lsCurrent: 40,
+    lsGeneral: 34,
+    lsSC: 6,
+    lsST: 0,
     rsCurrent: 16,
     pop1971K: 42126,
     pop2011K: 104099,
@@ -149,6 +165,9 @@ export const STATES_DATA: StatePolityData[] = [
     ls1967: 39,
     ls1977: 39,
     lsCurrent: 39,
+    lsGeneral: 32,
+    lsSC: 7,
+    lsST: 0,
     rsCurrent: 18,
     pop1971K: 41199,
     pop2011K: 72147,
@@ -176,6 +195,9 @@ export const STATES_DATA: StatePolityData[] = [
     ls1977: 29,
     ls1977Undivided: '40 (incl. Chhattisgarh)',
     lsCurrent: 29,
+    lsGeneral: 19,
+    lsSC: 4,
+    lsST: 6,
     rsCurrent: 11,
     pop1971K: 30017,
     pop2011K: 72627,
@@ -201,6 +223,9 @@ export const STATES_DATA: StatePolityData[] = [
     ls1967: 27,
     ls1977: 28,
     lsCurrent: 28,
+    lsGeneral: 21,
+    lsSC: 5,
+    lsST: 2,
     rsCurrent: 12,
     pop1971K: 29299,
     pop2011K: 61095,
@@ -226,6 +251,9 @@ export const STATES_DATA: StatePolityData[] = [
     ls1967: 24,
     ls1977: 26,
     lsCurrent: 26,
+    lsGeneral: 20,
+    lsSC: 2,
+    lsST: 4,
     rsCurrent: 11,
     pop1971K: 26697,
     pop2011K: 60440,
@@ -250,6 +278,9 @@ export const STATES_DATA: StatePolityData[] = [
     ls1967: 23,
     ls1977: 25,
     lsCurrent: 25,
+    lsGeneral: 18,
+    lsSC: 4,
+    lsST: 3,
     rsCurrent: 10,
     pop1971K: 25766,
     pop2011K: 68548,
@@ -277,6 +308,9 @@ export const STATES_DATA: StatePolityData[] = [
     ls1977: 25,
     ls1977Undivided: '42 (incl. Telangana)',
     lsCurrent: 25,
+    lsGeneral: 20,
+    lsSC: 4,
+    lsST: 1,
     rsCurrent: 11,
     pop1971K: 27702,
     pop2011K: 49387,
@@ -301,6 +335,9 @@ export const STATES_DATA: StatePolityData[] = [
     ls1967: 20,
     ls1977: 21,
     lsCurrent: 21,
+    lsGeneral: 13,
+    lsSC: 3,
+    lsST: 5,
     rsCurrent: 10,
     pop1971K: 21945,
     pop2011K: 41974,
@@ -326,6 +363,9 @@ export const STATES_DATA: StatePolityData[] = [
     ls1967: 19,
     ls1977: 20,
     lsCurrent: 20,
+    lsGeneral: 18,
+    lsSC: 2,
+    lsST: 0,
     rsCurrent: 9,
     pop1971K: 21347,
     pop2011K: 33406,
@@ -353,6 +393,9 @@ export const STATES_DATA: StatePolityData[] = [
     ls1977: 17,
     ls1977Undivided: 'Part of undivided AP (17 of 42)',
     lsCurrent: 17,
+    lsGeneral: 12,
+    lsSC: 3,
+    lsST: 2,
     rsCurrent: 7,
     pop1971K: 15800,
     pop2011K: 35194,
@@ -377,6 +420,9 @@ export const STATES_DATA: StatePolityData[] = [
     ls1967: 14,
     ls1977: 14,
     lsCurrent: 14,
+    lsGeneral: 11,
+    lsSC: 1,
+    lsST: 2,
     rsCurrent: 7,
     pop1971K: 14625,
     pop2011K: 31206,
@@ -404,6 +450,9 @@ export const STATES_DATA: StatePolityData[] = [
     ls1977: 14,
     ls1977Undivided: 'Part of Bihar (14 of 54)',
     lsCurrent: 14,
+    lsGeneral: 8,
+    lsSC: 1,
+    lsST: 5,
     rsCurrent: 6,
     pop1971K: 14227,
     pop2011K: 32988,
@@ -429,6 +478,9 @@ export const STATES_DATA: StatePolityData[] = [
     ls1967: 13,
     ls1977: 13,
     lsCurrent: 13,
+    lsGeneral: 9,
+    lsSC: 4,
+    lsST: 0,
     rsCurrent: 7,
     pop1971K: 13551,
     pop2011K: 27743,
@@ -456,6 +508,9 @@ export const STATES_DATA: StatePolityData[] = [
     ls1977: 11,
     ls1977Undivided: 'Part of MP (11 of 40)',
     lsCurrent: 11,
+    lsGeneral: 6,
+    lsSC: 1,
+    lsST: 4,
     rsCurrent: 5,
     pop1971K: 11637,
     pop2011K: 25545,
@@ -481,6 +536,9 @@ export const STATES_DATA: StatePolityData[] = [
     ls1967: 9,
     ls1977: 10,
     lsCurrent: 10,
+    lsGeneral: 8,
+    lsSC: 2,
+    lsST: 0,
     rsCurrent: 5,
     pop1971K: 10037,
     pop2011K: 25351,
@@ -497,6 +555,7 @@ export const STATES_DATA: StatePolityData[] = [
     id: 'DL',
     stCode: '07',
     geoName: 'Delhi',
+    pcGeoName: 'NCT OF Delhi',
     name: 'Delhi (NCT)',
     type: 'ut',
     region: 'north',
@@ -505,6 +564,9 @@ export const STATES_DATA: StatePolityData[] = [
     ls1967: 7,
     ls1977: 7,
     lsCurrent: 7,
+    lsGeneral: 6,
+    lsSC: 1,
+    lsST: 0,
     rsCurrent: 3,
     pop1971K: 4066,
     pop2011K: 16788,
@@ -531,6 +593,9 @@ export const STATES_DATA: StatePolityData[] = [
     ls1977: 5,
     ls1977Undivided: '6 (incl. Ladakh)',
     lsCurrent: 5,
+    lsGeneral: 5,
+    lsSC: 0,
+    lsST: 0,
     rsCurrent: 4,
     pop1971K: 4511,
     pop2011K: 12267,
@@ -558,6 +623,9 @@ export const STATES_DATA: StatePolityData[] = [
     ls1977: 5,
     ls1977Undivided: 'Part of UP (5 of 85)',
     lsCurrent: 5,
+    lsGeneral: 4,
+    lsSC: 1,
+    lsST: 0,
     rsCurrent: 3,
     pop1971K: 4492,
     pop2011K: 10086,
@@ -582,6 +650,9 @@ export const STATES_DATA: StatePolityData[] = [
     ls1967: 6,
     ls1977: 4,
     lsCurrent: 4,
+    lsGeneral: 3,
+    lsSC: 1,
+    lsST: 0,
     rsCurrent: 3,
     pop1971K: 3460,
     pop2011K: 6865,
@@ -607,6 +678,9 @@ export const STATES_DATA: StatePolityData[] = [
     ls1967: 1,
     ls1977: 2,
     lsCurrent: 2,
+    lsGeneral: 2,
+    lsSC: 0,
+    lsST: 0,
     rsCurrent: 1,
     pop1971K: 468,
     pop2011K: 1384,
@@ -632,6 +706,9 @@ export const STATES_DATA: StatePolityData[] = [
     ls1967: 2,
     ls1977: 2,
     lsCurrent: 2,
+    lsGeneral: 2,
+    lsSC: 0,
+    lsST: 0,
     rsCurrent: 1,
     pop1971K: 795,
     pop2011K: 1459,
@@ -656,6 +733,9 @@ export const STATES_DATA: StatePolityData[] = [
     ls1967: 2,
     ls1977: 2,
     lsCurrent: 2,
+    lsGeneral: 1,
+    lsSC: 0,
+    lsST: 1,
     rsCurrent: 1,
     pop1971K: 1073,
     pop2011K: 2856,
@@ -682,6 +762,9 @@ export const STATES_DATA: StatePolityData[] = [
     ls1967Note: 'Part of Assam until 1972',
     ls1977: 2,
     lsCurrent: 2,
+    lsGeneral: 0,
+    lsSC: 0,
+    lsST: 2,
     rsCurrent: 1,
     pop1971K: 1012,
     pop2011K: 2967,
@@ -706,6 +789,9 @@ export const STATES_DATA: StatePolityData[] = [
     ls1967: 2,
     ls1977: 2,
     lsCurrent: 2,
+    lsGeneral: 1,
+    lsSC: 0,
+    lsST: 1,
     rsCurrent: 1,
     pop1971K: 1556,
     pop2011K: 3674,
@@ -731,6 +817,9 @@ export const STATES_DATA: StatePolityData[] = [
     ls1967: 2,
     ls1977: 2,
     lsCurrent: 2,
+    lsGeneral: 1,
+    lsSC: 0,
+    lsST: 1,
     rsCurrent: 0,
     pop1971K: 137,
     pop2011K: 586,
@@ -757,6 +846,9 @@ export const STATES_DATA: StatePolityData[] = [
     ls1967Note: 'Part of Assam until 1972',
     ls1977: 1,
     lsCurrent: 1,
+    lsGeneral: 0,
+    lsSC: 0,
+    lsST: 1,
     rsCurrent: 1,
     pop1971K: 332,
     pop2011K: 1097,
@@ -782,6 +874,9 @@ export const STATES_DATA: StatePolityData[] = [
     ls1967: 1,
     ls1977: 1,
     lsCurrent: 1,
+    lsGeneral: 1,
+    lsSC: 0,
+    lsST: 0,
     rsCurrent: 1,
     pop1971K: 516,
     pop2011K: 1979,
@@ -808,6 +903,9 @@ export const STATES_DATA: StatePolityData[] = [
     ls1967Note: 'Became Indian state in 1975',
     ls1977: 1,
     lsCurrent: 1,
+    lsGeneral: 1,
+    lsSC: 0,
+    lsST: 0,
     rsCurrent: 1,
     pop1971K: 210,
     pop2011K: 611,
@@ -833,6 +931,9 @@ export const STATES_DATA: StatePolityData[] = [
     ls1967: 1,
     ls1977: 1,
     lsCurrent: 1,
+    lsGeneral: 1,
+    lsSC: 0,
+    lsST: 0,
     rsCurrent: 0,
     pop1971K: 115,
     pop2011K: 381,
@@ -858,6 +959,9 @@ export const STATES_DATA: StatePolityData[] = [
     ls1967: 1,
     ls1977: 1,
     lsCurrent: 1,
+    lsGeneral: 1,
+    lsSC: 0,
+    lsST: 0,
     rsCurrent: 0,
     pop1971K: 257,
     pop2011K: 1055,
@@ -885,6 +989,9 @@ export const STATES_DATA: StatePolityData[] = [
     ls1977: 1,
     ls1977Undivided: 'Part of J&K (1 of 6)',
     lsCurrent: 1,
+    lsGeneral: 1,
+    lsSC: 0,
+    lsST: 0,
     rsCurrent: 0,
     pop1971K: 105,
     pop2011K: 274,
@@ -910,6 +1017,9 @@ export const STATES_DATA: StatePolityData[] = [
     ls1967: 1,
     ls1977: 1,
     lsCurrent: 1,
+    lsGeneral: 0,
+    lsSC: 0,
+    lsST: 1,
     rsCurrent: 0,
     pop1971K: 32,
     pop2011K: 64,
@@ -935,6 +1045,9 @@ export const STATES_DATA: StatePolityData[] = [
     ls1967: 1,
     ls1977: 1,
     lsCurrent: 1,
+    lsGeneral: 1,
+    lsSC: 0,
+    lsST: 0,
     rsCurrent: 1,
     pop1971K: 472,
     pop2011K: 1248,
@@ -957,14 +1070,6 @@ export type DelimitationEra =
   | 'proj848'
   | 'custom';
 
-/**
- * Computes Lok Sabha seat apportionment using the Webster / Sainte-Laguë method
- * (used by Carnegie Endowment / Vaishnav & Hintson 2019).
- * When preserveCurrentFloor is true, every state/UT keeps at least its current seat count,
- * and remaining seats up to totalSeats are allocated by highest Webster quotient pop / (2*s + 1).
- * When preserveCurrentFloor is false (fixed 543), every state/UT starts with minimum 1 seat
- * (constitutionally small states/UTs retain >= 1 seat) and remaining seats use Webster.
- */
 export function computeWebsterApportionment(
   totalSeats: number,
   preserveCurrentFloor: boolean,
@@ -979,13 +1084,11 @@ export function computeWebsterApportionment(
     allocated += floor;
   }
 
-  // If totalSeats < allocated (shouldn't happen unless custom < 543 in floor mode), clamp safely
   while (allocated < totalSeats) {
     let bestId = STATES_DATA[0].id;
     let bestQuotient = -1;
 
     for (const s of STATES_DATA) {
-      // Micro-UTs with <1.5M pop stay capped at current seats in standard delimitation models
       if (s.type === 'ut' && s.id !== 'DL' && s.id !== 'JK' && seats[s.id] >= s.lsCurrent) {
         continue;
       }
@@ -1004,10 +1107,6 @@ export function computeWebsterApportionment(
   return seats;
 }
 
-/**
- * Computes proportional Rajya Sabha elected seats (233 elected pool) if Schedule IV
- * were revised based on 2026 population while keeping at least 1 seat for every current RS state/UT.
- */
 export function computeProjectedRajyaSabha(totalElected = 233): Record<string, number> {
   const seats: Record<string, number> = {};
   let allocated = 0;
@@ -1038,6 +1137,12 @@ export function computeProjectedRajyaSabha(totalElected = 233): Record<string, n
   return seats;
 }
 
+/** Computes 33% Women's Reservation seats (Nari Shakti Vandan Adhiniyam) */
+export function computeWomenSeats(seats: number | null): number {
+  if (!seats || seats <= 0) return 0;
+  return Math.floor(seats / 3);
+}
+
 export const FC_CRITERIA = [
   { key: 'incomeDistance', fc15: 45.0, fc16: 42.5 },
   { key: 'population2011', fc15: 15.0, fc16: 17.5 },
@@ -1048,11 +1153,31 @@ export const FC_CRITERIA = [
   { key: 'gdpContribution', fc15: 0.0, fc16: 10.0 },
 ] as const;
 
+export const UNION_FISCAL_WATERFALL = {
+  // Union Gross Tax Revenue composition (approx. PRS India / Union Budget FY25–FY26 structure)
+  divisiblePoolPct: 78, // ~76–80% enters divisible pool after cesses/surcharges & collection cost
+  cessesSurchargesPct: 16, // ~14–16% retained 100% by Union under Art 270/271
+  utAndCostPct: 6, // Cost of collection + UT share
+  effectiveStateShareOfGtrPct: 32, // 41% of 78% ≈ 32% of Gross Tax Revenue
+};
+
+export const MAJOR_CSS_SCHEMES = [
+  { name: 'MGNREGA (Rural Employment)', budget2526Cr: 86000, sharing: '100% wages + 75% material (Union)' },
+  { name: 'Jal Jeevan Mission (Tap Water)', budget2526Cr: 67000, sharing: '50:50 (90:10 NE/Hill States)' },
+  { name: 'PM-KISAN (Farmer Income Support)', budget2526Cr: 63500, sharing: '100% Central Sector Scheme' },
+  { name: 'Samagra Shiksha / School Ed.', budget2526Cr: 78572, sharing: '60:40 (90:10 NE/Hill States)' },
+  { name: 'National Health Mission (NHM)', budget2526Cr: 37227, sharing: '60:40 (90:10 NE/Hill States)' },
+];
+
 export const TOTALS = {
   lsCurrent: 543,
+  lsGeneral: STATES_DATA.reduce((a, s) => a + s.lsGeneral, 0),
+  lsSC: STATES_DATA.reduce((a, s) => a + s.lsSC, 0),
+  lsST: STATES_DATA.reduce((a, s) => a + s.lsST, 0),
   rsElected: 233,
   rsNominated: 12,
   rsTotal: 245,
+  statesCount: STATES_DATA.filter((s) => s.type === 'state').length,
   pop1971K: STATES_DATA.reduce((acc, s) => acc + s.pop1971K, 0),
   pop2011K: STATES_DATA.reduce((acc, s) => acc + s.pop2011K, 0),
   pop2026K: STATES_DATA.reduce((acc, s) => acc + s.pop2026K, 0),

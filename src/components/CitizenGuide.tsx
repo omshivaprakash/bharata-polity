@@ -1,5 +1,6 @@
-import React from 'react';
-import { getStateName, type LangCode, type TranslationPack } from '../i18n';
+import React, { useEffect, useState } from 'react';
+import { Volume2, Square } from 'lucide-react';
+import { getLanguageMeta, getStateName, type LangCode, type TranslationPack } from '../i18n';
 
 interface CitizenGuideProps {
   lang: LangCode;
@@ -7,6 +8,32 @@ interface CitizenGuideProps {
 }
 
 export const CitizenGuide: React.FC<CitizenGuideProps> = ({ lang, t }) => {
+  const [speakingIdx, setSpeakingIdx] = useState<number | null>(null);
+  const ttsSupported = typeof window !== 'undefined' && 'speechSynthesis' in window;
+
+  useEffect(() => {
+    return () => {
+      if (ttsSupported) window.speechSynthesis.cancel();
+    };
+  }, [lang, ttsSupported]);
+
+  function toggleSpeak(idx: number, text: string) {
+    if (!ttsSupported) return;
+    if (speakingIdx === idx) {
+      window.speechSynthesis.cancel();
+      setSpeakingIdx(null);
+      return;
+    }
+    window.speechSynthesis.cancel();
+    const utter = new SpeechSynthesisUtterance(text);
+    utter.lang = getLanguageMeta(lang).speechLang;
+    utter.rate = 0.96;
+    utter.onend = () => setSpeakingIdx(null);
+    utter.onerror = () => setSpeakingIdx(null);
+    setSpeakingIdx(idx);
+    window.speechSynthesis.speak(utter);
+  }
+
   const sections = [
     { q: t.guideQ1Title, a: t.guideQ1Body, badge: '1971 → 2026' },
     { q: t.guideQ2Title, a: t.guideQ2Body, badge: '543 vs 245' },
@@ -47,9 +74,7 @@ export const CitizenGuide: React.FC<CitizenGuideProps> = ({ lang, t }) => {
                 59%
               </div>
             </div>
-            <p className="mt-2 text-xs text-[var(--text-muted)]">
-              {t.fcVerticalNote}
-            </p>
+            <p className="mt-2 text-xs text-[var(--text-muted)]">{t.fcVerticalNote}</p>
           </div>
 
           {/* Diagram 2: One MP Representation Gap */}
@@ -68,7 +93,9 @@ export const CitizenGuide: React.FC<CitizenGuideProps> = ({ lang, t }) => {
                     style={{ width: '55%', backgroundColor: 'var(--bloc-south)' }}
                   />
                 </div>
-                <span className="w-20 text-right font-mono font-bold tabular-nums">~18–20 {t.unitLakh}</span>
+                <span className="w-20 text-right font-mono font-bold tabular-nums">
+                  ~18–20 {t.unitLakh}
+                </span>
               </div>
               <div className="flex items-center gap-2">
                 <span className="w-32 truncate font-semibold">
@@ -80,29 +107,51 @@ export const CitizenGuide: React.FC<CitizenGuideProps> = ({ lang, t }) => {
                     style={{ width: '94%', backgroundColor: 'var(--bloc-north)' }}
                   />
                 </div>
-                <span className="w-20 text-right font-mono font-bold tabular-nums">~30–33 {t.unitLakh}</span>
+                <span className="w-20 text-right font-mono font-bold tabular-nums">
+                  ~30–33 {t.unitLakh}
+                </span>
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Plain-Language Cards */}
+      {/* Plain-Language Cards with Read-Aloud */}
       <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-        {sections.map((sec) => (
-          <article
-            key={sec.q}
-            className="flex flex-col justify-between rounded-xl border border-[var(--border)] bg-[var(--bg-elevated)] p-5"
-          >
-            <div>
-              <div className="mb-2 inline-block rounded-full border border-[var(--border)] bg-[var(--bg-subtle)] px-2.5 py-0.5 text-xs font-bold text-[var(--accent-text)]">
-                {sec.badge}
+        {sections.map((sec, idx) => {
+          const isSpeaking = speakingIdx === idx;
+          return (
+            <article
+              key={sec.q}
+              className="flex flex-col justify-between rounded-xl border border-[var(--border)] bg-[var(--bg-elevated)] p-5"
+            >
+              <div>
+                <div className="mb-2 flex items-center justify-between gap-2">
+                  <span className="inline-block rounded-full border border-[var(--border)] bg-[var(--bg-subtle)] px-2.5 py-0.5 text-xs font-bold text-[var(--accent-text)]">
+                    {sec.badge}
+                  </span>
+                  {ttsSupported && (
+                    <button
+                      type="button"
+                      onClick={() => toggleSpeak(idx, `${sec.q}. ${sec.a}`)}
+                      aria-pressed={isSpeaking}
+                      className="inline-flex items-center gap-1 rounded-lg border border-[var(--border)] bg-[var(--bg)] px-2.5 py-1 text-xs font-semibold text-[var(--text-muted)] hover:border-[var(--accent)] hover:text-[var(--text)] cursor-pointer"
+                    >
+                      {isSpeaking ? (
+                        <Square className="h-3 w-3 text-[var(--loss)]" aria-hidden="true" />
+                      ) : (
+                        <Volume2 className="h-3.5 w-3.5 text-[var(--accent)]" aria-hidden="true" />
+                      )}
+                      <span>{isSpeaking ? t.stopReading : t.readAloud}</span>
+                    </button>
+                  )}
+                </div>
+                <h3 className="text-base font-bold leading-snug text-[var(--text)]">{sec.q}</h3>
+                <p className="mt-2.5 text-sm leading-relaxed text-[var(--text-muted)]">{sec.a}</p>
               </div>
-              <h3 className="text-base font-bold leading-snug text-[var(--text)]">{sec.q}</h3>
-              <p className="mt-2.5 text-sm leading-relaxed text-[var(--text-muted)]">{sec.a}</p>
-            </div>
-          </article>
-        ))}
+            </article>
+          );
+        })}
       </div>
     </div>
   );

@@ -1,7 +1,9 @@
 import React, { useMemo, useState } from 'react';
 import {
   STATES_DATA,
+  TOTALS,
   computeWebsterApportionment,
+  computeWomenSeats,
   type DelimitationEra,
   type RegionId,
 } from '../data/indiaData';
@@ -15,6 +17,7 @@ interface ParliamentHemicycleProps {
   rsSeatsMap: Record<string, number>;
   rsMode: 'current' | 'projected';
   onRsModeChange: (m: 'current' | 'projected') => void;
+  womenQuota: boolean;
 }
 
 const REGIONS_ORDER: RegionId[] = ['north', 'west', 'east', 'south', 'northeast', 'islands'];
@@ -37,10 +40,17 @@ interface SeatDot {
   region: RegionId | 'nominated';
   stateName: string;
   stateId: string;
+  womenReserved?: boolean;
 }
 
 function generateHemicycleDots(
-  items: { stateId: string; stateName: string; region: RegionId | 'nominated'; count: number }[],
+  items: {
+    stateId: string;
+    stateName: string;
+    region: RegionId | 'nominated';
+    count: number;
+    womenCount?: number;
+  }[],
   rows: number,
   innerRadius: number,
   outerRadius: number,
@@ -95,6 +105,7 @@ function generateHemicycleDots(
   const dotRadius = totalSeats > 650 ? 3.2 : totalSeats > 300 ? 4.1 : 5.6;
 
   for (const item of items) {
+    const wCount = item.womenCount ?? 0;
     for (let k = 0; k < item.count && cursor < slots.length; k++) {
       const slot = slots[cursor++];
       dots.push({
@@ -105,6 +116,7 @@ function generateHemicycleDots(
         region: item.region,
         stateName: item.stateName,
         stateId: item.stateId,
+        womenReserved: k < wCount,
       });
     }
   }
@@ -118,6 +130,7 @@ export const ParliamentHemicycle: React.FC<ParliamentHemicycleProps> = ({
   rsSeatsMap,
   rsMode,
   onRsModeChange,
+  womenQuota,
 }) => {
   const [activeBlocs, setActiveBlocs] = useState<Record<RegionId, boolean>>({
     north: true,
@@ -139,7 +152,13 @@ export const ParliamentHemicycle: React.FC<ParliamentHemicycleProps> = ({
   };
 
   const lsItems = useMemo(() => {
-    const list: { stateId: string; stateName: string; region: RegionId; count: number }[] = [];
+    const list: {
+      stateId: string;
+      stateName: string;
+      region: RegionId;
+      count: number;
+      womenCount: number;
+    }[] = [];
     for (const reg of REGIONS_ORDER) {
       const statesInReg = STATES_DATA.filter((s) => s.region === reg);
       for (const s of statesInReg) {
@@ -150,15 +169,18 @@ export const ParliamentHemicycle: React.FC<ParliamentHemicycleProps> = ({
             stateName: getStateName(s.id, lang, s.name),
             region: reg,
             count: cnt,
+            womenCount: womenQuota ? computeWomenSeats(cnt) : 0,
           });
         }
       }
     }
     return list;
-  }, [eraSeats, lang]);
+  }, [eraSeats, lang, womenQuota]);
 
   const totalLs = lsItems.reduce((a, b) => a + b.count, 0);
+  const totalWomenLs = lsItems.reduce((a, b) => a + b.womenCount, 0);
   const lsMajority = Math.floor(totalLs / 2) + 1;
+  const lsTwoThirds = Math.ceil((totalLs * 2) / 3);
   const lsRows = totalLs > 650 ? 13 : 10;
 
   const lsDots = useMemo(
@@ -200,25 +222,31 @@ export const ParliamentHemicycle: React.FC<ParliamentHemicycleProps> = ({
     [rsItems]
   );
 
-  // Coalition totals
+  // Coalition totals (including full States count for Art. 368 ratification)
   const blocTotals = useMemo(() => {
-    const map: Record<RegionId, { ls: number; rs: number }> = {
-      north: { ls: 0, rs: 0 },
-      south: { ls: 0, rs: 0 },
-      west: { ls: 0, rs: 0 },
-      east: { ls: 0, rs: 0 },
-      northeast: { ls: 0, rs: 0 },
-      islands: { ls: 0, rs: 0 },
+    const map: Record<RegionId, { ls: number; rs: number; states: number }> = {
+      north: { ls: 0, rs: 0, states: 0 },
+      south: { ls: 0, rs: 0, states: 0 },
+      west: { ls: 0, rs: 0, states: 0 },
+      east: { ls: 0, rs: 0, states: 0 },
+      northeast: { ls: 0, rs: 0, states: 0 },
+      islands: { ls: 0, rs: 0, states: 0 },
     };
     for (const s of STATES_DATA) {
       map[s.region].ls += eraSeats[s.id] ?? 0;
       map[s.region].rs += rsSeatsMap[s.id] ?? s.rsCurrent;
+      if (s.type === 'state') map[s.region].states += 1;
     }
     return map;
   }, [eraSeats, rsSeatsMap]);
 
   const coalitionLs = REGIONS_ORDER.reduce((sum, r) => sum + (activeBlocs[r] ? blocTotals[r].ls : 0), 0);
   const coalitionRs = REGIONS_ORDER.reduce((sum, r) => sum + (activeBlocs[r] ? blocTotals[r].rs : 0), 0);
+  const coalitionStates = REGIONS_ORDER.reduce(
+    (sum, r) => sum + (activeBlocs[r] ? blocTotals[r].states : 0),
+    0
+  );
+  const stateRatificationThreshold = Math.ceil(TOTALS.statesCount / 2); // 14 of 28 states
 
   // South vs Hindi Heartland vs Rest of India across 3 key eras
   const blocComparisonEras = useMemo(() => {
@@ -272,7 +300,13 @@ export const ParliamentHemicycle: React.FC<ParliamentHemicycleProps> = ({
               </h2>
               <p className="text-xs text-[var(--text-muted)]">
                 {t.majorityMark}: <strong className="text-[var(--text)] tabular-nums">{lsMajority}</strong> ·{' '}
-                {t.twoThirdsMark}: <strong className="text-[var(--text)] tabular-nums">{Math.ceil((totalLs * 2) / 3)}</strong>
+                {t.twoThirdsMark}: <strong className="text-[var(--text)] tabular-nums">{lsTwoThirds}</strong>
+                {womenQuota && (
+                  <>
+                    {' '}
+                    · <strong className="text-[var(--accent-text)] tabular-nums">♀ {totalWomenLs}</strong>
+                  </>
+                )}
               </p>
             </div>
           </div>
@@ -290,6 +324,8 @@ export const ParliamentHemicycle: React.FC<ParliamentHemicycleProps> = ({
                   r={dot.r}
                   fill={dot.color}
                   fillOpacity={isHighlighted ? 0.96 : 0.25}
+                  stroke={dot.womenReserved ? '#ec4899' : 'none'}
+                  strokeWidth={dot.womenReserved ? 1.5 : 0}
                   className="transition-opacity duration-150 cursor-pointer"
                   onMouseEnter={() => setHoverSeat(dot)}
                   onMouseLeave={() => setHoverSeat(null)}
@@ -452,7 +488,9 @@ export const ParliamentHemicycle: React.FC<ParliamentHemicycleProps> = ({
                 <div className="mt-1.5 text-xs font-bold text-[var(--text)]">{regionLabels[reg]}</div>
                 <div className="mt-1 text-xs tabular-nums text-[var(--text-muted)]">
                   LS: <strong className="text-[var(--text)]">{stats.ls}</strong> · RS:{' '}
-                  <strong className="text-[var(--text)]">{stats.rs}</strong>
+                  <strong className="text-[var(--text)]">{stats.rs}</strong> ·{' '}
+                  {stats.states}{' '}
+                  {lang === 'en' && stats.states !== 1 ? 'States' : t.stateTypeState}
                 </div>
               </button>
             );
@@ -516,6 +554,64 @@ export const ParliamentHemicycle: React.FC<ParliamentHemicycleProps> = ({
                 style={{ left: `${(rsTwoThirds / totalRs) * 100}%` }}
               />
             </div>
+          </div>
+        </div>
+
+        {/* Article 368 Constitutional Amendment & Federal Ratification Check */}
+        <div className="mt-4 rounded-xl border border-[var(--border)] bg-[var(--bg-subtle)] p-3.5">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h4 className="text-sm font-bold text-[var(--text)]">{t.art368Title}</h4>
+              <p className="text-xs text-[var(--text-muted)]">{t.art368Desc}</p>
+            </div>
+            <span
+              className="rounded-full px-3 py-1 text-xs font-bold tabular-nums"
+              style={{
+                color:
+                  coalitionLs >= lsTwoThirds &&
+                  coalitionRs >= rsTwoThirds &&
+                  coalitionStates >= stateRatificationThreshold
+                    ? 'var(--gain)'
+                    : 'var(--loss)',
+                backgroundColor:
+                  coalitionLs >= lsTwoThirds &&
+                  coalitionRs >= rsTwoThirds &&
+                  coalitionStates >= stateRatificationThreshold
+                    ? 'var(--gain-bg)'
+                    : 'var(--loss-bg)',
+              }}
+            >
+              LS {coalitionLs}/{lsTwoThirds} · RS {coalitionRs}/{rsTwoThirds} ·{' '}
+              {t.stateAssembliesLabel} {coalitionStates}/{TOTALS.statesCount}
+            </span>
+          </div>
+          <div className="mt-2.5 flex items-center gap-3 text-xs">
+            <span className="font-semibold text-[var(--text)]">
+              {t.stateAssembliesLabel}: {coalitionStates} / {TOTALS.statesCount}
+            </span>
+            <div className="relative h-3 flex-1 overflow-hidden rounded-full bg-[var(--bg-muted)]">
+              <div
+                className="h-full transition-all duration-300"
+                style={{
+                  width: `${(coalitionStates / TOTALS.statesCount) * 100}%`,
+                  backgroundColor:
+                    coalitionStates >= stateRatificationThreshold ? 'var(--gain)' : 'var(--accent)',
+                }}
+              />
+              <div
+                className="absolute top-0 bottom-0 w-0.5 bg-[var(--text)]"
+                style={{ left: `${(stateRatificationThreshold / TOTALS.statesCount) * 100}%` }}
+              />
+            </div>
+            <span
+              className="font-semibold"
+              style={{
+                color:
+                  coalitionStates >= stateRatificationThreshold ? 'var(--gain)' : 'var(--loss)',
+              }}
+            >
+              {coalitionStates >= stateRatificationThreshold ? t.ratificationMet : t.ratificationShort}
+            </span>
           </div>
         </div>
       </section>

@@ -1,6 +1,6 @@
-import type { LangCode, TranslationPack } from './types';
+import type { BaseTranslationPack, LangCode } from './types';
 
-export const TRANSLATIONS_PART2: Record<Extract<LangCode, 'bn' | 'mr' | 'gu' | 'or' | 'pa' | 'as'>, TranslationPack> = {
+export const TRANSLATIONS_PART2: Record<Extract<LangCode, 'bn' | 'mr' | 'gu' | 'or' | 'pa' | 'as'>, BaseTranslationPack> = {
   bn: {
     appTitle: 'ভারত (India) রাজনীতি',
     appSubtitle: 'সীমানা পুনর্নির্ধারণ, সংসদীয় ক্ষমতা ও আর্থিক যুক্তরাষ্ট্রবাদ',

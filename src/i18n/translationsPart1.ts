@@ -1,6 +1,6 @@
-import type { LangCode, TranslationPack } from './types';
+import type { BaseTranslationPack, LangCode } from './types';
 
-export const TRANSLATIONS_PART1: Record<Extract<LangCode, 'en' | 'hi' | 'kn' | 'ta' | 'te' | 'ml'>, TranslationPack> = {
+export const TRANSLATIONS_PART1: Record<Extract<LangCode, 'en' | 'hi' | 'kn' | 'ta' | 'te' | 'ml'>, BaseTranslationPack> = {
   en: {
     appTitle: 'Bharata (India) Polity',
     appSubtitle: 'Delimitation, Parliament Power & Fiscal Federalism Explorer',

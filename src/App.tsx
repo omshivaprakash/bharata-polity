@@ -10,6 +10,9 @@ import {
   Moon,
   Languages,
   FileText,
+  Scale,
+  Share2,
+  Check,
 } from 'lucide-react';
 import {
   STATES_DATA,
@@ -18,7 +21,7 @@ import {
   type DelimitationEra,
   type RegionId,
 } from './data/indiaData';
-import { LANGUAGES, TRANSLATIONS, type LangCode } from './i18n';
+import { LANGUAGES, TRANSLATIONS, getLanguageMeta, type LangCode } from './i18n';
 import { IndiaMap, type MapMetric } from './components/IndiaMap';
 import { StateDetailCard } from './components/StateDetailCard';
 import { ParliamentHemicycle } from './components/ParliamentHemicycle';
@@ -26,12 +29,74 @@ import { HistoricalCompare } from './components/HistoricalCompare';
 import { FiscalFederalism } from './components/FiscalFederalism';
 import { CitizenGuide } from './components/CitizenGuide';
 import { StatesDataTable } from './components/StatesDataTable';
+import { StateComparator } from './components/StateComparator';
 import { SourcesDialog } from './components/SourcesDialog';
 
-type TabId = 'map' | 'parliament' | 'history' | 'fiscal' | 'guide' | 'table';
+type TabId = 'map' | 'parliament' | 'history' | 'compare' | 'fiscal' | 'guide' | 'table';
+
+const VALID_TABS = new Set<TabId>([
+  'map',
+  'parliament',
+  'history',
+  'compare',
+  'fiscal',
+  'guide',
+  'table',
+]);
+const VALID_ERAS = new Set<DelimitationEra>([
+  'era1952',
+  'era1967',
+  'current',
+  'proj543',
+  'proj848',
+  'custom',
+]);
+const VALID_METRICS = new Set<MapMetric>([
+  'lsSeats',
+  'seatChange',
+  'rsSeats',
+  'citizensPerMp',
+  'gsdp',
+  'gst',
+  'returnPerRupee',
+  'fc16Share',
+]);
+const VALID_LANGS = new Set<LangCode>(LANGUAGES.map((l) => l.code));
+const VALID_STATES = new Set<string>(STATES_DATA.map((s) => s.id));
+
+function readInitialQuery() {
+  if (typeof window === 'undefined') {
+    return {
+      lang: 'en' as LangCode,
+      tab: 'map' as TabId,
+      era: 'current' as DelimitationEra,
+      state: 'KA',
+      metric: 'lsSeats' as MapMetric,
+      women: false,
+    };
+  }
+  const p = new URLSearchParams(window.location.search);
+  const qLang = p.get('lang') as LangCode | null;
+  const qTab = p.get('tab') as TabId | null;
+  const qEra = p.get('era') as DelimitationEra | null;
+  const qState = p.get('state')?.toUpperCase() ?? null;
+  const qMetric = p.get('metric') as MapMetric | null;
+  const qWomen = p.get('women') === '1';
+
+  return {
+    lang: qLang && VALID_LANGS.has(qLang) ? qLang : ('en' as LangCode),
+    tab: qTab && VALID_TABS.has(qTab) ? qTab : ('map' as TabId),
+    era: qEra && VALID_ERAS.has(qEra) ? qEra : ('current' as DelimitationEra),
+    state: qState && VALID_STATES.has(qState) ? qState : 'KA',
+    metric: qMetric && VALID_METRICS.has(qMetric) ? qMetric : ('lsSeats' as MapMetric),
+    women: qWomen,
+  };
+}
 
 export function App() {
-  const [lang, setLang] = useState<LangCode>('en');
+  const initial = useMemo(() => readInitialQuery(), []);
+
+  const [lang, setLang] = useState<LangCode>(initial.lang);
   const [theme, setTheme] = useState<'light' | 'dark'>(() => {
     if (typeof window !== 'undefined' && window.matchMedia?.('(prefers-color-scheme: dark)').matches) {
       return 'dark';
@@ -39,26 +104,55 @@ export function App() {
     return 'light';
   });
 
-  const [activeTab, setActiveTab] = useState<TabId>('map');
-  const [era, setEra] = useState<DelimitationEra>('current');
+  const [activeTab, setActiveTab] = useState<TabId>(initial.tab);
+  const [era, setEra] = useState<DelimitationEra>(initial.era);
   const [customSeats, setCustomSeats] = useState<number>(848);
   const [protectFloor, setProtectFloor] = useState<boolean>(true);
+  const [womenQuota, setWomenQuota] = useState<boolean>(initial.women);
   const [rsMode, setRsMode] = useState<'current' | 'projected'>('current');
-  const [mapMetric, setMapMetric] = useState<MapMetric>('lsSeats');
-  const [selectedStateId, setSelectedStateId] = useState<string>('KA');
+  const [mapMetric, setMapMetric] = useState<MapMetric>(initial.metric);
+  const [selectedStateId, setSelectedStateId] = useState<string>(initial.state);
   const [highlightRegion, setHighlightRegion] = useState<RegionId | 'all'>('all');
   const [sourcesOpen, setSourcesOpen] = useState<boolean>(false);
+  const [copiedShare, setCopiedShare] = useState<boolean>(false);
 
   const t = TRANSLATIONS[lang];
+  const langMeta = getLanguageMeta(lang);
 
   useEffect(() => {
     document.documentElement.lang = lang;
+    document.documentElement.dir = langMeta.dir;
     document.title = `${t.appTitle} — ${t.appSubtitle}`;
-  }, [lang, t.appTitle, t.appSubtitle]);
+  }, [lang, langMeta.dir, t.appTitle, t.appSubtitle]);
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
   }, [theme]);
+
+  // Keep shareable URL query synced cleanly
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const p = new URLSearchParams();
+    if (lang !== 'en') p.set('lang', lang);
+    if (activeTab !== 'map') p.set('tab', activeTab);
+    if (era !== 'current') p.set('era', era);
+    if (selectedStateId !== 'KA') p.set('state', selectedStateId);
+    if (mapMetric !== 'lsSeats') p.set('metric', mapMetric);
+    if (womenQuota) p.set('women', '1');
+    const qs = p.toString();
+    const newUrl = qs ? `${window.location.pathname}?${qs}` : window.location.pathname;
+    window.history.replaceState(null, '', newUrl);
+  }, [lang, activeTab, era, selectedStateId, mapMetric, womenQuota]);
+
+  async function handleCopyShareLink() {
+    try {
+      await navigator.clipboard.writeText(window.location.href);
+      setCopiedShare(true);
+      setTimeout(() => setCopiedShare(false), 2000);
+    } catch {
+      // Clipboard API may be unavailable in non-secure contexts
+    }
+  }
 
   // Compute Lok Sabha seats map for active era
   const eraSeats = useMemo<Record<string, number | null>>(() => {
@@ -86,7 +180,6 @@ export function App() {
     return computeWebsterApportionment(customSeats, protectFloor);
   }, [era, customSeats, protectFloor]);
 
-  // Compute Rajya Sabha seats map
   const rsSeatsMap = useMemo<Record<string, number>>(() => {
     if (rsMode === 'projected') {
       return computeProjectedRajyaSabha(233);
@@ -101,7 +194,6 @@ export function App() {
     [eraSeats]
   );
 
-  // Regional summary KPIs for top strip
   const regionSummary = useMemo(() => {
     let hindi = 0;
     let south = 0;
@@ -140,6 +232,7 @@ export function App() {
     { id: 'map', label: t.tabMapPower, icon: <MapIcon className="h-4 w-4" aria-hidden="true" /> },
     { id: 'parliament', label: t.tabParliament, icon: <Landmark className="h-4 w-4" aria-hidden="true" /> },
     { id: 'history', label: t.tabHistoryCompare, icon: <History className="h-4 w-4" aria-hidden="true" /> },
+    { id: 'compare', label: t.tabCompareStates, icon: <Scale className="h-4 w-4" aria-hidden="true" /> },
     { id: 'fiscal', label: t.tabFiscalEconomy, icon: <IndianRupee className="h-4 w-4" aria-hidden="true" /> },
     { id: 'guide', label: t.tabCitizenGuide, icon: <BookOpen className="h-4 w-4" aria-hidden="true" /> },
     { id: 'table', label: t.tabAllStatesTable, icon: <Table2 className="h-4 w-4" aria-hidden="true" /> },
@@ -172,7 +265,7 @@ export function App() {
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
-            {/* Language Selector */}
+            {/* 23-Language Selector */}
             <div className="flex items-center gap-1.5 rounded-lg border border-[var(--border-strong)] bg-[var(--bg)] px-2.5 py-1">
               <Languages className="h-4 w-4 text-[var(--accent)]" aria-hidden="true" />
               <label htmlFor="language-select" className="visually-hidden">
@@ -191,6 +284,22 @@ export function App() {
                 ))}
               </select>
             </div>
+
+            {/* Share Deep Link */}
+            <button
+              type="button"
+              onClick={handleCopyShareLink}
+              className="flex items-center gap-1.5 rounded-lg border border-[var(--border-strong)] bg-[var(--bg)] px-2.5 py-1.5 text-xs font-semibold text-[var(--text)] hover:bg-[var(--bg-muted)] cursor-pointer"
+            >
+              {copiedShare ? (
+                <Check className="h-4 w-4 text-[var(--gain)]" aria-hidden="true" />
+              ) : (
+                <Share2 className="h-4 w-4" aria-hidden="true" />
+              )}
+              <span className="hidden sm:inline">
+                {copiedShare ? t.copiedLink : t.copyShareLink}
+              </span>
+            </button>
 
             {/* Theme Toggle */}
             <button
@@ -211,7 +320,7 @@ export function App() {
           </div>
         </div>
 
-        {/* Navigation Tabs (Single row, horizontal scroll on mobile) */}
+        {/* Navigation Tabs */}
         <nav aria-label="Primary sections" className="mx-auto max-w-7xl px-4">
           <div
             role="tablist"
@@ -290,15 +399,27 @@ export function App() {
                 </div>
               </div>
 
-              {/* Total Seats & Majority Quick Badge */}
-              <div className="flex items-center gap-3 text-xs">
+              <div className="flex flex-wrap items-center gap-2 text-xs">
+                {/* 33% Women's Reservation Toggle */}
+                <button
+                  type="button"
+                  aria-pressed={womenQuota}
+                  onClick={() => setWomenQuota((w) => !w)}
+                  className={`rounded-lg border px-2.5 py-1 font-semibold cursor-pointer transition-colors ${
+                    womenQuota
+                      ? 'border-pink-500 bg-pink-500/15 text-pink-700 dark:text-pink-300'
+                      : 'border-[var(--border)] bg-[var(--bg)] text-[var(--text-muted)] hover:text-[var(--text)]'
+                  }`}
+                >
+                  ♀ {t.womenQuotaLabel}
+                </button>
+
                 <span className="rounded-md bg-[var(--bg-subtle)] px-2.5 py-1 font-mono font-bold tabular-nums">
                   {t.lokSabha}: {totalEraSeats} ({t.majorityMark}: {Math.floor(totalEraSeats / 2) + 1})
                 </span>
               </div>
             </div>
 
-            {/* Custom Simulator Slider */}
             {era === 'custom' && (
               <div className="mt-3 flex flex-wrap items-center gap-4 border-t border-[var(--border)] pt-3 text-xs">
                 <label className="flex items-center gap-3 font-semibold">
@@ -328,7 +449,6 @@ export function App() {
               </div>
             )}
 
-            {/* Era Context + Regional Share Summary Bar */}
             <div className="mt-3 flex flex-col gap-2 border-t border-[var(--border)] pt-2.5 text-xs lg:flex-row lg:items-center lg:justify-between">
               <p className="text-[var(--text-muted)]">{eraNoteMap[era]}</p>
               <div className="flex flex-wrap items-center gap-3 shrink-0 font-mono tabular-nums">
@@ -379,6 +499,7 @@ export function App() {
               era={era}
               eraSeats={eraSeats}
               rsSeatsMap={rsSeatsMap}
+              womenQuota={womenQuota}
             />
           </div>
         )}
@@ -393,6 +514,7 @@ export function App() {
               rsSeatsMap={rsSeatsMap}
               rsMode={rsMode}
               onRsModeChange={setRsMode}
+              womenQuota={womenQuota}
             />
           </div>
         )}
@@ -407,6 +529,12 @@ export function App() {
                 setActiveTab('map');
               }}
             />
+          </div>
+        )}
+
+        {activeTab === 'compare' && (
+          <div role="tabpanel" aria-labelledby="tab-compare">
+            <StateComparator lang={lang} t={t} womenQuota={womenQuota} />
           </div>
         )}
 
@@ -442,6 +570,7 @@ export function App() {
                 setSelectedStateId(id);
                 setActiveTab('map');
               }}
+              womenQuota={womenQuota}
             />
           </div>
         )}

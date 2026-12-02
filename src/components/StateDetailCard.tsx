@@ -1,5 +1,11 @@
 import React from 'react';
-import { STATES_DATA, TOTALS, type DelimitationEra, type RegionId } from '../data/indiaData';
+import {
+  STATES_DATA,
+  TOTALS,
+  computeWomenSeats,
+  type DelimitationEra,
+  type RegionId,
+} from '../data/indiaData';
 import { formatIndianNumber, getStateName, type LangCode, type TranslationPack } from '../i18n';
 
 interface StateDetailCardProps {
@@ -9,6 +15,7 @@ interface StateDetailCardProps {
   era: DelimitationEra;
   eraSeats: Record<string, number | null>;
   rsSeatsMap: Record<string, number>;
+  womenQuota: boolean;
 }
 
 const REGION_BADGE: Record<RegionId, { color: string; bg: string }> = {
@@ -27,6 +34,7 @@ export const StateDetailCard: React.FC<StateDetailCardProps> = ({
   era,
   eraSeats,
   rsSeatsMap,
+  womenQuota,
 }) => {
   const state = STATES_DATA.find((s) => s.id === stateId) ?? STATES_DATA[0];
   const seats = eraSeats[state.id];
@@ -109,6 +117,22 @@ export const StateDetailCard: React.FC<StateDetailCardProps> = ({
           </div>
           <div className="mt-0.5 text-xs text-[var(--text-muted)] tabular-nums">
             {lsShare.toFixed(1)}% ({t.eraCurrent.split(' ')[0]}: {state.lsCurrent})
+          </div>
+          <div className="mt-1.5 flex flex-wrap gap-1 text-[11px] tabular-nums">
+            <span className="rounded bg-[var(--bg-muted)] px-1.5 py-0.5 font-medium">
+              {t.generalSeats}: {state.lsGeneral}
+            </span>
+            <span className="rounded bg-[var(--bg-muted)] px-1.5 py-0.5 font-medium">
+              {t.scSeats}: {state.lsSC}
+            </span>
+            <span className="rounded bg-[var(--bg-muted)] px-1.5 py-0.5 font-medium">
+              {t.stSeats}: {state.lsST}
+            </span>
+            {womenQuota && seats !== null && (
+              <span className="rounded bg-[var(--accent-bg)] px-1.5 py-0.5 font-bold text-[var(--accent-text)]">
+                ♀ {t.womenSeatsLabel}: {computeWomenSeats(seats)}
+              </span>
+            )}
           </div>
         </div>
 

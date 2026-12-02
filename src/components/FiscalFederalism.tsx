@@ -1,5 +1,12 @@
 import React, { useMemo, useState } from 'react';
-import { FC_CRITERIA, STATES_DATA, TOTALS, type RegionId } from '../data/indiaData';
+import {
+  FC_CRITERIA,
+  MAJOR_CSS_SCHEMES,
+  STATES_DATA,
+  TOTALS,
+  UNION_FISCAL_WATERFALL,
+  type RegionId,
+} from '../data/indiaData';
 import { formatIndianNumber, getStateName, type LangCode, type TranslationPack } from '../i18n';
 
 interface FiscalFederalismProps {
@@ -312,6 +319,101 @@ export const FiscalFederalism: React.FC<FiscalFederalismProps> = ({
           ))}
         </div>
       </section>
+
+      {/* Union Gross Tax Waterfall (Cesses & Surcharges) + Centrally Sponsored Schemes */}
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+        <section className="rounded-xl border border-[var(--border)] bg-[var(--bg-elevated)] p-4 sm:p-5">
+          <h3 className="text-base font-bold text-[var(--text)]">{t.cessSurchargeTitle}</h3>
+          <p className="mt-1 text-xs text-[var(--text-muted)]">{t.cessSurchargeDesc}</p>
+
+          <div className="mt-4 space-y-3 text-xs">
+            <div>
+              <div className="mb-1 flex justify-between font-semibold">
+                <span>100% Union Gross Tax Revenue (GTR)</span>
+                <span className="tabular-nums">100%</span>
+              </div>
+              <div className="flex h-7 w-full overflow-hidden rounded-lg text-[11px] font-bold text-white">
+                <div
+                  style={{
+                    width: `${UNION_FISCAL_WATERFALL.divisiblePoolPct}%`,
+                    backgroundColor: 'var(--bloc-west)',
+                  }}
+                  className="flex items-center justify-center tabular-nums"
+                >
+                  Divisible Pool (~{UNION_FISCAL_WATERFALL.divisiblePoolPct}%)
+                </div>
+                <div
+                  style={{
+                    width: `${UNION_FISCAL_WATERFALL.cessesSurchargesPct}%`,
+                    backgroundColor: 'var(--bloc-north)',
+                  }}
+                  className="flex items-center justify-center tabular-nums"
+                >
+                  Cess (~{UNION_FISCAL_WATERFALL.cessesSurchargesPct}%)
+                </div>
+                <div
+                  style={{
+                    width: `${UNION_FISCAL_WATERFALL.utAndCostPct}%`,
+                    backgroundColor: 'var(--text-subtle)',
+                  }}
+                  className="flex items-center justify-center tabular-nums"
+                >
+                  6%
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <div className="mb-1 flex justify-between font-semibold">
+                <span>Effective State Share of Total Gross Tax Revenue</span>
+                <span className="tabular-nums text-[var(--accent-text)]">
+                  ~{UNION_FISCAL_WATERFALL.effectiveStateShareOfGtrPct}% (vs 41% nominal)
+                </span>
+              </div>
+              <div className="flex h-7 w-full overflow-hidden rounded-lg text-[11px] font-bold text-white">
+                <div
+                  style={{
+                    width: `${UNION_FISCAL_WATERFALL.effectiveStateShareOfGtrPct}%`,
+                    backgroundColor: 'var(--bloc-south)',
+                  }}
+                  className="flex items-center justify-center tabular-nums"
+                >
+                  ~32% to States
+                </div>
+                <div
+                  style={{
+                    width: `${100 - UNION_FISCAL_WATERFALL.effectiveStateShareOfGtrPct}%`,
+                    backgroundColor: 'var(--bloc-west)',
+                  }}
+                  className="flex items-center justify-center tabular-nums"
+                >
+                  ~68% Retained by Union (incl. Cess &amp; Surcharges)
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section className="rounded-xl border border-[var(--border)] bg-[var(--bg-elevated)] p-4 sm:p-5">
+          <h3 className="text-base font-bold text-[var(--text)]">{t.cssSchemesTitle}</h3>
+          <div className="mt-3 space-y-2.5">
+            {MAJOR_CSS_SCHEMES.map((sch) => (
+              <div
+                key={sch.name}
+                className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-[var(--border)] bg-[var(--bg-subtle)] px-3 py-2 text-xs"
+              >
+                <div>
+                  <div className="font-bold text-[var(--text)]">{sch.name}</div>
+                  <div className="text-[11px] text-[var(--text-muted)]">{sch.sharing}</div>
+                </div>
+                <div className="font-mono font-bold text-[var(--accent-text)] tabular-nums">
+                  ₹{formatIndianNumber(sch.budget2526Cr)} {t.unitCrore}
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+      </div>
     </div>
   );
 };

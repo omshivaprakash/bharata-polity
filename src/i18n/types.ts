@@ -10,30 +10,54 @@ export type LangCode =
   | 'gu'
   | 'or'
   | 'pa'
-  | 'as';
+  | 'as'
+  | 'ur'
+  | 'ks'
+  | 'sd'
+  | 'kok'
+  | 'mai'
+  | 'doi'
+  | 'ne'
+  | 'mni'
+  | 'sat'
+  | 'brx'
+  | 'sa';
 
 export interface LanguageOption {
   code: LangCode;
   nativeName: string;
   englishName: string;
+  dir: 'ltr' | 'rtl';
+  speechLang: string;
 }
 
 export const LANGUAGES: LanguageOption[] = [
-  { code: 'en', nativeName: 'English', englishName: 'English' },
-  { code: 'hi', nativeName: 'हिन्दी', englishName: 'Hindi' },
-  { code: 'kn', nativeName: 'ಕನ್ನಡ', englishName: 'Kannada' },
-  { code: 'ta', nativeName: 'தமிழ்', englishName: 'Tamil' },
-  { code: 'te', nativeName: 'తెలుగు', englishName: 'Telugu' },
-  { code: 'ml', nativeName: 'മലയാളം', englishName: 'Malayalam' },
-  { code: 'bn', nativeName: 'বাংলা', englishName: 'Bengali' },
-  { code: 'mr', nativeName: 'मराठी', englishName: 'Marathi' },
-  { code: 'gu', nativeName: 'ગુજરાતી', englishName: 'Gujarati' },
-  { code: 'or', nativeName: 'ଓଡ଼ିଆ', englishName: 'Odia' },
-  { code: 'pa', nativeName: 'ਪੰਜਾਬੀ', englishName: 'Punjabi' },
-  { code: 'as', nativeName: 'অসমীয়া', englishName: 'Assamese' },
+  { code: 'en', nativeName: 'English', englishName: 'English', dir: 'ltr', speechLang: 'en-IN' },
+  { code: 'hi', nativeName: 'हिन्दी', englishName: 'Hindi', dir: 'ltr', speechLang: 'hi-IN' },
+  { code: 'kn', nativeName: 'ಕನ್ನಡ', englishName: 'Kannada', dir: 'ltr', speechLang: 'kn-IN' },
+  { code: 'ta', nativeName: 'தமிழ்', englishName: 'Tamil', dir: 'ltr', speechLang: 'ta-IN' },
+  { code: 'te', nativeName: 'తెలుగు', englishName: 'Telugu', dir: 'ltr', speechLang: 'te-IN' },
+  { code: 'ml', nativeName: 'മലയാളം', englishName: 'Malayalam', dir: 'ltr', speechLang: 'ml-IN' },
+  { code: 'bn', nativeName: 'বাংলা', englishName: 'Bengali', dir: 'ltr', speechLang: 'bn-IN' },
+  { code: 'mr', nativeName: 'मराठी', englishName: 'Marathi', dir: 'ltr', speechLang: 'mr-IN' },
+  { code: 'gu', nativeName: 'ગુજરાતી', englishName: 'Gujarati', dir: 'ltr', speechLang: 'gu-IN' },
+  { code: 'or', nativeName: 'ଓଡ଼ିଆ', englishName: 'Odia', dir: 'ltr', speechLang: 'or-IN' },
+  { code: 'pa', nativeName: 'ਪੰਜਾਬੀ', englishName: 'Punjabi', dir: 'ltr', speechLang: 'pa-IN' },
+  { code: 'as', nativeName: 'অসমীয়া', englishName: 'Assamese', dir: 'ltr', speechLang: 'as-IN' },
+  { code: 'ur', nativeName: 'اُردُو', englishName: 'Urdu', dir: 'rtl', speechLang: 'ur-IN' },
+  { code: 'ks', nativeName: 'کٲشُر', englishName: 'Kashmiri', dir: 'rtl', speechLang: 'ks-IN' },
+  { code: 'sd', nativeName: 'سنڌي', englishName: 'Sindhi', dir: 'rtl', speechLang: 'sd-IN' },
+  { code: 'kok', nativeName: 'कोंकणी', englishName: 'Konkani', dir: 'ltr', speechLang: 'kok-IN' },
+  { code: 'mai', nativeName: 'मैथिली', englishName: 'Maithili', dir: 'ltr', speechLang: 'mai-IN' },
+  { code: 'doi', nativeName: 'डोगरी', englishName: 'Dogri', dir: 'ltr', speechLang: 'doi-IN' },
+  { code: 'ne', nativeName: 'नेपाली', englishName: 'Nepali', dir: 'ltr', speechLang: 'ne-IN' },
+  { code: 'mni', nativeName: 'ꯃꯩꯇꯩꯂꯣꯟ', englishName: 'Manipuri', dir: 'ltr', speechLang: 'mni-IN' },
+  { code: 'sat', nativeName: 'ᱥᱟᱱᱛᱟᱲᱤ', englishName: 'Santali', dir: 'ltr', speechLang: 'sat-IN' },
+  { code: 'brx', nativeName: 'बड़ो', englishName: 'Bodo', dir: 'ltr', speechLang: 'brx-IN' },
+  { code: 'sa', nativeName: 'संस्कृतम्', englishName: 'Sanskrit', dir: 'ltr', speechLang: 'sa-IN' },
 ];
 
-export interface TranslationPack {
+export interface BaseTranslationPack {
   appTitle: string;
   appSubtitle: string;
   skipToContent: string;
@@ -41,7 +65,6 @@ export interface TranslationPack {
   themeToggleLight: string;
   themeToggleDark: string;
 
-  // Navigation Tabs
   tabMapPower: string;
   tabParliament: string;
   tabHistoryCompare: string;
@@ -49,7 +72,6 @@ export interface TranslationPack {
   tabCitizenGuide: string;
   tabAllStatesTable: string;
 
-  // Delimitation Scenario Controls
   scenarioLabel: string;
   era1952: string;
   era1967: string;
@@ -60,7 +82,6 @@ export interface TranslationPack {
   customSeatsLabel: string;
   protectFloorLabel: string;
 
-  // Map Metrics
   mapMetricLabel: string;
   metricLokSabha: string;
   metricSeatChange: string;
@@ -71,7 +92,6 @@ export interface TranslationPack {
   metricReturnPerRupee: string;
   metricFc16Share: string;
 
-  // Regions
   regionNorth: string;
   regionSouth: string;
   regionWest: string;
@@ -83,7 +103,6 @@ export interface TranslationPack {
   southIndiaLabel: string;
   restOfIndiaLabel: string;
 
-  // Common Labels & Stats
   lokSabha: string;
   rajyaSabha: string;
   seats: string;
@@ -108,7 +127,6 @@ export interface TranslationPack {
   filterRegionLabel: string;
   allRegions: string;
 
-  // Power Politics / Coalition Lab
   coalitionTitle: string;
   coalitionDesc: string;
   canFormGovt: string;
@@ -117,7 +135,6 @@ export interface TranslationPack {
   southVsNorthTitle: string;
   southVsNorthDesc: string;
 
-  // Historical Comparison
   historyTitle: string;
   historyDesc: string;
   eraNote1952: string;
@@ -127,7 +144,6 @@ export interface TranslationPack {
   eraNoteProj848: string;
   eraNoteCustom: string;
 
-  // Fiscal Federalism
   fiscalTitle: string;
   fiscalDesc: string;
   fcFormulaTitle: string;
@@ -143,7 +159,6 @@ export interface TranslationPack {
   powerVsEconomyDesc: string;
   perRupeeExplainer: string;
 
-  // Citizen Guide (Plain Language)
   guideHeroTitle: string;
   guideHeroSubtitle: string;
   guideQ1Title: string;
@@ -157,7 +172,6 @@ export interface TranslationPack {
   guideQ5Title: string;
   guideQ5Body: string;
 
-  // Units & Misc
   unitCrore: string;
   unitLakh: string;
   unitLakhCr: string;
@@ -166,3 +180,34 @@ export interface TranslationPack {
   sourcesBtnLabel: string;
   methodologyNote: string;
 }
+
+export interface ExtensionTranslationPack {
+  tabCompareStates: string;
+  womenQuotaLabel: string;
+  womenSeatsLabel: string;
+  openSeatsLabel: string;
+  stateMapBtn: string;
+  pcDrilldownBtn: string;
+  pcCountLabel: string;
+  generalSeats: string;
+  scSeats: string;
+  stSeats: string;
+  art368Title: string;
+  art368Desc: string;
+  stateAssembliesLabel: string;
+  ratificationMet: string;
+  ratificationShort: string;
+  stateCompareTitle: string;
+  stateCompareDesc: string;
+  stateALabel: string;
+  stateBLabel: string;
+  cessSurchargeTitle: string;
+  cessSurchargeDesc: string;
+  cssSchemesTitle: string;
+  readAloud: string;
+  stopReading: string;
+  copyShareLink: string;
+  copiedLink: string;
+}
+
+export type TranslationPack = BaseTranslationPack & ExtensionTranslationPack;
