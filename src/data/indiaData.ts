@@ -1062,6 +1062,38 @@ export const STATES_DATA: StatePolityData[] = [
   },
 ];
 
+export interface GstJourneyData {
+  preSgstCr?: number; // PIB FY 2023-24 Pre-Settlement SGST (₹ Cr)
+  postSgstCr?: number; // PIB FY 2023-24 Post-Settlement SGST incl. IGST settlement (₹ Cr)
+  comp2017_23Cr?: number; // Parliament/PIB GST Compensation Released 2017-2023 (₹ Cr)
+}
+
+export const GST_JOURNEY_DATA: Record<string, GstJourneyData> = {
+  MH: { preSgstCr: 100843, postSgstCr: 149115, comp2017_23Cr: 74239 },
+  KA: { preSgstCr: 40969, postSgstCr: 75187, comp2017_23Cr: 62896 },
+  GJ: { comp2017_23Cr: 46311 },
+  TN: { preSgstCr: 41082, postSgstCr: 58194, comp2017_23Cr: 40146 },
+  UP: { preSgstCr: 32534, postSgstCr: 76649, comp2017_23Cr: 34109 },
+  PB: { comp2017_23Cr: 39997 },
+  DL: { comp2017_23Cr: 31755 },
+  KL: { preSgstCr: 13967, postSgstCr: 30873, comp2017_23Cr: 26501 },
+  WB: { preSgstCr: 23436, postSgstCr: 41976, comp2017_23Cr: 24842 },
+  MP: { preSgstCr: 13072, postSgstCr: 33800, comp2017_23Cr: 21416 },
+  RJ: { preSgstCr: 17531, postSgstCr: 39140, comp2017_23Cr: 19556 },
+  HR: { comp2017_23Cr: 18772 },
+  OD: { comp2017_23Cr: 16165 },
+  BR: { preSgstCr: 8535, postSgstCr: 27622, comp2017_23Cr: 15441 },
+  CG: { comp2017_23Cr: 12688 },
+  AP: { comp2017_23Cr: 12067 },
+  UK: { comp2017_23Cr: 11217 },
+  JH: { comp2017_23Cr: 8695 },
+  HP: { comp2017_23Cr: 8223 },
+  TS: { comp2017_23Cr: 7837 },
+  AS: { comp2017_23Cr: 4847 },
+  GA: { comp2017_23Cr: 4562 },
+  TR: { comp2017_23Cr: 833 },
+};
+
 export type DelimitationEra =
   | 'era1952'
   | 'era1967'

@@ -1,6 +1,7 @@
 import React, { useMemo, useState } from 'react';
 import {
   FC_CRITERIA,
+  GST_JOURNEY_DATA,
   MAJOR_CSS_SCHEMES,
   STATES_DATA,
   TOTALS,
@@ -54,6 +55,28 @@ export const FiscalFederalism: React.FC<FiscalFederalismProps> = ({
     return STATES_DATA.slice()
       .sort((a, b) => b.gstCr - a.gstCr)
       .slice(0, 14);
+  }, []);
+
+  const gstSettlementRows = useMemo(() => {
+    return STATES_DATA.filter((s) => GST_JOURNEY_DATA[s.id]?.postSgstCr !== undefined)
+      .map((s) => {
+        const g = GST_JOURNEY_DATA[s.id]!;
+        const pre = g.preSgstCr!;
+        const post = g.postSgstCr!;
+        const igstInflow = post - pre;
+        const retainedPct = (post / s.gstCr) * 100;
+        return { state: s, pre, post, igstInflow, retainedPct };
+      })
+      .sort((a, b) => b.retainedPct - a.retainedPct);
+  }, []);
+
+  const gstCompRows = useMemo(() => {
+    return STATES_DATA.filter((s) => GST_JOURNEY_DATA[s.id]?.comp2017_23Cr !== undefined)
+      .map((s) => ({
+        state: s,
+        comp: GST_JOURNEY_DATA[s.id]!.comp2017_23Cr!,
+      }))
+      .sort((a, b) => b.comp - a.comp);
   }, []);
 
   const totalEraSeats = Object.values(eraSeats).reduce<number>((a, b) => a + (b ?? 0), 0) || 543;
@@ -278,6 +301,96 @@ export const FiscalFederalism: React.FC<FiscalFederalismProps> = ({
                     style={{ color: isContributor ? 'var(--accent-text)' : 'var(--gain)' }}
                   >
                     ₹{val.toFixed(2)}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+        </section>
+      </div>
+
+      {/* GST Gain & Loss Showcase: Generated vs Retained (Pre/Post IGST) + Compensation Cliff */}
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+        <section className="rounded-xl border border-[var(--border)] bg-[var(--bg-elevated)] p-4 sm:p-5">
+          <h3 className="text-base font-bold text-[var(--text)]">
+            GST Generated vs. Kept by State (Pre vs. Post-Settlement SGST, FY24)
+          </h3>
+          <p className="mt-1 text-xs text-[var(--text-muted)]">
+            Because GST is a destination tax, IGST moves from producing hubs (MH, KA, TN) to consuming states (BR, RJ, KL, UP). Over 100% means the state kept more SGST than total domestic GST collected inside it!
+          </p>
+
+          <div className="mt-4 space-y-2.5">
+            {gstSettlementRows.map((r) => {
+              const barPct = Math.min(100, (r.retainedPct / 220) * 100);
+              const isNetGainer = r.retainedPct >= 80;
+              return (
+                <button
+                  key={r.state.id}
+                  type="button"
+                  onClick={() => onSelectState(r.state.id)}
+                  className="w-full rounded-lg border border-[var(--border)] bg-[var(--bg-subtle)] p-2.5 text-left hover:border-[var(--accent)] cursor-pointer"
+                >
+                  <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+                    <span className="font-bold text-[var(--text)]">
+                      {getStateName(r.state.id, lang, r.state.name)}
+                    </span>
+                    <span
+                      className="font-mono font-bold tabular-nums"
+                      style={{ color: isNetGainer ? 'var(--gain)' : 'var(--accent-text)' }}
+                    >
+                      {r.retainedPct.toFixed(1)}% kept (Post ₹{formatIndianNumber(r.post)} Cr / Gen ₹
+                      {formatIndianNumber(r.state.gstCr)} Cr)
+                    </span>
+                  </div>
+                  <div className="mt-1.5 flex items-center gap-2">
+                    <div className="h-2.5 flex-1 overflow-hidden rounded-full bg-[var(--bg-muted)]">
+                      <div
+                        className="h-full rounded-full"
+                        style={{
+                          width: `${Math.max(4, barPct)}%`,
+                          backgroundColor: isNetGainer ? 'var(--gain)' : 'var(--accent)',
+                        }}
+                      />
+                    </div>
+                    <span className="text-[11px] font-mono text-[var(--text-muted)] tabular-nums">
+                      Pre ₹{formatIndianNumber(r.pre)} → +IGST ₹{formatIndianNumber(r.igstInflow)} Cr
+                    </span>
+                  </div>
+                </button>
+              );
+            })}
+          </div>
+        </section>
+
+        <section className="rounded-xl border border-[var(--border)] bg-[var(--bg-elevated)] p-4 sm:p-5">
+          <h3 className="text-base font-bold text-[var(--text)]">
+            GST Compensation Released (2017–2023) &amp; The Post-2022 Cliff
+          </h3>
+          <p className="mt-1 text-xs text-[var(--text-muted)]">
+            From 2017–22, states were guaranteed 14% annual GST revenue growth. Industrial &amp; VAT-heavy states (MH, KA, GJ, TN, PB) depended most on compensation — which ended in June 2022.
+          </p>
+
+          <div className="mt-4 space-y-2">
+            {gstCompRows.slice(0, 14).map((r) => {
+              const pct = Math.min(100, (r.comp / 75000) * 100);
+              return (
+                <button
+                  key={r.state.id}
+                  type="button"
+                  onClick={() => onSelectState(r.state.id)}
+                  className="grid w-full grid-cols-[135px_1fr_80px] items-center gap-2 rounded px-1.5 py-1 text-left text-xs hover:bg-[var(--bg-subtle)] cursor-pointer"
+                >
+                  <span className="truncate font-semibold text-[var(--text)]">
+                    {getStateName(r.state.id, lang, r.state.name)}
+                  </span>
+                  <div className="h-3.5 w-full overflow-hidden rounded-full bg-[var(--bg-muted)]">
+                    <div
+                      className="h-full rounded-full"
+                      style={{ width: `${Math.max(3, pct)}%`, backgroundColor: 'var(--bloc-west)' }}
+                    />
+                  </div>
+                  <span className="text-right font-mono font-bold tabular-nums text-[var(--text)]">
+                    ₹{formatIndianNumber(r.comp)} Cr
                   </span>
                 </button>
               );

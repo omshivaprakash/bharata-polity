@@ -1,5 +1,6 @@
 import React from 'react';
 import {
+  GST_JOURNEY_DATA,
   STATES_DATA,
   TOTALS,
   computeWomenSeats,
@@ -328,6 +329,28 @@ export const StateDetailCard: React.FC<StateDetailCardProps> = ({
             <span className="w-12 text-right font-mono tabular-nums">{gstShare.toFixed(1)}%</span>
           </div>
         </div>
+
+        {GST_JOURNEY_DATA[state.id] && (
+          <div className="mt-3 rounded-lg border border-[var(--border)] bg-[var(--bg-subtle)] p-2.5 text-xs space-y-1">
+            {GST_JOURNEY_DATA[state.id].postSgstCr !== undefined && (
+              <div className="flex justify-between">
+                <span className="text-[var(--text-muted)]">Post-Settlement SGST (FY24):</span>
+                <span className="font-mono font-bold tabular-nums">
+                  ₹{formatIndianNumber(GST_JOURNEY_DATA[state.id].postSgstCr!)} Cr (
+                  {((GST_JOURNEY_DATA[state.id].postSgstCr! / state.gstCr) * 100).toFixed(0)}% of Gen)
+                </span>
+              </div>
+            )}
+            {GST_JOURNEY_DATA[state.id].comp2017_23Cr !== undefined && (
+              <div className="flex justify-between">
+                <span className="text-[var(--text-muted)]">GST Comp. Received (2017–23):</span>
+                <span className="font-mono font-bold tabular-nums text-[var(--accent-text)]">
+                  ₹{formatIndianNumber(GST_JOURNEY_DATA[state.id].comp2017_23Cr!)} Cr
+                </span>
+              </div>
+            )}
+          </div>
+        )}
       </div>
     </aside>
   );
