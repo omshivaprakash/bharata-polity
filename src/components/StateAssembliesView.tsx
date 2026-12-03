@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react';
-import { Building2, MapPin, ShieldAlert, Users } from 'lucide-react';
+import { Building2, IndianRupee, MapPin, ShieldAlert, Users } from 'lucide-react';
 import {
   ASSEMBLY_CASE_STUDIES,
   ASSEMBLY_SEATS,
@@ -17,6 +17,7 @@ interface StateAssembliesViewProps {
   selectedStateId: string;
   onSelectState: (id: string) => void;
   onOpenOnMap: (id: string) => void;
+  onOpenCostBreakdown?: () => void;
   womenQuota: boolean;
 }
 
@@ -38,6 +39,7 @@ export const StateAssembliesView: React.FC<StateAssembliesViewProps> = ({
   selectedStateId,
   onSelectState,
   onOpenOnMap,
+  onOpenCostBreakdown,
   womenQuota,
 }) => {
   const [subPane, setSubPane] = useState<SubPane>('grid');
@@ -171,6 +173,16 @@ export const StateAssembliesView: React.FC<StateAssembliesViewProps> = ({
               {label}
             </button>
           ))}
+          {onOpenCostBreakdown && (
+            <button
+              type="button"
+              onClick={onOpenCostBreakdown}
+              className="inline-flex items-center gap-1 rounded-md border border-[var(--border-strong)] bg-[var(--bg)] px-2 py-1 font-semibold text-[var(--text)] hover:border-[var(--primary)] cursor-pointer"
+            >
+              <IndianRupee className="h-3 w-3 text-[var(--accent)]" aria-hidden="true" />
+              <span>MP/MLA Pay →</span>
+            </button>
+          )}
         </div>
       </div>
 

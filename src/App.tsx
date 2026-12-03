@@ -33,7 +33,7 @@ import { IndiaMap, type MapMetric } from './components/IndiaMap';
 import { StateDetailCard } from './components/StateDetailCard';
 import { ParliamentHemicycle } from './components/ParliamentHemicycle';
 import { HistoricalCompare } from './components/HistoricalCompare';
-import { FiscalFederalism } from './components/FiscalFederalism';
+import { FiscalFederalism, type FiscalSubPane } from './components/FiscalFederalism';
 import { CitizenGuide } from './components/CitizenGuide';
 import { StatesDataTable } from './components/StatesDataTable';
 import { StateComparator } from './components/StateComparator';
@@ -130,6 +130,7 @@ export function App() {
   const [eraNoteOpen, setEraNoteOpen] = useState<boolean>(false);
   const [mobileMapView, setMobileMapView] = useState<'map' | 'detail'>('map');
   const [mobileScenarioOpen, setMobileScenarioOpen] = useState<boolean>(false);
+  const [fiscalSubPane, setFiscalSubPane] = useState<FiscalSubPane | undefined>(undefined);
 
   const tablistRef = useRef<HTMLDivElement | null>(null);
   const tabRefs = useRef<Partial<Record<TabId, HTMLButtonElement | null>>>({});
@@ -796,6 +797,10 @@ export function App() {
                 setMapMetric('mlaSeats');
                 setActiveTab('map');
               }}
+              onOpenCostBreakdown={() => {
+                setFiscalSubPane('salaries');
+                setActiveTab('fiscal');
+              }}
               womenQuota={womenQuota}
             />
           </div>
@@ -826,6 +831,7 @@ export function App() {
               lang={lang}
               t={t}
               eraSeats={eraSeats}
+              initialSubPane={fiscalSubPane}
               onSelectState={(id) => {
                 setSelectedStateId(id);
                 setActiveTab('map');

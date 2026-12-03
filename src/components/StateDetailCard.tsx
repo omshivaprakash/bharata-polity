@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import {
   ASSEMBLY_SEATS,
   GST_JOURNEY_DATA,
+  STATE_MLA_COMPENSATION,
   STATES_DATA,
   TOTALS,
   computeWomenSeats,
@@ -320,6 +321,7 @@ export const StateDetailCard: React.FC<StateDetailCardProps> = ({
                   );
                 }
                 const perMla = state.pop2026K / 100 / assembly.total;
+                const mlaPay = STATE_MLA_COMPENSATION.find((p) => p.stateId === state.id);
                 return (
                   <div className="space-y-1">
                     <div className="flex flex-wrap items-center justify-between gap-2">
@@ -340,6 +342,12 @@ export const StateDetailCard: React.FC<StateDetailCardProps> = ({
                       {assembly.sec26Target && (
                         <span className="rounded bg-[var(--accent-bg)] px-1.5 py-0.5 font-semibold text-[var(--accent-text)]">
                           Sec. 26: {assembly.total}→{assembly.sec26Target}
+                        </span>
+                      )}
+                      {mlaPay && (
+                        <span className="rounded bg-[var(--bg)] px-1.5 py-0.5 font-semibold text-[var(--text)] border border-[var(--border)]">
+                          MLA Pay: ~₹{(mlaPay.monthlyPackageK / 100).toFixed(2)}L/mo (₹
+                          {((assembly.total * mlaPay.monthlyPackageK * 12) / 10000).toFixed(1)} Cr/yr)
                         </span>
                       )}
                     </div>

@@ -1380,6 +1380,57 @@ const ASSEMBLY_VALUES = Object.values(ASSEMBLY_SEATS).filter(
   (a): a is AssemblySeatInfo => a !== null
 );
 
+export const MP_PAY_2025 = {
+  // Ministry of Parliamentary Affairs Gazette Notification (effective Apr 1, 2025; +24% CII-linked revision)
+  basicMonthlyRs: 124000,
+  constituencyMonthlyRs: 87000,
+  officeMonthlyRs: 75000,
+  totalFixedMonthlyRs: 286000, // ₹2.86 Lakh/month excluding session DA & housing/travel
+  sessionDailyAllowanceRs: 2500,
+  exMpBasePensionRs: 31000,
+  exMpExtraPerYearRs: 2500,
+  mpladsAnnualCr: 5, // ₹5 Crore/year local works fund via district authorities (non-personal income)
+} as const;
+
+export const PARLIAMENT_BUDGET_CONTEXT = {
+  lokSabha2526Cr: 903, // Union Budget 2025-26 allocation (operations, secretariat, MPs, Sansad TV)
+  rajyaSabha2526Cr: 413, // Union Budget 2025-26 Demand No. 82
+  totalParliament2627Cr: 1492, // Union Budget 2026-27 combined (LS ~1009 + RS ~483 Cr)
+  election2024TotalSpendLakhCr: 1.35, // CMS / ADR est. total economic spend (parties + candidates + govt)
+  eciSeizures2024Cr: 10000, // ECI seizures during 2024 Lok Sabha elections
+} as const;
+
+export interface StateMlaCompensation {
+  stateId: string;
+  monthlyPackageK: number; // Approx total monthly pay + regular allowances (in ₹ Thousands)
+  mlaladsCrPerYr: number; // Typical state local area development fund per MLA per year (₹ Cr)
+  note: string;
+}
+
+/**
+ * Verified State Assembly MLA monthly package disclosures (PRS Legislative Research,
+ * State Legislature Salaries Acts, and recent statutory revisions — varies widely by Art. 194).
+ */
+export const STATE_MLA_COMPENSATION: StateMlaCompensation[] = [
+  { stateId: 'OD', monthlyPackageK: 345, mlaladsCrPerYr: 3, note: 'Revised threefold (₹90k basic + ₹75k constituency + ₹1.8L allowances)' },
+  { stateId: 'MH', monthlyPackageK: 250, mlaladsCrPerYr: 5, note: 'Among highest-paid (₹2.3L–₹2.6L total package + MLALADS)' },
+  { stateId: 'TS', monthlyPackageK: 250, mlaladsCrPerYr: 5, note: '₹2.50L+ monthly package (₹20k basic + ₹2.30L constituency allowance)' },
+  { stateId: 'JH', monthlyPackageK: 220, mlaladsCrPerYr: 5, note: 'High-tier emoluments package + up to ₹5 Cr MLALADS' },
+  { stateId: 'HR', monthlyPackageK: 195, mlaladsCrPerYr: 5, note: 'High-tier package incl. constituency, office & DA perks' },
+  { stateId: 'UP', monthlyPackageK: 187, mlaladsCrPerYr: 5, note: '403 MLAs; ₹5 Cr Vidhayak Nidhi per constituency/yr' },
+  { stateId: 'KA', monthlyPackageK: 175, mlaladsCrPerYr: 2, note: 'Basic doubled ₹40k→₹80k + constituency/PA/travel allowances' },
+  { stateId: 'RJ', monthlyPackageK: 160, mlaladsCrPerYr: 5, note: 'Basic + constituency & TA/medical allowances (~₹1.4L–₹1.75L)' },
+  { stateId: 'BR', monthlyPackageK: 145, mlaladsCrPerYr: 4, note: 'Combined salary + constituency/PA allowances (~₹1.3L–₹1.65L)' },
+  { stateId: 'AP', monthlyPackageK: 128, mlaladsCrPerYr: 2, note: 'Approx ₹1.25L–₹1.30L/mo incl. ₹50k housing & constituency perks' },
+  { stateId: 'WB', monthlyPackageK: 121, mlaladsCrPerYr: 0.7, note: 'Revised ₹50k basic + allowances totalling ~₹1.21L/mo' },
+  { stateId: 'TN', monthlyPackageK: 115, mlaladsCrPerYr: 3, note: 'Mid-tier package incl. constituency, telephone & medical allowances' },
+  { stateId: 'GJ', monthlyPackageK: 110, mlaladsCrPerYr: 2, note: '₹78.8k Deputy Secretary-linked basic + PA/postal allowances' },
+  { stateId: 'DL', monthlyPackageK: 110, mlaladsCrPerYr: 4, note: 'Revised NCT Delhi Assembly structure (~₹90k–₹1.25L/mo)' },
+  { stateId: 'PB', monthlyPackageK: 100, mlaladsCrPerYr: 5, note: '~₹1.00L/mo base package (excl. session DA & travel)' },
+  { stateId: 'KL', monthlyPackageK: 98, mlaladsCrPerYr: 1, note: 'Revised from ₹70k→₹98k total monthly emoluments (traditionally frugal)' },
+  { stateId: 'AS', monthlyPackageK: 95, mlaladsCrPerYr: 2, note: '₹60k basic + camp office/constituency allowances (~₹0.8L–₹1.0L)' },
+];
+
 export const TOTALS = {
   lsCurrent: 543,
   lsGeneral: STATES_DATA.reduce((a, s) => a + s.lsGeneral, 0),

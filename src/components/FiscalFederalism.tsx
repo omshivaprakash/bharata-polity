@@ -1,20 +1,28 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import {
+  ASSEMBLY_SEATS,
   FC_CRITERIA,
   GST_JOURNEY_DATA,
   MAJOR_CSS_SCHEMES,
+  MP_PAY_2025,
+  PARLIAMENT_BUDGET_CONTEXT,
+  STATE_MLA_COMPENSATION,
   STATES_DATA,
   TOTALS,
   UNION_FISCAL_WATERFALL,
   type RegionId,
 } from '../data/indiaData';
-import { formatIndianNumber, getStateName, type LangCode, type TranslationPack } from '../i18n';
+import { formatIndianNumber, getLanguageMeta, getStateName, type LangCode, type TranslationPack } from '../i18n';
+import { ScrollStripWithArrows } from './ScrollStripWithArrows';
+
+export type FiscalSubPane = 'formula' | 'gst' | 'returns' | 'union' | 'salaries';
 
 interface FiscalFederalismProps {
   lang: LangCode;
   t: TranslationPack;
   eraSeats: Record<string, number | null>;
   onSelectState: (id: string) => void;
+  initialSubPane?: FiscalSubPane;
 }
 
 const REGION_COLOR: Record<RegionId, string> = {
@@ -31,10 +39,43 @@ export const FiscalFederalism: React.FC<FiscalFederalismProps> = ({
   t,
   eraSeats,
   onSelectState,
+  initialSubPane,
 }) => {
   const [yAxisMetric, setYAxisMetric] = useState<'gsdp' | 'gst'>('gst');
-  const [subPane, setSubPane] = useState<'formula' | 'gst' | 'returns' | 'union'>('formula');
+  const [subPane, setSubPane] = useState<FiscalSubPane>(initialSubPane ?? 'formula');
   const [hoveredStateId, setHoveredStateId] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (initialSubPane) setSubPane(initialSubPane);
+  }, [initialSubPane]);
+
+  const totalEraLs = useMemo(
+    () => Object.values(eraSeats).reduce<number>((sum, val) => sum + (val ?? 0), 0),
+    [eraSeats]
+  );
+  const currentMps = TOTALS.lsCurrent + TOTALS.rsTotal; // 543 + 245 = 788
+  const modeledMps = (totalEraLs || TOTALS.lsCurrent) + TOTALS.rsTotal;
+  const perMpAnnualLakh = (MP_PAY_2025.totalFixedMonthlyRs * 12) / 100000; // ₹34.32L
+  const currentMpAnnualCr = (currentMps * perMpAnnualLakh) / 100;
+  const modeledMpAnnualCr = (modeledMps * perMpAnnualLakh) / 100;
+  const currentMpladsCr = currentMps * MP_PAY_2025.mpladsAnnualCr;
+  const modeledMpladsCr = modeledMps * MP_PAY_2025.mpladsAnnualCr;
+
+  const statePayRows = useMemo(() => {
+    return STATE_MLA_COMPENSATION.map((row) => {
+      const st = STATES_DATA.find((s) => s.id === row.stateId);
+      const mlaCount = ASSEMBLY_SEATS[row.stateId]?.total ?? 0;
+      const annualDirectCr = (mlaCount * row.monthlyPackageK * 12) / 10000;
+      const annualMlaladCr = mlaCount * row.mlaladsCrPerYr;
+      return {
+        ...row,
+        state: st,
+        mlaCount,
+        annualDirectCr,
+        annualMlaladCr,
+      };
+    });
+  }, []);
 
   const criteriaLabels: Record<(typeof FC_CRITERIA)[number]['key'], string> = {
     incomeDistance: t.criteriaIncomeDistance,
@@ -100,14 +141,19 @@ export const FiscalFederalism: React.FC<FiscalFederalismProps> = ({
   return (
     <div className="flex h-full min-h-0 flex-col gap-2.5">
       {/* Compact Sub-navigation Bar */}
-      <div className="flex shrink-0 flex-wrap items-center justify-between gap-2 rounded-xl border border-[var(--border)] bg-[var(--bg-elevated)] p-2">
-        <div className="flex flex-wrap gap-1 text-xs">
+      <div className="flex shrink-0 items-center justify-between gap-2 rounded-xl border border-[var(--border)] bg-[var(--bg-elevated)] p-2">
+        <ScrollStripWithArrows
+          dir={getLanguageMeta(lang).dir}
+          ariaLabel="Fiscal and taxpayer sections"
+          className="min-w-0 flex-1"
+        >
           {(
             [
-              ['formula', '1. 15th/16th FC & Power vs Economy'],
-              ['gst', '2. GST Gains, Losses & Comp. Cliff'],
-              ['returns', '3. Return per ₹1 & Top 14 Economy'],
-              ['union', '4. Cess, Surcharges & CSS Schemes'],
+              ['formula', '1. 15th/16th FC & Economy'],
+              ['gst', '2. GST Gains & Losses'],
+              ['returns', '3. Return per ₹1 & Top 14'],
+              ['union', '4. Cess & Schemes'],
+              ['salaries', '5. Cost of Politics (MP/MLA Pay)'],
             ] as const
           ).map(([id, label]) => (
             <button
@@ -115,7 +161,7 @@ export const FiscalFederalism: React.FC<FiscalFederalismProps> = ({
               type="button"
               aria-pressed={subPane === id}
               onClick={() => setSubPane(id)}
-              className={`rounded-lg px-2.5 py-1.5 font-semibold cursor-pointer transition-colors ${
+              className={`shrink-0 rounded-lg px-2.5 py-1.5 text-xs font-semibold cursor-pointer transition-colors whitespace-nowrap ${
                 subPane === id
                   ? 'bg-[var(--accent-bg)] text-[var(--accent-text)]'
                   : 'text-[var(--text-muted)] hover:bg-[var(--bg-subtle)] hover:text-[var(--text)]'
@@ -124,8 +170,8 @@ export const FiscalFederalism: React.FC<FiscalFederalismProps> = ({
               {label}
             </button>
           ))}
-        </div>
-        <span className="hidden text-xs text-[var(--text-muted)] xl:inline">{t.fiscalTitle}</span>
+        </ScrollStripWithArrows>
+        <span className="hidden shrink-0 text-xs text-[var(--text-muted)] xl:inline">{t.fiscalTitle}</span>
       </div>
 
       <div className="flex-1 min-h-0 overflow-y-auto pr-0.5">
@@ -563,6 +609,163 @@ export const FiscalFederalism: React.FC<FiscalFederalismProps> = ({
                     </div>
                   </div>
                 ))}
+              </div>
+            </section>
+          </div>
+        )}
+
+        {subPane === 'salaries' && (
+          <div className="grid grid-cols-1 gap-3 lg:grid-cols-2">
+            {/* Left Column: Union Parliament Cost & Delimitation Impact */}
+            <section className="rounded-xl border border-[var(--border)] bg-[var(--bg-elevated)] p-3.5 sm:p-4 space-y-3">
+              <div>
+                <h3 className="text-base font-bold text-[var(--text)]">
+                  How Citizen Tax Pays for Parliament &amp; MPs (Apr 2025 Revision)
+                </h3>
+                <p className="mt-0.5 text-xs text-[var(--text-muted)]">
+                  Notified Mar 2025 (+24% CII-linked hike effective Apr 1, 2025). Expanding Parliament under delimitation adds recurring salaries &amp; MPLADS commitments.
+                </p>
+              </div>
+
+              {/* Per-MP Monthly Fixed Package */}
+              <div className="rounded-lg border border-[var(--border)] bg-[var(--bg-subtle)] p-3 text-xs space-y-2">
+                <div className="flex items-center justify-between font-bold">
+                  <span>1 MP Fixed Monthly Draw</span>
+                  <span className="font-mono text-sm text-[var(--accent-text)] tabular-nums">
+                    ₹2.86 Lakh / mo (₹34.32L / yr)
+                  </span>
+                </div>
+                <div className="flex h-5 w-full overflow-hidden rounded-md text-[10px] font-bold text-white">
+                  <div
+                    style={{ width: `${(124 / 286) * 100}%`, backgroundColor: 'var(--bloc-west)' }}
+                    className="flex items-center justify-center tabular-nums"
+                  >
+                    Salary ₹1.24L
+                  </div>
+                  <div
+                    style={{ width: `${(87 / 286) * 100}%`, backgroundColor: 'var(--bloc-south)' }}
+                    className="flex items-center justify-center tabular-nums"
+                  >
+                    Constituency ₹0.87L
+                  </div>
+                  <div
+                    style={{ width: `${(75 / 286) * 100}%`, backgroundColor: 'var(--bloc-north)' }}
+                    className="flex items-center justify-center tabular-nums"
+                  >
+                    Office ₹0.75L
+                  </div>
+                </div>
+                <div className="flex flex-wrap justify-between gap-2 text-[11px] text-[var(--text-muted)]">
+                  <span>+ ₹2,500/day Session DA · Free Housing/Travel</span>
+                  <span>Ex-MP Pension: ₹31,000/mo (+₹2.5k/extra yr)</span>
+                </div>
+              </div>
+
+              {/* Dynamic Delimitation Impact on Taxpayer Cost */}
+              <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 text-xs">
+                <div className="rounded-lg border border-[var(--border)] bg-[var(--bg)] p-2.5">
+                  <div className="text-[11px] font-semibold text-[var(--text-muted)]">
+                    Direct MP Fixed Pay ({modeledMps} MPs)
+                  </div>
+                  <div className="mt-1 flex items-baseline gap-2">
+                    <span className="font-mono text-lg font-extrabold tabular-nums text-[var(--text)]">
+                      ₹{modeledMpAnnualCr.toFixed(1)} Cr/yr
+                    </span>
+                    {modeledMps !== currentMps && (
+                      <span className="font-mono text-xs font-bold text-[var(--loss)] tabular-nums">
+                        (+₹{(modeledMpAnnualCr - currentMpAnnualCr).toFixed(1)} Cr)
+                      </span>
+                    )}
+                  </div>
+                  <div className="text-[11px] text-[var(--text-muted)] tabular-nums">
+                    Current {currentMps} MPs: ₹{currentMpAnnualCr.toFixed(1)} Cr/yr
+                  </div>
+                </div>
+
+                <div className="rounded-lg border border-[var(--border)] bg-[var(--bg)] p-2.5">
+                  <div className="text-[11px] font-semibold text-[var(--text-muted)]">
+                    MPLADS Civic Fund (₹5 Cr × {modeledMps})
+                  </div>
+                  <div className="mt-1 flex items-baseline gap-2">
+                    <span className="font-mono text-lg font-extrabold tabular-nums text-[var(--accent-text)]">
+                      ₹{formatIndianNumber(modeledMpladsCr)} Cr/yr
+                    </span>
+                    {modeledMps !== currentMps && (
+                      <span className="font-mono text-xs font-bold text-[var(--accent-text)] tabular-nums">
+                        (+₹{formatIndianNumber(modeledMpladsCr - currentMpladsCr)} Cr)
+                      </span>
+                    )}
+                  </div>
+                  <div className="text-[11px] text-[var(--text-muted)]">
+                    Goes to local public assets via District Collector (not salary)
+                  </div>
+                </div>
+              </div>
+
+              {/* Union Budget & Election Spending Context */}
+              <div className="rounded-lg border border-[var(--border)] bg-[var(--bg-subtle)] p-3 text-xs space-y-1.5">
+                <div className="font-bold text-[var(--text)]">
+                  Budget &amp; Election Scale Reality Check
+                </div>
+                <div className="flex justify-between gap-2 tabular-nums">
+                  <span className="text-[var(--text-muted)]">Union Budget Parliament Total (FY25–26):</span>
+                  <span className="font-mono font-bold text-[var(--text)]">
+                    ₹{formatIndianNumber(PARLIAMENT_BUDGET_CONTEXT.lokSabha2526Cr + PARLIAMENT_BUDGET_CONTEXT.rajyaSabha2526Cr)} Cr (LS ₹{PARLIAMENT_BUDGET_CONTEXT.lokSabha2526Cr} + RS ₹{PARLIAMENT_BUDGET_CONTEXT.rajyaSabha2526Cr})
+                  </span>
+                </div>
+                <div className="flex justify-between gap-2 tabular-nums">
+                  <span className="text-[var(--text-muted)]">Parliament Share of Union Budget:</span>
+                  <span className="font-mono font-bold text-[var(--gain)]">~0.03% (FY26–27: ₹{formatIndianNumber(PARLIAMENT_BUDGET_CONTEXT.totalParliament2627Cr)} Cr)</span>
+                </div>
+                <div className="flex justify-between gap-2 tabular-nums border-t border-[var(--border)] pt-1.5">
+                  <span className="text-[var(--text-muted)]">2024 Election Total Spend (CMS/ADR est.):</span>
+                  <span className="font-mono font-bold text-[var(--loss)]">
+                    ~₹{PARLIAMENT_BUDGET_CONTEXT.election2024TotalSpendLakhCr} Lakh Cr (₹{formatIndianNumber(PARLIAMENT_BUDGET_CONTEXT.eciSeizures2024Cr)}+ Cr seized)
+                  </span>
+                </div>
+              </div>
+            </section>
+
+            {/* Right Column: State MLA Pay & MLALADS Across States */}
+            <section className="rounded-xl border border-[var(--border)] bg-[var(--bg-elevated)] p-3.5 sm:p-4 space-y-2.5">
+              <div>
+                <h3 className="text-base font-bold text-[var(--text)]">
+                  State MLA Monthly Package &amp; Annual State Pay Bill (Art. 194)
+                </h3>
+                <p className="mt-0.5 text-xs text-[var(--text-muted)]">
+                  Each State Legislature sets its own pay + allowances. Click any state to inspect; bars compare estimated total monthly packages (excl. non-personal MLALADS civic funds).
+                </p>
+              </div>
+
+              <div className="space-y-1.5">
+                {statePayRows.map((r) => {
+                  const pct = Math.min(100, (r.monthlyPackageK / 360) * 100);
+                  return (
+                    <button
+                      key={r.stateId}
+                      type="button"
+                      onClick={() => onSelectState(r.stateId)}
+                      title={r.note}
+                      className="grid w-full grid-cols-[125px_1fr_140px] items-center gap-2 rounded px-1.5 py-1 text-left text-xs hover:bg-[var(--bg-subtle)] cursor-pointer"
+                    >
+                      <span className="truncate font-semibold text-[var(--text)]">
+                        {r.state ? getStateName(r.state.id, lang, r.state.name) : r.stateId} ({r.mlaCount})
+                      </span>
+                      <div className="h-2.5 w-full overflow-hidden rounded-full bg-[var(--bg-muted)]">
+                        <div
+                          className="h-full rounded-full"
+                          style={{
+                            width: `${Math.max(4, pct)}%`,
+                            backgroundColor: r.state ? REGION_COLOR[r.state.region] : 'var(--accent)',
+                          }}
+                        />
+                      </div>
+                      <span className="text-right font-mono font-bold tabular-nums text-[var(--text)]">
+                        ₹{(r.monthlyPackageK / 100).toFixed(2)}L/mo · ₹{r.annualDirectCr.toFixed(1)}Cr/yr
+                      </span>
+                    </button>
+                  );
+                })}
               </div>
             </section>
           </div>
