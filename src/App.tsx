@@ -21,6 +21,7 @@ import {
   X,
   Bookmark,
   Download,
+  Newspaper,
 } from 'lucide-react';
 import {
   STATES_DATA,
@@ -44,8 +45,10 @@ import { ScrollStripWithArrows } from './components/ScrollStripWithArrows';
 import { StateAssembliesView, type AssemblySubPane } from './components/StateAssembliesView';
 import { PolityLogo } from './components/PolityLogo';
 import { InstallBookmarkDialog, usePwaInstall } from './components/InstallBookmarkPrompt';
+import { DelimitationNewsTab } from './components/DelimitationNewsTab';
+import { knTxt } from './i18n/knUi';
 
-type TabId = 'map' | 'parliament' | 'assemblies' | 'history' | 'compare' | 'fiscal' | 'guide' | 'table';
+type TabId = 'map' | 'parliament' | 'assemblies' | 'history' | 'compare' | 'fiscal' | 'guide' | 'news' | 'table';
 type LightPalette = 'slate' | 'white' | 'sage';
 
 const PALETTE_OPTIONS: { id: LightPalette; label: string; swatch: string; border: string }[] = [
@@ -62,6 +65,7 @@ const VALID_TABS = new Set<TabId>([
   'compare',
   'fiscal',
   'guide',
+  'news',
   'table',
 ]);
 const VALID_ERAS = new Set<DelimitationEra>([
@@ -236,6 +240,10 @@ export function App() {
         title: `Theory & Constitutional Guide | ${t.appTitle}`,
         desc: 'Detailed, citizen-friendly guide to Indian delimitation, federalism formulas, Articles 81, 82, 170, 279A & 332A, with direct links to Gazette PDFs, ECI orders, and Union Budget data.',
       },
+      news: {
+        title: `Delimitation & Polity News | ${t.appTitle}`,
+        desc: 'Current Indian policy news and discussions covering Lok Sabha & Assembly delimitation bills, Women’s Reservation, and 16th Finance Commission tax sharing.',
+      },
       table: {
         title: `${t.tabAllStatesTable} | ${t.appTitle}`,
         desc: 'Sortable full-data matrix of all 36 Indian states and union territories covering Lok Sabha, Rajya Sabha, MLA totals, population, GSDP, GST, and Finance Commission shares.',
@@ -370,8 +378,11 @@ export function App() {
     current: t.eraNoteCurrent,
     proj543: t.eraNoteProj543,
     proj848: t.eraNoteProj848,
-    era132:
+    era132: knTxt(
+      lang,
       'Constitution (132nd Amendment) Bill, 2026 (passed Lok Sabha 363–166 on Dec 1, 2026): uniform +50% seat increase across all states (~815 seats) with inter-state shares frozen until 2051.',
+      'ಸಂವಿಧಾನ (132ನೇ ತಿದ್ದುಪಡಿ) ಮಸೂದೆ, 2026: ಎಲ್ಲಾ ರಾಜ್ಯಗಳ ಸ್ಥಾನಗಳನ್ನು ಏಕರೂಪವಾಗಿ +50% ಹೆಚ್ಚಿಸಿ (~815 ಸ್ಥಾನಗಳು) 2051ರವರೆಗೆ ರಾಜ್ಯವಾರು ಪಾಲು ಸ್ಥಿರಗೊಳಿಸುವ ಪ್ರಸ್ತಾಪ.'
+    ),
     custom: t.eraNoteCustom,
   };
 
@@ -381,7 +392,7 @@ export function App() {
     { id: 'current', label: t.eraCurrent, shortSeats: '543' },
     { id: 'proj543', label: t.eraProj543, shortSeats: '543*' },
     { id: 'proj848', label: t.eraProj848, shortSeats: '848' },
-    { id: 'era132', label: '132nd Bill (+50% · 2051 Freeze)', shortSeats: '815' },
+    { id: 'era132', label: knTxt(lang, '132nd Bill (+50% · 2051 Freeze)', '132ನೇ ಮಸೂದೆ (+50% · 2051 ಸ್ಥಿರ)'), shortSeats: '815' },
     { id: 'custom', label: t.eraCustom, shortSeats: `${customSeats}` },
   ];
 
@@ -416,11 +427,12 @@ export function App() {
   const tabs: { id: TabId; label: string; icon: React.ReactNode }[] = [
     { id: 'map', label: t.tabMapPower, icon: <MapIcon className="h-4 w-4" aria-hidden="true" /> },
     { id: 'parliament', label: t.tabParliament, icon: <Landmark className="h-4 w-4" aria-hidden="true" /> },
-    { id: 'assemblies', label: 'State Assemblies (MLAs)', icon: <Building2 className="h-4 w-4" aria-hidden="true" /> },
+    { id: 'assemblies', label: knTxt(lang, 'State Assemblies (MLAs)', 'ರಾಜ್ಯ ವಿಧಾನಸಭೆಗಳು (MLAs)'), icon: <Building2 className="h-4 w-4" aria-hidden="true" /> },
     { id: 'history', label: t.tabHistoryCompare, icon: <History className="h-4 w-4" aria-hidden="true" /> },
     { id: 'compare', label: t.tabCompareStates, icon: <Scale className="h-4 w-4" aria-hidden="true" /> },
     { id: 'fiscal', label: t.tabFiscalEconomy, icon: <IndianRupee className="h-4 w-4" aria-hidden="true" /> },
-    { id: 'guide', label: lang === 'en' ? 'Theory & Citizen Guide' : t.tabCitizenGuide, icon: <BookOpen className="h-4 w-4" aria-hidden="true" /> },
+    { id: 'guide', label: lang === 'en' ? 'Theory & Citizen Guide' : lang === 'kn' ? 'ಸಿದ್ಧಾಂತ ಮತ್ತು ನಾಗರಿಕ ಮಾರ್ಗದರ್ಶಿ' : t.tabCitizenGuide, icon: <BookOpen className="h-4 w-4" aria-hidden="true" /> },
+    { id: 'news', label: knTxt(lang, 'News & Discussions', 'ಸುದ್ದಿ ಮತ್ತು ಚರ್ಚೆಗಳು'), icon: <Newspaper className="h-4 w-4" aria-hidden="true" /> },
     { id: 'table', label: t.tabAllStatesTable, icon: <Table2 className="h-4 w-4" aria-hidden="true" /> },
   ];
 
@@ -541,7 +553,9 @@ export function App() {
                   <Bookmark className="h-3.5 w-3.5" aria-hidden="true" />
                 )}
                 <span className="hidden lg:inline">
-                  {pwa.canNativeInstall ? 'Install App' : 'Save / Install'}
+                  {pwa.canNativeInstall
+                    ? knTxt(lang, 'Install App', 'ಆ್ಯಪ್ ಇನ್‌ಸ್ಟಾಲ್')
+                    : knTxt(lang, 'Save / Install', 'ಉಳಿಸಿ / ಇನ್‌ಸ್ಟಾಲ್')}
                 </span>
               </button>
             )}
@@ -696,7 +710,7 @@ export function App() {
         className="mx-auto flex w-full max-w-7xl flex-1 flex-col gap-2.5 px-3 py-2 sm:px-4"
       >
         {/* Compact Global Delimitation Era / Scenario Control Bar */}
-        {activeTab !== 'guide' && (
+        {activeTab !== 'guide' && activeTab !== 'news' && (
           <section
             aria-label={t.scenarioLabel}
             className="shrink-0 rounded-xl border border-[var(--border)] bg-[var(--bg-elevated)] px-2 py-1.5 sm:px-3"
@@ -742,7 +756,7 @@ export function App() {
               >
                 <span className="inline-flex items-center gap-1 leading-tight">
                   <SlidersHorizontal className="h-3 w-3 text-[var(--accent)]" aria-hidden="true" />
-                  <span>Blocs · Maj {majorityMark}</span>
+                  <span>{knTxt(lang, `Blocs · Maj ${majorityMark}`, `ವಲಯ · ಬಹುಮತ ${majorityMark}`)}</span>
                 </span>
                 <span aria-hidden="true" className="flex h-1 w-full overflow-hidden rounded-full bg-[var(--bg-muted)]">
                   {blocRows.map((b) => (
@@ -863,7 +877,7 @@ export function App() {
         )}
 
         {/* Mobile Overlay Bottom Sheet for Delimitation Eras, Custom Size & Regional Blocs */}
-        {mobileScenarioOpen && activeTab !== 'guide' && (
+        {mobileScenarioOpen && activeTab !== 'guide' && activeTab !== 'news' && (
           <div
             role="dialog"
             aria-modal="true"
@@ -876,7 +890,9 @@ export function App() {
             <div className="flex max-h-[84dvh] w-full flex-col rounded-t-2xl border-t border-[var(--border-strong)] bg-[var(--bg-elevated)] shadow-2xl">
               <div className="flex items-center justify-between border-b border-[var(--border)] px-4 py-3">
                 <div>
-                  <h2 className="text-sm font-bold text-[var(--text)]">Delimitation Eras &amp; Regional Blocs</h2>
+                  <h2 className="text-sm font-bold text-[var(--text)]">
+                    {knTxt(lang, 'Delimitation Eras & Regional Blocs', 'ಪುನರ್ವಿಂಗಡಣೆ ಕಾಲ ಮತ್ತು ಪ್ರಾದೇಶಿಕ ವಲಯಗಳು')}
+                  </h2>
                   <p className="font-mono text-[11px] text-[var(--text-muted)] tabular-nums">
                     {t.lokSabha}: {totalEraSeats} · {t.majorityMark}: {majorityMark}
                   </p>
@@ -914,7 +930,7 @@ export function App() {
                         >
                           <span className="pr-2">{label}</span>
                           <span className="shrink-0 rounded-md bg-[var(--bg-elevated)] px-2 py-0.5 font-mono text-[11px] font-bold tabular-nums">
-                            {shortSeats} seats
+                            {shortSeats} {t.seats}
                           </span>
                         </button>
                       );
@@ -969,9 +985,9 @@ export function App() {
                 {/* Regional Blocs Breakdown */}
                 <div className="rounded-xl border border-[var(--border)] bg-[var(--bg-subtle)] p-3 space-y-2.5">
                   <div className="flex items-center justify-between text-xs font-bold">
-                    <span>Regional Power Balance</span>
+                    <span>{knTxt(lang, 'Regional Power Balance', 'ಪ್ರಾದೇಶಿಕ ಸ್ಥಾನಗಳ ಸಮತೋಲನ')}</span>
                     <span className="font-mono text-[11px] text-[var(--text-muted)] tabular-nums">
-                      Majority: {majorityMark}
+                      {t.majorityMark}: {majorityMark}
                     </span>
                   </div>
                   <div className="space-y-2">
@@ -1008,7 +1024,7 @@ export function App() {
                   onClick={() => setMobileScenarioOpen(false)}
                   className="w-full rounded-xl bg-[var(--primary)] px-4 py-2 text-xs font-bold text-[var(--primary-fg)] cursor-pointer"
                 >
-                  Apply &amp; View Dashboard
+                  {knTxt(lang, 'Apply & View Dashboard', 'ಅನ್ವಯಿಸಿ ಮತ್ತು ನೋಡಿ')}
                 </button>
               </div>
             </div>
@@ -1160,6 +1176,12 @@ export function App() {
           </div>
         )}
 
+        {activeTab === 'news' && (
+          <div role="tabpanel" aria-labelledby="tab-news" className="flex flex-1 flex-col">
+            <DelimitationNewsTab lang={lang} />
+          </div>
+        )}
+
         {activeTab === 'table' && (
           <div role="tabpanel" aria-labelledby="tab-table" className="flex flex-1 flex-col">
             <StatesDataTable
@@ -1188,9 +1210,13 @@ export function App() {
             <div className="flex min-w-0 flex-1 items-center gap-2">
               <PolityLogo className="h-6 w-6 shrink-0" />
               <p className="text-[var(--text)]">
-                <strong>Keep polity.page handy:</strong>{' '}
+                <strong>{knTxt(lang, 'Keep polity.page handy:', 'polity.page ಉಳಿಸಿಟ್ಟುಕೊಳ್ಳಿ:')}</strong>{' '}
                 <span className="text-[var(--text-muted)]">
-                  Install it as an offline-ready app or bookmark it for fast access to Indian seats, tax devolution, and Gazette updates.
+                  {knTxt(
+                    lang,
+                    'Install it as an offline-ready app or bookmark it for fast access to Indian seats, tax devolution, and Gazette updates.',
+                    'ಆಫ್‌ಲೈನ್‌ನಲ್ಲೂ ಬಳಸಬಹುದಾದ ಆ್ಯಪ್ ಆಗಿ ಇನ್‌ಸ್ಟಾಲ್ ಮಾಡಿ ಅಥವಾ ಕ್ಷೇತ್ರಗಳು, ತೆರಿಗೆ ಹಂಚಿಕೆ ಮತ್ತು ಗೆಜೆಟ್ ಮಾಹಿತಿಗಾಗಿ ಬುಕ್‌ಮಾರ್ಕ್ ಮಾಡಿ.'
+                  )}
                 </span>
               </p>
             </div>
@@ -1203,12 +1229,12 @@ export function App() {
                 {pwa.canNativeInstall ? (
                   <>
                     <Download className="h-3 w-3" aria-hidden="true" />
-                    <span>Install App</span>
+                    <span>{knTxt(lang, 'Install App', 'ಆ್ಯಪ್ ಇನ್‌ಸ್ಟಾಲ್')}</span>
                   </>
                 ) : (
                   <>
                     <Bookmark className="h-3 w-3" aria-hidden="true" />
-                    <span>Install / Bookmark</span>
+                    <span>{knTxt(lang, 'Install / Bookmark', 'ಇನ್‌ಸ್ಟಾಲ್ / ಬುಕ್‌ಮಾರ್ಕ್')}</span>
                   </>
                 )}
               </button>
@@ -1237,7 +1263,7 @@ export function App() {
                 className="inline-flex shrink-0 items-center gap-1 rounded-md border border-[var(--border-strong)] bg-[var(--bg)] px-2 py-1 text-[11px] font-semibold text-[var(--text)] hover:border-[var(--accent)] hover:text-[var(--accent-text)] cursor-pointer md:hidden"
               >
                 <Bookmark className="h-3 w-3" aria-hidden="true" />
-                <span>Save</span>
+                <span>{knTxt(lang, 'Save', 'ಉಳಿಸಿ')}</span>
               </button>
             )}
             <button
@@ -1246,8 +1272,8 @@ export function App() {
               className="inline-flex shrink-0 items-center gap-1 rounded-md border border-[var(--border-strong)] bg-[var(--bg)] px-2 py-1 text-[11px] font-semibold text-[var(--text)] hover:border-[var(--accent)] hover:text-[var(--accent-text)] cursor-pointer"
             >
               <BookOpen className="h-3 w-3" aria-hidden="true" />
-              <span className="sm:hidden">Theory</span>
-              <span className="hidden sm:inline">Theory &amp; Docs</span>
+              <span className="sm:hidden">{knTxt(lang, 'Theory', 'ಸಿದ್ಧಾಂತ')}</span>
+              <span className="hidden sm:inline">{knTxt(lang, 'Theory & Docs', 'ಸಿದ್ಧಾಂತ & ದಾಖಲೆಗಳು')}</span>
             </button>
             <button
               type="button"
@@ -1255,19 +1281,20 @@ export function App() {
               className="inline-flex shrink-0 items-center gap-1 rounded-md border border-[var(--border-strong)] bg-[var(--bg)] px-2 py-1 sm:px-2.5 text-[11px] font-semibold text-[var(--text)] hover:border-[var(--primary)] hover:text-[var(--primary)] cursor-pointer"
             >
               <FileText className="h-3 w-3" aria-hidden="true" />
-              <span className="sm:hidden">Sources</span>
+              <span className="sm:hidden">{knTxt(lang, 'Sources', 'ಮೂಲಗಳು')}</span>
               <span className="hidden sm:inline">{t.sourcesBtnLabel}</span>
             </button>
           </div>
         </div>
       </footer>
 
-      <SourcesDialog open={sourcesOpen} onClose={() => setSourcesOpen(false)} t={t} />
+      <SourcesDialog open={sourcesOpen} onClose={() => setSourcesOpen(false)} t={t} lang={lang} />
       <InstallBookmarkDialog
         open={pwa.guideOpen}
         onClose={() => pwa.setGuideOpen(false)}
         canNativeInstall={pwa.canNativeInstall}
         onNativeInstall={pwa.triggerInstall}
+        lang={lang}
       />
     </div>
   );

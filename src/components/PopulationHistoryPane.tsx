@@ -11,6 +11,7 @@ import {
   type CensusYearKey,
 } from '../data/historicalPopulation';
 import { getLanguageMeta, getStateName, type LangCode, type TranslationPack } from '../i18n';
+import { knTxt } from '../i18n/knUi';
 import { ScrollStripWithArrows } from './ScrollStripWithArrows';
 
 interface PopulationHistoryPaneProps {
@@ -31,10 +32,10 @@ const LINE_COLORS = [
   '#d97706',
 ];
 
-function formatPopCompact(popK: number | null): string {
-  if (popK === null) return 'n.a.';
-  if (popK >= 10000) return `${(popK / 10000).toFixed(2)} Cr`;
-  if (popK >= 100) return `${(popK / 100).toFixed(1)} L`;
+function formatPopCompact(popK: number | null, lang: LangCode): string {
+  if (popK === null) return knTxt(lang, 'n.a.', 'ಲಭ್ಯವಿಲ್ಲ');
+  if (popK >= 10000) return `${(popK / 10000).toFixed(2)} ${knTxt(lang, 'Cr', 'ಕೋಟಿ')}`;
+  if (popK >= 100) return `${(popK / 100).toFixed(1)} ${knTxt(lang, 'L', 'ಲಕ್ಷ')}`;
   return `${popK}K`;
 }
 
@@ -150,19 +151,23 @@ export const PopulationHistoryPane: React.FC<PopulationHistoryPaneProps> = ({
         <div className="flex flex-wrap items-start justify-between gap-2">
           <div>
             <h2 className="text-base font-bold text-[var(--text)] sm:text-lg">
-              Census of India State Population History (1951–2026)
+              {knTxt(lang, 'Census of India State Population History (1951–2026)', 'ಭಾರತೀಯ ಜನಗಣತಿ: ರಾಜ್ಯವಾರು ಜನಸಂಖ್ಯಾ ಇತಿಹಾಸ (1951–2026)')}
             </h2>
             <p className="mt-0.5 text-xs text-[var(--text-muted)]">
-              Harmonized Census Table A-2 &amp; RBI Handbook series on modern state boundaries — showing why states&apos; population shares diverged after the 1971 freeze.
+              {knTxt(
+                lang,
+                "Harmonized Census Table A-2 & RBI Handbook series on modern state boundaries — showing why states' population shares diverged after the 1971 freeze.",
+                'ಆಧುನಿಕ ರಾಜ್ಯ ಗಡಿಗಳ ಮೇಲೆ ಸಮನ್ವಯಗೊಳಿಸಿದ ಜನಗಣತಿ ಕೋಷ್ಟಕ A-2 ಮತ್ತು RBI ಕೈಪಿಡಿ ಸರಣಿ — 1971ರ ಸ್ಥಿರೀಕರಣದ ನಂತರ ರಾಜ್ಯಗಳ ಜನಸಂಖ್ಯಾ ಪಾಲು ಹೇಗೆ ಬದಲಾಯಿತು ಎಂಬುದನ್ನು ತೋರಿಸುತ್ತದೆ.'
+              )}
             </p>
           </div>
 
           <div className="flex flex-wrap gap-1 rounded-lg border border-[var(--border)] bg-[var(--bg)] p-0.5 text-[11px]">
             {(
               [
-                ['share', 'India Share %'],
-                ['absolute', 'Population (Cr)'],
-                ['index1971', 'Index (1971=100)'],
+                ['share', knTxt(lang, 'India Share %', 'ಭಾರತದ ಪಾಲು %')],
+                ['absolute', knTxt(lang, 'Population (Cr)', 'ಜನಸಂಖ್ಯೆ (ಕೋಟಿ)')],
+                ['index1971', knTxt(lang, 'Index (1971=100)', 'ಸೂಚ್ಯಂಕ (1971=100)')],
               ] as [ChartMode, string][]
             ).map(([id, label]) => (
               <button
@@ -184,33 +189,33 @@ export const PopulationHistoryPane: React.FC<PopulationHistoryPaneProps> = ({
 
         {/* Presets */}
         <div className="mt-2.5 flex flex-wrap items-center gap-1.5 text-[11px]">
-          <span className="font-bold uppercase tracking-wide text-[var(--text-muted)]">Presets:</span>
+          <span className="font-bold uppercase tracking-wide text-[var(--text-muted)]">{knTxt(lang, 'Presets:', 'ಮಾದರಿಗಳು:')}</span>
           <button
             type="button"
             onClick={() => setSelectedIds(['UP', 'BR', 'TN', 'KL', 'KA', 'MH'])}
             className="rounded-md border border-[var(--border)] bg-[var(--bg-subtle)] px-2 py-0.5 font-semibold hover:border-[var(--accent)] cursor-pointer"
           >
-            North vs South Giants
+            {knTxt(lang, 'North vs South Giants', 'ಉತ್ತರ vs ದಕ್ಷಿಣ ಪ್ರಮುಖ ರಾಜ್ಯಗಳು')}
           </button>
           <button
             type="button"
             onClick={() => setSelectedIds(['DL', 'HR', 'BR', 'RJ', 'MP', 'GJ'])}
             className="rounded-md border border-[var(--border)] bg-[var(--bg-subtle)] px-2 py-0.5 font-semibold hover:border-[var(--accent)] cursor-pointer"
           >
-            Fastest Growers (1971→2026)
+            {knTxt(lang, 'Fastest Growers (1971→2026)', 'ವೇಗವಾಗಿ ಬೆಳೆದ ರಾಜ್ಯಗಳು (1971→2026)')}
           </button>
           <button
             type="button"
             onClick={() => setSelectedIds(['KL', 'TN', 'AP', 'WB', 'PB', 'GA'])}
             className="rounded-md border border-[var(--border)] bg-[var(--bg-subtle)] px-2 py-0.5 font-semibold hover:border-[var(--accent)] cursor-pointer"
           >
-            Slowest / Low-TFR States
+            {knTxt(lang, 'Slowest / Low-TFR States', 'ಸ್ಥಿರ / ಕಡಿಮೆ-TFR ರಾಜ್ಯಗಳು')}
           </button>
         </div>
 
         {/* State Selector Strip */}
         <div className="mt-2">
-          <ScrollStripWithArrows dir={getLanguageMeta(lang).dir} ariaLabel="Select states for population chart">
+          <ScrollStripWithArrows dir={getLanguageMeta(lang).dir} ariaLabel={knTxt(lang, 'Select states for population chart', 'ಜನಸಂಖ್ಯಾ ನಕ್ಷೆಗೆ ರಾಜ್ಯಗಳನ್ನು ಆಯ್ಕೆಮಾಡಿ')}>
             {STATES_DATA.slice(0, 28).map((s) => {
               const activeIdx = selectedIds.indexOf(s.id);
               const active = activeIdx >= 0;
@@ -283,7 +288,7 @@ export const PopulationHistoryPane: React.FC<PopulationHistoryPaneProps> = ({
               fontWeight={700}
               fill="var(--accent-text)"
             >
-              1971 Freeze Base
+              {knTxt(lang, '1971 Freeze Base', '1971 ಸ್ಥಿರ ಆಧಾರ')}
             </text>
 
             {/* Year labels */}
@@ -377,14 +382,14 @@ export const PopulationHistoryPane: React.FC<PopulationHistoryPaneProps> = ({
                   <span className="font-mono text-[10px] text-[var(--text-muted)]">{activeYear}</span>
                 </div>
                 <div className="mt-0.5 font-mono font-bold tabular-nums text-[var(--text)]">
-                  {formatPopCompact(pt?.popK ?? null)} ·{' '}
+                  {formatPopCompact(pt?.popK ?? null, lang)} ·{' '}
                   {pt?.nationalSharePct !== null ? `${pt.nationalSharePct.toFixed(1)}%` : '—'}
                 </div>
                 <div
                   className="text-[10px] font-semibold tabular-nums"
                   style={{ color: shareDelta >= 0 ? 'var(--gain)' : 'var(--loss)' }}
                 >
-                  vs 1971 share: {shareDelta >= 0 ? '+' : ''}
+                  {knTxt(lang, 'vs 1971 share:', '1971 ಪಾಲಿಗೆ ಹೋಲಿಕೆ:')} {shareDelta >= 0 ? '+' : ''}
                   {shareDelta.toFixed(2)} pp
                 </div>
               </div>
@@ -398,22 +403,26 @@ export const PopulationHistoryPane: React.FC<PopulationHistoryPaneProps> = ({
         <div className="flex flex-wrap items-center justify-between gap-2 pb-2.5">
           <div>
             <h3 className="text-base font-bold text-[var(--text)]">
-              All 36 States &amp; UTs: Decadal Census Table (1951–2026)
+              {knTxt(lang, 'All 36 States & UTs: Decadal Census Table (1951–2026)', 'ಎಲ್ಲಾ 36 ರಾಜ್ಯಗಳು & ಕೇಂದ್ರಾಡಳಿತ ಪ್ರದೇಶಗಳು: ದಶವಾರ್ಷಿಕ ಜನಗಣತಿ ಕೋಷ್ಟಕ (1951–2026)')}
             </h3>
             <p className="text-xs text-[var(--text-muted)]">
-              Click any state row to view it on the national map or add/remove states on the chart above.
+              {knTxt(
+                lang,
+                'Click any state row to view it on the national map or add/remove states on the chart above.',
+                'ರಾಷ್ಟ್ರೀಯ ನಕ್ಷೆಯಲ್ಲಿ ನೋಡಲು ಅಥವಾ ಮೇಲಿನ ನಕ್ಷೆಗೆ ಸೇರಿಸಲು ಯಾವುದೇ ರಾಜ್ಯದ ಸಾಲನ್ನು ಕ್ಲಿಕ್ ಮಾಡಿ.'
+              )}
             </p>
           </div>
           <select
-            aria-label="Sort census population table"
+            aria-label={knTxt(lang, 'Sort census population table', 'ಜನಗಣತಿ ಕೋಷ್ಟಕ ವಿಂಗಡಿಸಿ')}
             value={tableSort}
             onChange={(e) => setTableSort(e.target.value as typeof tableSort)}
             className="rounded-lg border border-[var(--border-strong)] bg-[var(--bg)] px-2.5 py-1 text-xs font-semibold text-[var(--text)]"
           >
-            <option value="pop2026">Sort: 2026 Population</option>
-            <option value="growth71">Sort: Fastest 1971→2026 Growth %</option>
-            <option value="growth51">Sort: Fastest 1951→2026 Growth %</option>
-            <option value="shareDrop">Sort: Largest Post-1971 Share Drop</option>
+            <option value="pop2026">{knTxt(lang, 'Sort: 2026 Population', 'ಕ್ರಮ: 2026 ಜನಸಂಖ್ಯೆ')}</option>
+            <option value="growth71">{knTxt(lang, 'Sort: Fastest 1971→2026 Growth %', 'ಕ್ರಮ: 1971→2026 ಬೆಳವಣಿಗೆ %')}</option>
+            <option value="growth51">{knTxt(lang, 'Sort: Fastest 1951→2026 Growth %', 'ಕ್ರಮ: 1951→2026 ಬೆಳವಣಿಗೆ %')}</option>
+            <option value="shareDrop">{knTxt(lang, 'Sort: Largest Post-1971 Share Drop', 'ಕ್ರಮ: 1971ರ ನಂತರದ ಪಾಲು ಇಳಿಕೆ')}</option>
           </select>
         </div>
 
@@ -421,14 +430,14 @@ export const PopulationHistoryPane: React.FC<PopulationHistoryPaneProps> = ({
           <table className="w-full border-collapse text-left text-xs tabular-nums">
             <thead className="bg-[var(--bg-muted)] text-[11px] font-bold text-[var(--text)]">
               <tr>
-                <th className="px-2.5 py-2 whitespace-nowrap">State / UT</th>
+                <th className="px-2.5 py-2 whitespace-nowrap">{knTxt(lang, 'State / UT', 'ರಾಜ್ಯ / UT')}</th>
                 {CENSUS_YEARS.map((c) => (
                   <th key={c.year} className="px-2 py-2 text-right whitespace-nowrap">
                     {c.label}
                   </th>
                 ))}
                 <th className="px-2.5 py-2 text-right whitespace-nowrap">1971→2026</th>
-                <th className="px-2.5 py-2 text-right whitespace-nowrap">Share Shift</th>
+                <th className="px-2.5 py-2 text-right whitespace-nowrap">{knTxt(lang, 'Share Shift', 'ಪಾಲು ಬದಲಾವಣೆ')}</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-[var(--border)]">
@@ -443,7 +452,7 @@ export const PopulationHistoryPane: React.FC<PopulationHistoryPaneProps> = ({
                   </td>
                   {CENSUS_YEARS.map((c) => (
                     <td key={c.year} className="px-2 py-1.5 text-right font-mono text-[var(--text-muted)] whitespace-nowrap">
-                      {formatPopCompact(getStatePopK(state, c.year))}
+                      {formatPopCompact(getStatePopK(state, c.year), lang)}
                     </td>
                   ))}
                   <td className="px-2.5 py-1.5 text-right font-mono font-bold text-[var(--text)] whitespace-nowrap">

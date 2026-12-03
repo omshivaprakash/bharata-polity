@@ -11,6 +11,7 @@ import {
   type StatePolityData,
 } from '../data/indiaData';
 import { formatIndianNumber, getStateName, type LangCode, type TranslationPack } from '../i18n';
+import { knTxt } from '../i18n/knUi';
 
 interface AcGeoProps {
   id?: string;
@@ -325,7 +326,7 @@ export const StateAssemblyMap: React.FC<StateAssemblyMapProps> = ({
       <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[var(--border)] bg-[var(--bg-elevated)] p-2.5 sm:p-3">
         <div className="flex flex-wrap items-center gap-2 min-w-0">
           <label htmlFor="assembly-state-map-select" className="text-xs font-bold uppercase tracking-wide text-[var(--text-muted)]">
-            State / UT Map:
+            {knTxt(lang, 'State / UT Map:', 'ರಾಜ್ಯ / UT ನಕ್ಷೆ:')}
           </label>
           <select
             id="assembly-state-map-select"
@@ -337,7 +338,7 @@ export const StateAssemblyMap: React.FC<StateAssemblyMapProps> = ({
               const info = ASSEMBLY_SEATS[st.id];
               return (
                 <option key={st.id} value={st.id}>
-                  {getStateName(st.id, lang, st.name)} — {info ? `${info.total} MLAs` : 'UT Districts'}
+                  {getStateName(st.id, lang, st.name)} — {info ? `${info.total} ${knTxt(lang, 'MLAs', 'ಶಾಸಕರು')}` : knTxt(lang, 'UT Districts', 'UT ಜಿಲ್ಲೆಗಳು')}
                 </option>
               );
             })}
@@ -347,9 +348,9 @@ export const StateAssemblyMap: React.FC<StateAssemblyMapProps> = ({
         <div className="flex flex-wrap items-center gap-1.5 text-xs">
           {(
             [
-              ['pc', 'Lok Sabha Bundles'],
-              ['category', 'GEN / SC / ST Seats'],
-              ['district', 'Districts'],
+              ['pc', knTxt(lang, 'Lok Sabha Bundles', 'ಲೋಕಸಭಾ ಗುಚ್ಛಗಳು')],
+              ['category', knTxt(lang, 'GEN / SC / ST Seats', 'ಸಾಮಾನ್ಯ / SC / ST ಸ್ಥಾನಗಳು')],
+              ['district', knTxt(lang, 'Districts', 'ಜಿಲ್ಲೆಗಳು')],
             ] as [AcColorMode, string][]
           ).map(([id, label]) => (
             <button
@@ -379,24 +380,32 @@ export const StateAssemblyMap: React.FC<StateAssemblyMapProps> = ({
               <h2 className="text-base font-extrabold text-[var(--text)] sm:text-lg">
                 {getStateName(selectedState.id, lang, selectedState.name)}{' '}
                 {assemblyInfo
-                  ? `Vidhan Sabha Map (${assemblyInfo.total} Seats)`
-                  : 'District Map (No Assembly)'}
+                  ? knTxt(lang, `Vidhan Sabha Map (${assemblyInfo.total} Seats)`, `ವಿಧಾನಸಭಾ ನಕ್ಷೆ (${assemblyInfo.total} ಸ್ಥಾನಗಳು)`)
+                  : knTxt(lang, 'District Map (No Assembly)', 'ಜಿಲ್ಲಾ ನಕ್ಷೆ (ವಿಧಾನಸಭೆ ಇಲ್ಲ)')}
               </h2>
               <p className="text-xs text-[var(--text-muted)]">
                 {layerKind === 'ac'
-                  ? `Showing ${featuresList.length} mapped Assembly Constituencies colored by ${
-                      colorMode === 'pc'
-                        ? 'parent Lok Sabha seat'
-                        : colorMode === 'category'
-                        ? 'reservation category (GEN / SC / ST)'
-                        : 'administrative district'
-                    }`
-                  : 'Showing administrative district boundaries (Parliamentary Union Territory)'}
+                  ? lang === 'kn'
+                    ? `${featuresList.length} ಮ್ಯಾಪ್ ಮಾಡಿದ ವಿಧಾನಸಭಾ ಕ್ಷೇತ್ರಗಳನ್ನು ${
+                        colorMode === 'pc'
+                          ? 'ಲೋಕಸಭಾ ಕ್ಷೇತ್ರದ ಆಧಾರದಲ್ಲಿ'
+                          : colorMode === 'category'
+                          ? 'ಮೀಸಲಾತಿ ವರ್ಗದ (GEN / SC / ST) ಆಧಾರದಲ್ಲಿ'
+                          : 'ಆಡಳಿತ ಜಿಲ್ಲೆಯ ಆಧಾರದಲ್ಲಿ'
+                      } ತೋರಿಸಲಾಗುತ್ತಿದೆ`
+                    : `Showing ${featuresList.length} mapped Assembly Constituencies colored by ${
+                        colorMode === 'pc'
+                          ? 'parent Lok Sabha seat'
+                          : colorMode === 'category'
+                          ? 'reservation category (GEN / SC / ST)'
+                          : 'administrative district'
+                      }`
+                  : knTxt(lang, 'Showing administrative district boundaries (Parliamentary Union Territory)', 'ಆಡಳಿತಾತ್ಮಕ ಜಿಲ್ಲಾ ಗಡಿಗಳನ್ನು ತೋರಿಸಲಾಗುತ್ತಿದೆ (ಸಂಸದೀಯ ಕೇಂದ್ರಾಡಳಿತ ಪ್ರದೇಶ)')}
               </p>
             </div>
             {assemblyInfo && womenQuota && (
               <span className="rounded-full border border-pink-500/40 bg-pink-500/15 px-2.5 py-0.5 text-xs font-bold text-pink-700 dark:text-pink-300 tabular-nums">
-                ♀ Art. 332A: {computeWomenSeats(assemblyInfo.total)} seats (33%)
+                ♀ {knTxt(lang, 'Art. 332A:', 'ವಿಧಿ 332A:')} {computeWomenSeats(assemblyInfo.total)} {t.seats} (33%)
               </span>
             )}
           </div>
@@ -405,28 +414,28 @@ export const StateAssemblyMap: React.FC<StateAssemblyMapProps> = ({
             <div className="mt-2 flex flex-wrap items-center gap-3 text-[11px] font-semibold">
               <span className="inline-flex items-center gap-1.5">
                 <span className="h-3 w-3 rounded-sm bg-[#cbd5e1] border border-[var(--border-strong)]" />
-                General ({mappedCatCounts.gen})
+                {knTxt(lang, 'General', 'ಸಾಮಾನ್ಯ')} ({mappedCatCounts.gen})
               </span>
               <span className="inline-flex items-center gap-1.5 text-[#0891b2]">
                 <span className="h-3 w-3 rounded-sm bg-[#0891b2]" />
-                Scheduled Caste SC ({mappedCatCounts.sc})
+                {knTxt(lang, 'Scheduled Caste SC', 'ಪರಿಶಿಷ್ಟ ಜಾತಿ SC')} ({mappedCatCounts.sc})
               </span>
               <span className="inline-flex items-center gap-1.5 text-[#d97706]">
                 <span className="h-3 w-3 rounded-sm bg-[#d97706]" />
-                Scheduled Tribe ST ({mappedCatCounts.st})
+                {knTxt(lang, 'Scheduled Tribe ST', 'ಪರಿಶಿಷ್ಟ ಪಂಗಡ ST')} ({mappedCatCounts.st})
               </span>
             </div>
           )}
 
           {loadError && (
             <div className="p-6 text-center text-sm text-[var(--loss)]">
-              State constituency geometry failed to load ({loadError}).
+              {knTxt(lang, `State constituency geometry failed to load (${loadError}).`, `ರಾಜ್ಯ ಕ್ಷೇತ್ರ ನಕ್ಷೆ ಲೋಡ್ ಆಗಲಿಲ್ಲ (${loadError}).`)}
             </div>
           )}
 
           {!loadError && featuresList.length === 0 && (
             <div className="flex h-[360px] items-center justify-center text-sm text-[var(--text-muted)]">
-              Loading constituency boundaries...
+              {knTxt(lang, 'Loading constituency boundaries...', 'ಕ್ಷೇತ್ರದ ಗಡಿಗಳನ್ನು ಲೋಡ್ ಮಾಡಲಾಗುತ್ತಿದೆ...')}
             </div>
           )}
 
@@ -491,22 +500,26 @@ export const StateAssemblyMap: React.FC<StateAssemblyMapProps> = ({
                   <span>{activeFeature.name}</span>
                   {activeFeature.cat !== 'GEN' && (
                     <span className="rounded bg-amber-500/15 px-1.5 py-0.5 font-mono text-[10px] font-bold text-amber-700 dark:text-amber-300">
-                      {activeFeature.cat} Reserved
+                      {activeFeature.cat} {knTxt(lang, 'Reserved', 'ಮೀಸಲು')}
                     </span>
                   )}
                 </div>
                 <div className="flex flex-wrap items-center gap-3 text-[11px] text-[var(--text-muted)]">
                   <span>
-                    District: <strong className="text-[var(--text)]">{activeFeature.dist}</strong>
+                    {knTxt(lang, 'District:', 'ಜಿಲ್ಲೆ:')} <strong className="text-[var(--text)]">{activeFeature.dist}</strong>
                   </span>
                   <span>
-                    Lok Sabha: <strong className="text-[var(--text)]">{activeFeature.pc}</strong>
+                    {knTxt(lang, 'Lok Sabha:', 'ಲೋಕಸಭೆ:')} <strong className="text-[var(--text)]">{activeFeature.pc}</strong>
                   </span>
                 </div>
               </>
             ) : (
               <span className="text-[var(--text-muted)]">
-                Hover or tap any constituency on the state map to inspect its Assembly number, District, and Lok Sabha seat.
+                {knTxt(
+                  lang,
+                  'Hover or tap any constituency on the state map to inspect its Assembly number, District, and Lok Sabha seat.',
+                  'ವಿಧಾನಸಭಾ ಸಂಖ್ಯೆ, ಜಿಲ್ಲೆ ಮತ್ತು ಲೋಕಸಭಾ ಕ್ಷೇತ್ರವನ್ನು ನೋಡಲು ರಾಜ್ಯ ನಕ್ಷೆಯ ಮೇಲಿನ ಯಾವುದೇ ಕ್ಷೇತ್ರವನ್ನು ಟ್ಯಾಪ್ ಮಾಡಿ ಅಥವಾ ಕರ್ಸರ್ ಇರಿಸಿ.'
+                )}
               </span>
             )}
           </div>
@@ -517,26 +530,26 @@ export const StateAssemblyMap: React.FC<StateAssemblyMapProps> = ({
           {/* Quick KPI Grid */}
           <div className="grid grid-cols-2 gap-2 text-xs">
             <div className="rounded-lg border border-[var(--border)] bg-[var(--bg-subtle)] p-2.5">
-              <div className="text-[var(--text-muted)]">Official Assembly MLAs</div>
+              <div className="text-[var(--text-muted)]">{knTxt(lang, 'Official Assembly MLAs', 'ಅಧಿಕೃತ ವಿಧಾನಸಭಾ ಶಾಸಕರು')}</div>
               <div className="mt-0.5 font-mono text-lg font-extrabold text-[var(--text)] tabular-nums">
-                {assemblyInfo ? `${assemblyInfo.total} Seats` : 'UT (0 MLAs)'}
+                {assemblyInfo ? `${assemblyInfo.total} ${t.seats}` : knTxt(lang, 'UT (0 MLAs)', 'UT (0 ಶಾಸಕರು)')}
               </div>
               {assemblyInfo && (
                 <div className="text-[11px] text-[var(--text-muted)] tabular-nums">
-                  {assemblyInfo.total - assemblyInfo.sc - assemblyInfo.st} Gen · {assemblyInfo.sc} SC · {assemblyInfo.st} ST
+                  {assemblyInfo.total - assemblyInfo.sc - assemblyInfo.st} {knTxt(lang, 'Gen', 'ಸಾಮಾನ್ಯ')} · {assemblyInfo.sc} SC · {assemblyInfo.st} ST
                 </div>
               )}
             </div>
 
             <div className="rounded-lg border border-[var(--border)] bg-[var(--bg-subtle)] p-2.5">
-              <div className="text-[var(--text-muted)]">Citizens per MLA (2026)</div>
+              <div className="text-[var(--text-muted)]">{knTxt(lang, 'Citizens per MLA (2026)', 'ಪ್ರತಿ ಶಾಸಕರಿಗೆ ನಾಗರಿಕರು (2026)')}</div>
               <div className="mt-0.5 font-mono text-lg font-extrabold text-[var(--accent-text)] tabular-nums">
                 {assemblyInfo
                   ? `${((selectedState.pop2026K * 1000) / assemblyInfo.total / 100000).toFixed(2)} ${t.unitLakh}`
-                  : 'Union Rule'}
+                  : knTxt(lang, 'Union Rule', 'ಕೇಂದ್ರ ಆಡಳಿತ')}
               </div>
               <div className="text-[11px] text-[var(--text-muted)] tabular-nums">
-                Pop: {(selectedState.pop2026K / 10000).toFixed(2)} Cr
+                {knTxt(lang, 'Pop:', 'ಜನಸಂಖ್ಯೆ:')} {(selectedState.pop2026K / 10000).toFixed(2)} {t.unitCrore}
               </div>
             </div>
           </div>
@@ -544,17 +557,21 @@ export const StateAssemblyMap: React.FC<StateAssemblyMapProps> = ({
           {assemblyInfo && (
             <div className="rounded-lg border border-[var(--border)] bg-[var(--bg-subtle)]/70 p-2.5 text-xs space-y-1">
               <div className="flex items-center justify-between font-bold text-[var(--text)]">
-                <span>Post-2026 Modes for {selectedState.name}</span>
-                <span className="font-mono text-[var(--text-muted)]">LS: {selectedState.lsCurrent} MPs</span>
+                <span>
+                  {lang === 'kn'
+                    ? `${getStateName(selectedState.id, lang, selectedState.name)} — 2026ರ ನಂತರದ ಮಾದರಿ`
+                    : `Post-2026 Modes for ${selectedState.name}`}
+                </span>
+                <span className="font-mono text-[var(--text-muted)]">{knTxt(lang, 'LS:', 'ಲೋಕಸಭೆ:')} {selectedState.lsCurrent} {knTxt(lang, 'MPs', 'ಸಂಸದರು')}</span>
               </div>
               <div className="grid grid-cols-2 gap-1.5 pt-1 font-mono text-[11px] tabular-nums">
                 <div className="rounded border border-[var(--border)] bg-[var(--bg-elevated)] px-2 py-1">
-                  Art. 332A (33% Women): <strong>{computeWomenSeats(assemblyInfo.total)} MLAs</strong>
+                  {knTxt(lang, 'Art. 332A (33% Women):', 'ವಿಧಿ 332A (33% ಮಹಿಳಾ):')} <strong>{computeWomenSeats(assemblyInfo.total)} {knTxt(lang, 'MLAs', 'ಶಾಸಕರು')}</strong>
                 </div>
                 <div className="rounded border border-[var(--border)] bg-[var(--bg-elevated)] px-2 py-1">
-                  +50% Art. 170 Cap:{' '}
+                  {knTxt(lang, '+50% Art. 170 Cap:', '+50% ವಿಧಿ 170 ಮಿತಿ:')}{' '}
                   <strong>
-                    {Math.min(500, Math.round(assemblyInfo.total * 1.5))} MLAs
+                    {Math.min(500, Math.round(assemblyInfo.total * 1.5))} {knTxt(lang, 'MLAs', 'ಶಾಸಕರು')}
                   </strong>
                 </div>
               </div>
@@ -564,7 +581,7 @@ export const StateAssemblyMap: React.FC<StateAssemblyMapProps> = ({
           {/* Constituency Filter Search */}
           <div>
             <label htmlFor="ac-search-input" className="visually-hidden">
-              Search constituency, district, or Lok Sabha seat
+              {knTxt(lang, 'Search constituency, district, or Lok Sabha seat', 'ಕ್ಷೇತ್ರ, ಜಿಲ್ಲೆ ಅಥವಾ ಲೋಕಸಭಾ ಸ್ಥಾನ ಹುಡುಕಿ')}
             </label>
             <div className="relative">
               <Search className="pointer-events-none absolute left-2.5 top-2.5 h-3.5 w-3.5 text-[var(--text-muted)]" />
@@ -573,7 +590,7 @@ export const StateAssemblyMap: React.FC<StateAssemblyMapProps> = ({
                 type="search"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Search MLA seat, district, (SC)/(ST), or MP seat..."
+                placeholder={knTxt(lang, 'Search MLA seat, district, (SC)/(ST), or MP seat...', 'ಶಾಸಕ ಕ್ಷೇತ್ರ, ಜಿಲ್ಲೆ, (SC)/(ST), ಅಥವಾ ಸಂಸದ ಕ್ಷೇತ್ರ ಹುಡುಕಿ...')}
                 className="w-full rounded-lg border border-[var(--border-strong)] bg-[var(--bg)] py-1.5 pl-8 pr-3 text-xs text-[var(--text)]"
               />
             </div>
@@ -602,7 +619,7 @@ export const StateAssemblyMap: React.FC<StateAssemblyMapProps> = ({
                       {c.name}
                     </div>
                     <div className="truncate text-[10px] text-[var(--text-muted)]">
-                      Dist: {c.dist} · LS: {c.pc}
+                      {knTxt(lang, 'Dist:', 'ಜಿಲ್ಲೆ:')} {c.dist} · {knTxt(lang, 'LS:', 'ಲೋಕಸಭೆ:')} {c.pc}
                     </div>
                   </div>
                   {c.cat !== 'GEN' && (
@@ -615,13 +632,21 @@ export const StateAssemblyMap: React.FC<StateAssemblyMapProps> = ({
             })}
             {filteredConstituencies.length > 120 && (
               <div className="px-2.5 py-1.5 text-center text-[11px] text-[var(--text-muted)]">
-                Showing top 120 of {formatIndianNumber(filteredConstituencies.length)} seats — use search to filter further.
+                {knTxt(
+                  lang,
+                  `Showing top 120 of ${formatIndianNumber(filteredConstituencies.length)} seats — use search to filter further.`,
+                  `${formatIndianNumber(filteredConstituencies.length)} ಸ್ಥಾನಗಳಲ್ಲಿ ಮೊದಲ 120 ತೋರಿಸಲಾಗುತ್ತಿದೆ — ಇನ್ನಷ್ಟು ಹುಡುಕಲು ಸರ್ಚ್ ಬಳಸಿ.`
+                )}
               </div>
             )}
           </div>
 
           <p className="text-[11px] leading-snug text-[var(--text-muted)]">
-            Note: Base constituency shapes come from DataMeet&apos;s open 2008 Delimitation AC layer; official current counts reflect ECI/Constitutional totals (including post-2022 J&amp;K and 2023 Assam revisions).
+            {knTxt(
+              lang,
+              "Note: Base constituency shapes come from DataMeet's open 2008 Delimitation AC layer; official current counts reflect ECI/Constitutional totals (including post-2022 J&K and 2023 Assam revisions).",
+              'ಟಿಪ್ಪಣಿ: ಮೂಲ ಕ್ಷೇತ್ರ ಗಡಿಗಳು DataMeet 2008ರ ಮುಕ್ತ ವಿಧಾನಸಭಾ ಪದರದಿಂದ ಬಂದಿವೆ; ಅಧಿಕೃತ ಪ್ರಸ್ತುತ ಸಂಖ್ಯೆಗಳು ECI/ಸಾಂವಿಧಾನಿಕ ಒಟ್ಟುಗಳನ್ನು (2022ರ ಜಮ್ಮು-ಕಾಶ್ಮೀರ ಮತ್ತು 2023ರ ಅಸ್ಸಾಂ ಪರಿಷ್ಕರಣೆ ಸಹಿತ) ಪ್ರತಿಬಿಂಬಿಸುತ್ತವೆ.'
+            )}
           </p>
         </aside>
       </div>

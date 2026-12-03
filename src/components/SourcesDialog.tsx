@@ -1,12 +1,22 @@
 import React, { useEffect, useRef } from 'react';
 import { ExternalLink, X } from 'lucide-react';
-import type { TranslationPack } from '../i18n';
+import type { LangCode, TranslationPack } from '../i18n';
+import { knTxt } from '../i18n/knUi';
 
 interface SourcesDialogProps {
   open: boolean;
   onClose: () => void;
   t: TranslationPack;
+  lang?: LangCode;
 }
+
+const CATEGORY_KN: Record<string, string> = {
+  'Official Gazette Notifications, Bills & ECI Orders': 'ಅಧಿಕೃತ ಗಜೆಟ್ ಅಧಿಸೂಚನೆಗಳು, ಮಸೂದೆಗಳು ಮತ್ತು ECI ಆದೇಶಗಳು',
+  'Lok Sabha, Rajya Sabha & Delimitation History (1952–2026)': 'ಲೋಕಸಭೆ, ರಾಜ್ಯಸಭೆ ಮತ್ತು ಕ್ಷೇತ್ರ ಪುನರ್ವಿಂಗಡಣೆ ಇತಿಹಾಸ (1952–2026)',
+  'Population, Projections & Fertility (TFR)': 'ಜನಸಂಖ್ಯೆ, ಅಂದಾಜುಗಳು ಮತ್ತು ಫಲವತ್ತತೆ ದರ (TFR)',
+  'GSDP, GST & Finance Commission Devolution (15th & 16th FC)': 'GSDP, GST ಮತ್ತು ಹಣಕಾಸು ಆಯೋಗ ಹಂಚಿಕೆ (15ನೇ & 16ನೇ FC)',
+  'India Map Boundaries (TopoJSON)': 'ಭಾರತ ನಕ್ಷೆ ಗಡಿಗಳು (TopoJSON)',
+};
 
 const SOURCE_GROUPS = [
   {
@@ -116,7 +126,7 @@ const SOURCE_GROUPS = [
   },
 ];
 
-export const SourcesDialog: React.FC<SourcesDialogProps> = ({ open, onClose, t }) => {
+export const SourcesDialog: React.FC<SourcesDialogProps> = ({ open, onClose, t, lang = 'en' }) => {
   const dialogRef = useRef<HTMLDialogElement>(null);
 
   useEffect(() => {
@@ -149,7 +159,7 @@ export const SourcesDialog: React.FC<SourcesDialogProps> = ({ open, onClose, t }
         <button
           type="button"
           onClick={onClose}
-          aria-label="Close"
+          aria-label={knTxt(lang, 'Close', 'ಮುಚ್ಚಿ')}
           className="rounded-lg border border-[var(--border)] p-1.5 text-[var(--text-muted)] hover:bg-[var(--bg-muted)] hover:text-[var(--text)] cursor-pointer"
         >
           <X className="h-4 w-4" aria-hidden="true" />
@@ -164,7 +174,7 @@ export const SourcesDialog: React.FC<SourcesDialogProps> = ({ open, onClose, t }
         {SOURCE_GROUPS.map((group) => (
           <section key={group.category} className="space-y-2">
             <h3 className="text-xs font-bold uppercase tracking-wide text-[var(--text-muted)]">
-              {group.category}
+              {lang === 'kn' ? CATEGORY_KN[group.category] ?? group.category : group.category}
             </h3>
             <ul className="space-y-1.5">
               {group.items.map((item) => (

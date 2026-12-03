@@ -1,6 +1,8 @@
 import React, { useEffect, useState } from 'react';
 import { Bookmark, Check, Download, Share, Smartphone, X } from 'lucide-react';
 import { PolityLogo } from './PolityLogo';
+import type { LangCode } from '../i18n';
+import { knTxt } from '../i18n/knUi';
 
 interface BeforeInstallPromptEvent extends Event {
   prompt: () => Promise<void>;
@@ -89,6 +91,7 @@ interface InstallBookmarkDialogProps {
   onClose: () => void;
   canNativeInstall: boolean;
   onNativeInstall: () => void;
+  lang?: LangCode;
 }
 
 export const InstallBookmarkDialog: React.FC<InstallBookmarkDialogProps> = ({
@@ -96,6 +99,7 @@ export const InstallBookmarkDialog: React.FC<InstallBookmarkDialogProps> = ({
   onClose,
   canNativeInstall,
   onNativeInstall,
+  lang = 'en',
 }) => {
   const [copiedUrl, setCopiedUrl] = useState(false);
 
@@ -127,7 +131,7 @@ export const InstallBookmarkDialog: React.FC<InstallBookmarkDialogProps> = ({
     <div
       role="dialog"
       aria-modal="true"
-      aria-label="Install or Bookmark Bharata Polity"
+      aria-label={knTxt(lang, 'Install or Bookmark Bharata Polity', 'ಭಾರತ ಪಾಲಿಟಿ ಇನ್‌ಸ್ಟಾಲ್ ಅಥವಾ ಬುಕ್‌ಮಾರ್ಕ್ ಮಾಡಿ')}
       className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 backdrop-blur-[1px]"
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
@@ -139,17 +143,17 @@ export const InstallBookmarkDialog: React.FC<InstallBookmarkDialogProps> = ({
             <PolityLogo className="h-9 w-9" />
             <div>
               <h2 className="text-base font-extrabold text-[var(--text)]">
-                Install App or Bookmark
+                {knTxt(lang, 'Install App or Bookmark', 'ಆ್ಯಪ್ ಇನ್‌ಸ್ಟಾಲ್ ಅಥವಾ ಬುಕ್‌ಮಾರ್ಕ್')}
               </h2>
               <p className="text-xs text-[var(--text-muted)]">
-                Offline-ready PWA · Keep polity.page one tap away
+                {knTxt(lang, 'Offline-ready PWA · Keep polity.page one tap away', 'ಆಫ್‌ಲೈನ್ ಸಿದ್ಧ PWA · polity.page ಒಂದೇ ಟ್ಯಾಪ್‌ನಲ್ಲಿ ತೆರೆಯಿರಿ')}
               </p>
             </div>
           </div>
           <button
             type="button"
             onClick={onClose}
-            aria-label="Close"
+            aria-label={knTxt(lang, 'Close', 'ಮುಚ್ಚಿ')}
             className="rounded-lg border border-[var(--border-strong)] bg-[var(--bg)] p-1.5 text-[var(--text)] cursor-pointer"
           >
             <X className="h-4 w-4" aria-hidden="true" />
@@ -163,7 +167,7 @@ export const InstallBookmarkDialog: React.FC<InstallBookmarkDialogProps> = ({
             className="flex w-full items-center justify-center gap-2 rounded-xl bg-[var(--primary)] px-4 py-2.5 text-xs sm:text-sm font-bold text-[var(--primary-fg)] cursor-pointer hover:brightness-95"
           >
             <Download className="h-4 w-4" aria-hidden="true" />
-            <span>Install Bharata Polity App Now</span>
+            <span>{knTxt(lang, 'Install Bharata Polity App Now', 'ಭಾರತ ಪಾಲಿಟಿ ಆ್ಯಪ್ ಈಗಲೇ ಇನ್‌ಸ್ಟಾಲ್ ಮಾಡಿ')}</span>
           </button>
         )}
 
@@ -171,22 +175,40 @@ export const InstallBookmarkDialog: React.FC<InstallBookmarkDialogProps> = ({
           <div className="rounded-xl border border-[var(--border)] bg-[var(--bg-subtle)] p-3">
             <div className="flex items-center gap-1.5 font-bold text-[var(--text)]">
               <Share className="h-3.5 w-3.5 text-[var(--accent)]" aria-hidden="true" />
-              <span>iPhone &amp; iPad (Safari)</span>
+              <span>{knTxt(lang, 'iPhone & iPad (Safari)', 'iPhone ಮತ್ತು iPad (Safari)')}</span>
             </div>
             <p className="mt-1 text-[var(--text-muted)]">
-              Tap the <strong>Share</strong> icon in Safari&apos;s bar, then choose{' '}
-              <strong>&ldquo;Add to Home Screen&rdquo;</strong> to launch Bharata Polity like a native app.
+              {lang === 'kn' ? (
+                <>
+                  Safari ಬಾರ್‌ನಲ್ಲಿ <strong>Share</strong> ಐಕಾನ್ ಟ್ಯಾಪ್ ಮಾಡಿ, ನಂತರ{' '}
+                  <strong>&ldquo;Add to Home Screen&rdquo;</strong> ಆಯ್ಕೆಮಾಡಿ ನೇರವಾಗಿ ಆ್ಯಪ್ ತರಹ ಬಳಸಿ.
+                </>
+              ) : (
+                <>
+                  Tap the <strong>Share</strong> icon in Safari&apos;s bar, then choose{' '}
+                  <strong>&ldquo;Add to Home Screen&rdquo;</strong> to launch Bharata Polity like a native app.
+                </>
+              )}
             </p>
           </div>
 
           <div className="rounded-xl border border-[var(--border)] bg-[var(--bg-subtle)] p-3">
             <div className="flex items-center gap-1.5 font-bold text-[var(--text)]">
               <Smartphone className="h-3.5 w-3.5 text-[var(--accent)]" aria-hidden="true" />
-              <span>Android &amp; Desktop (Chrome / Edge / Brave)</span>
+              <span>{knTxt(lang, 'Android & Desktop (Chrome / Edge / Brave)', 'Android ಮತ್ತು ಡೆಸ್ಕ್‌ಟಾಪ್ (Chrome / Edge / Brave)')}</span>
             </div>
             <p className="mt-1 text-[var(--text-muted)]">
-              Open the browser menu (<strong>⋮</strong>) or click the install icon in the address bar and select{' '}
-              <strong>&ldquo;Install app&rdquo;</strong> or <strong>&ldquo;Add to Home screen&rdquo;</strong>.
+              {lang === 'kn' ? (
+                <>
+                  ಬ್ರೌಸರ್ ಮೆನು (<strong>⋮</strong>) ಅಥವಾ ಅಡ್ರೆಸ್ ಬಾರ್‌ನಲ್ಲಿರುವ ಇನ್‌ಸ್ಟಾಲ್ ಐಕಾನ್ ಕ್ಲಿಕ್ ಮಾಡಿ{' '}
+                  <strong>&ldquo;Install app&rdquo;</strong> ಅಥವಾ <strong>&ldquo;Add to Home screen&rdquo;</strong> ಆಯ್ಕೆಮಾಡಿ.
+                </>
+              ) : (
+                <>
+                  Open the browser menu (<strong>⋮</strong>) or click the install icon in the address bar and select{' '}
+                  <strong>&ldquo;Install app&rdquo;</strong> or <strong>&ldquo;Add to Home screen&rdquo;</strong>.
+                </>
+              )}
             </p>
           </div>
 
@@ -195,14 +217,26 @@ export const InstallBookmarkDialog: React.FC<InstallBookmarkDialogProps> = ({
               <div>
                 <div className="flex items-center gap-1.5 font-bold text-[var(--text)]">
                   <Bookmark className="h-3.5 w-3.5 text-[var(--accent)]" aria-hidden="true" />
-                  <span>Bookmark in Any Browser</span>
+                  <span>{knTxt(lang, 'Bookmark in Any Browser', 'ಯಾವುದೇ ಬ್ರೌಸರ್‌ನಲ್ಲಿ ಬುಕ್‌ಮಾರ್ಕ್ ಮಾಡಿ')}</span>
                 </div>
                 <p className="mt-0.5 text-[var(--text-muted)]">
-                  Press{' '}
-                  <kbd className="rounded border border-[var(--border-strong)] bg-[var(--bg-elevated)] px-1.5 py-0.5 font-mono text-[10px] font-bold">
-                    {isMac ? '⌘ + D' : 'Ctrl + D'}
-                  </kbd>{' '}
-                  to save <strong>https://polity.page/</strong>.
+                  {lang === 'kn' ? (
+                    <>
+                      <strong>https://polity.page/</strong> ಉಳಿಸಲು{' '}
+                      <kbd className="rounded border border-[var(--border-strong)] bg-[var(--bg-elevated)] px-1.5 py-0.5 font-mono text-[10px] font-bold">
+                        {isMac ? '⌘ + D' : 'Ctrl + D'}
+                      </kbd>{' '}
+                      ಒತ್ತಿರಿ.
+                    </>
+                  ) : (
+                    <>
+                      Press{' '}
+                      <kbd className="rounded border border-[var(--border-strong)] bg-[var(--bg-elevated)] px-1.5 py-0.5 font-mono text-[10px] font-bold">
+                        {isMac ? '⌘ + D' : 'Ctrl + D'}
+                      </kbd>{' '}
+                      to save <strong>https://polity.page/</strong>.
+                    </>
+                  )}
                 </p>
               </div>
               <button
@@ -215,7 +249,7 @@ export const InstallBookmarkDialog: React.FC<InstallBookmarkDialogProps> = ({
                 ) : (
                   <Bookmark className="h-3.5 w-3.5" aria-hidden="true" />
                 )}
-                <span>{copiedUrl ? 'Copied' : 'Copy URL'}</span>
+                <span>{copiedUrl ? knTxt(lang, 'Copied', 'ನಕಲಿಸಲಾಗಿದೆ') : knTxt(lang, 'Copy URL', 'URL ನಕಲಿಸಿ')}</span>
               </button>
             </div>
           </div>

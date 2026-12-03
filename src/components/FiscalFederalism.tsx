@@ -13,6 +13,7 @@ import {
   type RegionId,
 } from '../data/indiaData';
 import { formatIndianNumber, getLanguageMeta, getStateName, type LangCode, type TranslationPack } from '../i18n';
+import { knTxt } from '../i18n/knUi';
 import { ScrollStripWithArrows } from './ScrollStripWithArrows';
 
 export type FiscalSubPane = 'formula' | 'gst' | 'returns' | 'union' | 'salaries';
@@ -144,16 +145,16 @@ export const FiscalFederalism: React.FC<FiscalFederalismProps> = ({
       <div className="flex shrink-0 items-center justify-between gap-2 rounded-xl border border-[var(--border)] bg-[var(--bg-elevated)] p-2">
         <ScrollStripWithArrows
           dir={getLanguageMeta(lang).dir}
-          ariaLabel="Fiscal and taxpayer sections"
+          ariaLabel={knTxt(lang, 'Fiscal and taxpayer sections', 'ಆರ್ಥಿಕ ಮತ್ತು ತೆರಿಗೆದಾರರ ವಿಭಾಗಗಳು')}
           className="min-w-0 flex-1"
         >
           {(
             [
-              ['formula', '1. 15th/16th FC & Economy'],
-              ['gst', '2. GST Gains & Losses'],
-              ['returns', '3. Return per ₹1 & Top 14'],
-              ['union', '4. Cess & Schemes'],
-              ['salaries', '5. Cost of Politics (MP/MLA Pay)'],
+              ['formula', knTxt(lang, '1. 15th/16th FC & Economy', '1. 15ನೇ/16ನೇ ಹಣಕಾಸು ಆಯೋಗ ಮತ್ತು ಆರ್ಥಿಕತೆ')],
+              ['gst', knTxt(lang, '2. GST Gains & Losses', '2. GST ಲಾಭ ಮತ್ತು ಹೊಂದಾಣಿಕೆ')],
+              ['returns', knTxt(lang, '3. Return per ₹1 & Top 14', '3. ಪ್ರತಿ ₹1ಕ್ಕೆ ವಾಪಸಾತಿ ಮತ್ತು ಅಗ್ರ 14')],
+              ['union', knTxt(lang, '4. Cess & Schemes', '4. ಸೆಸ್ ಮತ್ತು ಯೋಜನೆಗಳು')],
+              ['salaries', knTxt(lang, '5. Cost of Politics (MP/MLA Pay)', '5. ರಾಜಕೀಯ ವೆಚ್ಚ (ಸಂಸದ/ಶಾಸಕ ವೇತನ)')],
             ] as const
           ).map(([id, label]) => (
             <button
@@ -191,7 +192,7 @@ export const FiscalFederalism: React.FC<FiscalFederalismProps> = ({
                     <div className="flex flex-wrap items-center justify-between text-xs">
                       <span className="font-semibold text-[var(--text)]">{criteriaLabels[c.key]}</span>
                       <span className="font-mono tabular-nums text-[var(--text-muted)]">
-                        15th FC: <strong className="text-[var(--text)]">{c.fc15}%</strong> → 16th FC:{' '}
+                        {knTxt(lang, '15th FC:', '15ನೇ FC:')} <strong className="text-[var(--text)]">{c.fc15}%</strong> → {knTxt(lang, '16th FC:', '16ನೇ FC:')}{' '}
                         <strong className="text-[var(--accent-text)]">{c.fc16}%</strong>
                       </span>
                     </div>
@@ -268,10 +269,10 @@ export const FiscalFederalism: React.FC<FiscalFederalismProps> = ({
                     strokeDasharray="4 4"
                   />
                   <text x={280} y={76} fontSize={10} fill="var(--text-muted)">
-                    Parity (1:1)
+                    {knTxt(lang, 'Parity (1:1)', 'ಸಮಾನತೆ (1:1)')}
                   </text>
                   <text x={220} y={306} textAnchor="middle" fontSize={11} fill="var(--text-muted)">
-                    {t.lokSabha} Seat Share (%) →
+                    {t.lokSabha} {knTxt(lang, 'Seat Share (%) →', 'ಸ್ಥಾನ ಪಾಲು (%) →')}
                   </text>
                   <text
                     x={14}
@@ -281,7 +282,9 @@ export const FiscalFederalism: React.FC<FiscalFederalismProps> = ({
                     fill="var(--text-muted)"
                     transform="rotate(-90 14 145)"
                   >
-                    {yAxisMetric === 'gst' ? 'GST Share (%)' : 'GSDP Share (%)'} →
+                    {yAxisMetric === 'gst'
+                      ? knTxt(lang, 'GST Share (%)', 'GST ಪಾಲು (%)')
+                      : knTxt(lang, 'GSDP Share (%)', 'GSDP ಪಾಲು (%)')} →
                   </text>
 
                   {scatterPoints.map((pt) => {
@@ -338,7 +341,11 @@ export const FiscalFederalism: React.FC<FiscalFederalismProps> = ({
                   </span>
                 ) : (
                   <span className="text-[var(--text-muted)]">
-                    Above dashed line = higher economic share than Parliament seat share (MH, KA, GJ, TN, HR, DL)
+                    {knTxt(
+                      lang,
+                      'Above dashed line = higher economic share than Parliament seat share (MH, KA, GJ, TN, HR, DL)',
+                      'ಚುಕ್ಕೆ ಗೆರೆಯ ಮೇಲೆ = ಸಂಸತ್ ಸ್ಥಾನ ಪಾಲಿಗಿಂತ ಹೆಚ್ಚಿನ ಆರ್ಥಿಕ ಪಾಲು (MH, KA, GJ, TN, HR, DL)'
+                    )}
                   </span>
                 )}
               </div>
@@ -350,10 +357,14 @@ export const FiscalFederalism: React.FC<FiscalFederalismProps> = ({
           <div className="grid grid-cols-1 gap-3 lg:grid-cols-2">
             <section className="rounded-xl border border-[var(--border)] bg-[var(--bg-elevated)] p-3.5 sm:p-4">
               <h3 className="text-base font-bold text-[var(--text)]">
-                GST Generated vs. Kept by State (Pre vs. Post-Settlement SGST, FY24)
+                {knTxt(lang, 'GST Generated vs. Kept by State (Pre vs. Post-Settlement SGST, FY24)', 'ರಾಜ್ಯದಲ್ಲಿ ಸಂಗ್ರಹಿತ GST vs ಉಳಿದ ಮೊತ್ತ (ಹೊಂದಾಣಿಕೆ ಪೂರ್ವ vs ನಂತರ SGST, FY24)')}
               </h3>
               <p className="mt-1 text-xs text-[var(--text-muted)]">
-                Because GST is a destination tax, IGST moves from producing hubs (MH, KA, TN) to consuming states (BR, RJ, KL, UP). Over 100% means the state kept more SGST than total domestic GST collected inside it!
+                {knTxt(
+                  lang,
+                  'Because GST is a destination tax, IGST moves from producing hubs (MH, KA, TN) to consuming states (BR, RJ, KL, UP). Over 100% means the state kept more SGST than total domestic GST collected inside it!',
+                  'GST ಬಳಕೆ-ಆಧಾರಿತ ತೆರಿಗೆಯಾಗಿರುವುದರಿಂದ, IGST ಉತ್ಪಾದಕ ರಾಜ್ಯಗಳಿಂದ (MH, KA, TN) ಬಳಕೆದಾರ ರಾಜ್ಯಗಳಿಗೆ (BR, RJ, KL, UP) ಹರಿಯುತ್ತದೆ. 100%ಕ್ಕಿಂತ ಹೆಚ್ಚು ಎಂದರೆ ರಾಜ್ಯವು ತಾನು ಸಂಗ್ರಹಿಸಿದ ದೇಶೀಯ GSTಗಿಂತ ಹೆಚ್ಚು SGST ಪಡೆಯಿತು!'
+                )}
               </p>
 
               <div className="mt-3 space-y-2">
@@ -375,8 +386,8 @@ export const FiscalFederalism: React.FC<FiscalFederalismProps> = ({
                           className="font-mono font-bold tabular-nums"
                           style={{ color: isNetGainer ? 'var(--gain)' : 'var(--accent-text)' }}
                         >
-                          {r.retainedPct.toFixed(1)}% kept (Post ₹{formatIndianNumber(r.post)} Cr / Gen ₹
-                          {formatIndianNumber(r.state.gstCr)} Cr)
+                          {r.retainedPct.toFixed(1)}% {knTxt(lang, 'kept', 'ಉಳಿದದ್ದು')} ({knTxt(lang, 'Post', 'ನಂತರ')} ₹{formatIndianNumber(r.post)} {t.unitCrore} / {knTxt(lang, 'Gen', 'ಸಂಗ್ರಹ')} ₹
+                          {formatIndianNumber(r.state.gstCr)} {t.unitCrore})
                         </span>
                       </div>
                       <div className="mt-1 flex items-center gap-2">
@@ -390,7 +401,7 @@ export const FiscalFederalism: React.FC<FiscalFederalismProps> = ({
                           />
                         </div>
                         <span className="text-[11px] font-mono text-[var(--text-muted)] tabular-nums">
-                          Pre ₹{formatIndianNumber(r.pre)} → +IGST ₹{formatIndianNumber(r.igstInflow)} Cr
+                          {knTxt(lang, 'Pre', 'ಪೂರ್ವ')} ₹{formatIndianNumber(r.pre)} → +IGST ₹{formatIndianNumber(r.igstInflow)} {t.unitCrore}
                         </span>
                       </div>
                     </button>
@@ -401,10 +412,14 @@ export const FiscalFederalism: React.FC<FiscalFederalismProps> = ({
 
             <section className="rounded-xl border border-[var(--border)] bg-[var(--bg-elevated)] p-3.5 sm:p-4">
               <h3 className="text-base font-bold text-[var(--text)]">
-                GST Compensation Released (2017–2023) &amp; The Post-2022 Cliff
+                {knTxt(lang, 'GST Compensation Released (2017–2023) & The Post-2022 Cliff', 'ಬಿಡುಗಡೆಯಾದ GST ಪರಿಹಾರ (2017–2023) ಮತ್ತು 2022ರ ನಂತರದ ಅಂತ್ಯ')}
               </h3>
               <p className="mt-1 text-xs text-[var(--text-muted)]">
-                From 2017–22, states were guaranteed 14% annual GST revenue growth. Industrial &amp; VAT-heavy states (MH, KA, GJ, TN, PB) depended most on compensation — which ended in June 2022.
+                {knTxt(
+                  lang,
+                  'From 2017–22, states were guaranteed 14% annual GST revenue growth. Industrial & VAT-heavy states (MH, KA, GJ, TN, PB) depended most on compensation — which ended in June 2022.',
+                  '2017–22ರ ಅವಧಿಯಲ್ಲಿ ರಾಜ್ಯಗಳಿಗೆ ವಾರ್ಷಿಕ 14% GST ಆದಾಯ ಬೆಳವಣಿಗೆಯ ಖಾತರಿ ಇತ್ತು. ಕೈಗಾರಿಕಾ ರಾಜ್ಯಗಳು (MH, KA, GJ, TN, PB) ಜೂನ್ 2022ರಲ್ಲಿ ಕೊನೆಗೊಂಡ ಈ ಪರಿಹಾರದ ಮೇಲೆ ಹೆಚ್ಚು ಅವಲಂಬಿತವಾಗಿದ್ದವು.'
+                )}
               </p>
 
               <div className="mt-3 space-y-1.5">
@@ -485,7 +500,7 @@ export const FiscalFederalism: React.FC<FiscalFederalismProps> = ({
             {/* Top GST & GSDP Contributors */}
             <section className="rounded-xl border border-[var(--border)] bg-[var(--bg-elevated)] p-3.5 sm:p-4">
               <h3 className="text-base font-bold text-[var(--text)]">
-                {t.gstCollection} &amp; {t.gsdpLabel} (Top 14 States/UTs)
+                {t.gstCollection} &amp; {t.gsdpLabel} ({knTxt(lang, 'Top 14 States/UTs', 'ಅಗ್ರ 14 ರಾಜ್ಯಗಳು/UTಗಳು')})
               </h3>
               <div className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2">
                 {topEconomyStates.map((s, i) => (
@@ -500,15 +515,15 @@ export const FiscalFederalism: React.FC<FiscalFederalismProps> = ({
                         #{i + 1} {getStateName(s.id, lang, s.name)}
                       </span>
                       <span className="text-[11px] font-mono text-[var(--text-muted)]">
-                        16th: {s.fc16Share > 0 ? `${s.fc16Share.toFixed(2)}%` : 'UT'}
+                        {knTxt(lang, '16th:', '16ನೇ FC:')} {s.fc16Share > 0 ? `${s.fc16Share.toFixed(2)}%` : 'UT'}
                       </span>
                     </div>
                     <div className="mt-1 flex justify-between text-[11px] tabular-nums">
                       <span className="text-[var(--text-muted)]">
-                        GST: <strong className="text-[var(--text)]">₹{formatIndianNumber(s.gstCr)} Cr</strong>
+                        GST: <strong className="text-[var(--text)]">₹{formatIndianNumber(s.gstCr)} {t.unitCrore}</strong>
                       </span>
                       <span className="text-[var(--text-muted)]">
-                        GSDP: <strong className="text-[var(--text)]">₹{s.gsdpLakhCr.toFixed(2)}L Cr</strong>
+                        GSDP: <strong className="text-[var(--text)]">₹{s.gsdpLakhCr.toFixed(2)}{knTxt(lang, 'L Cr', ' ಲಕ್ಷ ಕೋಟಿ')}</strong>
                       </span>
                     </div>
                   </button>
@@ -527,7 +542,7 @@ export const FiscalFederalism: React.FC<FiscalFederalismProps> = ({
               <div className="mt-4 space-y-4 text-xs">
                 <div>
                   <div className="mb-1 flex justify-between font-semibold">
-                    <span>100% Union Gross Tax Revenue (GTR)</span>
+                    <span>{knTxt(lang, '100% Union Gross Tax Revenue (GTR)', '100% ಕೇಂದ್ರ ಒಟ್ಟು ತೆರಿಗೆ ಆದಾಯ (GTR)')}</span>
                     <span className="tabular-nums">100%</span>
                   </div>
                   <div className="flex h-8 w-full overflow-hidden rounded-lg text-[11px] font-bold text-white">
@@ -538,7 +553,7 @@ export const FiscalFederalism: React.FC<FiscalFederalismProps> = ({
                       }}
                       className="flex items-center justify-center tabular-nums"
                     >
-                      Divisible Pool (~{UNION_FISCAL_WATERFALL.divisiblePoolPct}%)
+                      {knTxt(lang, 'Divisible Pool', 'ಹಂಚಿಕೆ ಪೂಲ್')} (~{UNION_FISCAL_WATERFALL.divisiblePoolPct}%)
                     </div>
                     <div
                       style={{
@@ -547,7 +562,7 @@ export const FiscalFederalism: React.FC<FiscalFederalismProps> = ({
                       }}
                       className="flex items-center justify-center tabular-nums"
                     >
-                      Cess (~{UNION_FISCAL_WATERFALL.cessesSurchargesPct}%)
+                      {knTxt(lang, 'Cess', 'ಸೆಸ್')} (~{UNION_FISCAL_WATERFALL.cessesSurchargesPct}%)
                     </div>
                     <div
                       style={{
@@ -563,9 +578,9 @@ export const FiscalFederalism: React.FC<FiscalFederalismProps> = ({
 
                 <div>
                   <div className="mb-1 flex justify-between font-semibold">
-                    <span>Effective State Share of Total Gross Tax Revenue</span>
+                    <span>{knTxt(lang, 'Effective State Share of Total Gross Tax Revenue', 'ಒಟ್ಟು ತೆರಿಗೆ ಆದಾಯದಲ್ಲಿ ರಾಜ್ಯಗಳ ನೈಜ ಪಾಲು')}</span>
                     <span className="tabular-nums text-[var(--accent-text)]">
-                      ~{UNION_FISCAL_WATERFALL.effectiveStateShareOfGtrPct}% (vs 41% nominal)
+                      ~{UNION_FISCAL_WATERFALL.effectiveStateShareOfGtrPct}% ({knTxt(lang, 'vs 41% nominal', '41% ನಾಮಮಾತ್ರಕ್ಕೆ ಹೋಲಿಸಿದರೆ')})
                     </span>
                   </div>
                   <div className="flex h-8 w-full overflow-hidden rounded-lg text-[11px] font-bold text-white">
@@ -576,7 +591,7 @@ export const FiscalFederalism: React.FC<FiscalFederalismProps> = ({
                       }}
                       className="flex items-center justify-center tabular-nums"
                     >
-                      ~32% to States
+                      {knTxt(lang, '~32% to States', '~32% ರಾಜ್ಯಗಳಿಗೆ')}
                     </div>
                     <div
                       style={{
@@ -585,7 +600,7 @@ export const FiscalFederalism: React.FC<FiscalFederalismProps> = ({
                       }}
                       className="flex items-center justify-center tabular-nums"
                     >
-                      ~68% Retained by Union (incl. Cess &amp; Surcharges)
+                      {knTxt(lang, '~68% Retained by Union (incl. Cess & Surcharges)', '~68% ಕೇಂದ್ರದ ಬಳಿ (ಸೆಸ್ ಮತ್ತು ಸರ್‌ಚಾರ್ಜ್ ಸಹಿತ)')}
                     </div>
                   </div>
                 </div>
@@ -620,17 +635,21 @@ export const FiscalFederalism: React.FC<FiscalFederalismProps> = ({
             <section className="rounded-xl border border-[var(--border)] bg-[var(--bg-elevated)] p-3.5 sm:p-4 space-y-3">
               <div>
                 <h3 className="text-base font-bold text-[var(--text)]">
-                  How Citizen Tax Pays for Parliament &amp; MPs (Mar 2025 Gazette Revision)
+                  {knTxt(lang, 'How Citizen Tax Pays for Parliament & MPs (Mar 2025 Gazette Revision)', 'ನಾಗರಿಕರ ತೆರಿಗೆಯಿಂದ ಸಂಸತ್ತು & ಸಂಸದರ ವೆಚ್ಚ (ಮಾರ್ಚ್ 2025 ಗಜೆಟ್ ಪರಿಷ್ಕರಣೆ)')}
                 </h3>
                 <p className="mt-0.5 text-xs text-[var(--text-muted)]">
-                  G.S.R. 188(E) &amp; 204(E) (+24% CII-linked hike, eff. Apr 1, 2023). Expanding Parliament under delimitation adds recurring salaries &amp; MPLADS commitments.{' '}
+                  {knTxt(
+                    lang,
+                    'G.S.R. 188(E) & 204(E) (+24% CII-linked hike, eff. Apr 1, 2023). Expanding Parliament under delimitation adds recurring salaries & MPLADS commitments.',
+                    'G.S.R. 188(E) ಮತ್ತು 204(E) (+24% CII ಆಧಾರಿತ ಹೆಚ್ಚಳ, ಏಪ್ರಿಲ್ 1, 2023ರಿಂದ ಜಾರಿ). ಪುನರ್ವಿಂಗಡಣೆಯಲ್ಲಿ ಸಂಸತ್ತು ವಿಸ್ತರಿಸಿದರೆ ನಿರಂತರ ವೇತನ ಮತ್ತು MPLADS ವೆಚ್ಚಗಳು ಹೆಚ್ಚಾಗುತ್ತವೆ.'
+                  )}{' '}
                   <a
                     href="https://egazette.gov.in/WriteReadData/2025/262026.pdf"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="font-semibold text-[var(--primary)] underline"
                   >
-                    e-Gazette PDF ↗
+                    {knTxt(lang, 'e-Gazette PDF ↗', 'ಇ-ಗಜೆಟ್ PDF ↗')}
                   </a>
                 </p>
               </div>
@@ -638,9 +657,9 @@ export const FiscalFederalism: React.FC<FiscalFederalismProps> = ({
               {/* Per-MP Monthly Fixed Package */}
               <div className="rounded-lg border border-[var(--border)] bg-[var(--bg-subtle)] p-3 text-xs space-y-2">
                 <div className="flex items-center justify-between font-bold">
-                  <span>1 MP Fixed Monthly Draw</span>
+                  <span>{knTxt(lang, '1 MP Fixed Monthly Draw', '1 ಸಂಸದರ ಸ್ಥಿರ ಮಾಸಿಕ ಪ್ಯಾಕೇಜ್')}</span>
                   <span className="font-mono text-sm text-[var(--accent-text)] tabular-nums">
-                    ₹2.86 Lakh / mo (₹34.32L / yr)
+                    {knTxt(lang, '₹2.86 Lakh / mo (₹34.32L / yr)', '₹2.86 ಲಕ್ಷ / ತಿಂಗಳು (₹34.32 ಲಕ್ಷ / ವರ್ಷ)')}
                   </span>
                 </div>
                 <div className="flex h-5 w-full overflow-hidden rounded-md text-[10px] font-bold text-white">
@@ -648,24 +667,24 @@ export const FiscalFederalism: React.FC<FiscalFederalismProps> = ({
                     style={{ width: `${(124 / 286) * 100}%`, backgroundColor: 'var(--bloc-west)' }}
                     className="flex items-center justify-center tabular-nums"
                   >
-                    Salary ₹1.24L
+                    {knTxt(lang, 'Salary ₹1.24L', 'ವೇತನ ₹1.24L')}
                   </div>
                   <div
                     style={{ width: `${(87 / 286) * 100}%`, backgroundColor: 'var(--bloc-south)' }}
                     className="flex items-center justify-center tabular-nums"
                   >
-                    Constituency ₹0.87L
+                    {knTxt(lang, 'Constituency ₹0.87L', 'ಕ್ಷೇತ್ರ ₹0.87L')}
                   </div>
                   <div
                     style={{ width: `${(75 / 286) * 100}%`, backgroundColor: 'var(--bloc-north)' }}
                     className="flex items-center justify-center tabular-nums"
                   >
-                    Office ₹0.75L
+                    {knTxt(lang, 'Office ₹0.75L', 'ಕಚೇರಿ ₹0.75L')}
                   </div>
                 </div>
                 <div className="flex flex-wrap justify-between gap-2 text-[11px] text-[var(--text-muted)]">
-                  <span>+ ₹2,500/day Session DA · Free Housing/Travel</span>
-                  <span>Ex-MP Pension: ₹31,000/mo (+₹2.5k/extra yr)</span>
+                  <span>{knTxt(lang, '+ ₹2,500/day Session DA · Free Housing/Travel', '+ ದಿನಕ್ಕೆ ₹2,500 ಅಧಿವೇಶನ ಭತ್ಯೆ · ಉಚಿತ ವಸತಿ/ಪ್ರಯಾಣ')}</span>
+                  <span>{knTxt(lang, 'Ex-MP Pension: ₹31,000/mo (+₹2.5k/extra yr)', 'ಮಾಜಿ ಸಂಸದರ ಪಿಂಚಣಿ: ₹31,000/ತಿಂಗಳು')}</span>
                 </div>
               </div>
 
@@ -673,39 +692,39 @@ export const FiscalFederalism: React.FC<FiscalFederalismProps> = ({
               <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 text-xs">
                 <div className="rounded-lg border border-[var(--border)] bg-[var(--bg)] p-2.5">
                   <div className="text-[11px] font-semibold text-[var(--text-muted)]">
-                    Direct MP Fixed Pay ({modeledMps} MPs)
+                    {knTxt(lang, `Direct MP Fixed Pay (${modeledMps} MPs)`, `ನೇರ ಸಂಸದರ ಸ್ಥಿರ ವೇತನ (${modeledMps} ಸಂಸದರು)`)}
                   </div>
                   <div className="mt-1 flex items-baseline gap-2">
                     <span className="font-mono text-lg font-extrabold tabular-nums text-[var(--text)]">
-                      ₹{modeledMpAnnualCr.toFixed(1)} Cr/yr
+                      ₹{modeledMpAnnualCr.toFixed(1)} {knTxt(lang, 'Cr/yr', 'ಕೋಟಿ/ವರ್ಷ')}
                     </span>
                     {modeledMps !== currentMps && (
                       <span className="font-mono text-xs font-bold text-[var(--loss)] tabular-nums">
-                        (+₹{(modeledMpAnnualCr - currentMpAnnualCr).toFixed(1)} Cr)
+                        (+₹{(modeledMpAnnualCr - currentMpAnnualCr).toFixed(1)} {knTxt(lang, 'Cr', 'ಕೋಟಿ')})
                       </span>
                     )}
                   </div>
                   <div className="text-[11px] text-[var(--text-muted)] tabular-nums">
-                    Current {currentMps} MPs: ₹{currentMpAnnualCr.toFixed(1)} Cr/yr
+                    {knTxt(lang, `Current ${currentMps} MPs:`, `ಪ್ರಸ್ತುತ ${currentMps} ಸಂಸದರು:`)} ₹{currentMpAnnualCr.toFixed(1)} {knTxt(lang, 'Cr/yr', 'ಕೋಟಿ/ವರ್ಷ')}
                   </div>
                 </div>
 
                 <div className="rounded-lg border border-[var(--border)] bg-[var(--bg)] p-2.5">
                   <div className="text-[11px] font-semibold text-[var(--text-muted)]">
-                    MPLADS Civic Fund (₹5 Cr × {modeledMps})
+                    {knTxt(lang, `MPLADS Civic Fund (₹5 Cr × ${modeledMps})`, `MPLADS ನಾಗರಿಕ ನಿಧಿ (₹5 ಕೋಟಿ × ${modeledMps})`)}
                   </div>
                   <div className="mt-1 flex items-baseline gap-2">
                     <span className="font-mono text-lg font-extrabold tabular-nums text-[var(--accent-text)]">
-                      ₹{formatIndianNumber(modeledMpladsCr)} Cr/yr
+                      ₹{formatIndianNumber(modeledMpladsCr)} {knTxt(lang, 'Cr/yr', 'ಕೋಟಿ/ವರ್ಷ')}
                     </span>
                     {modeledMps !== currentMps && (
                       <span className="font-mono text-xs font-bold text-[var(--accent-text)] tabular-nums">
-                        (+₹{formatIndianNumber(modeledMpladsCr - currentMpladsCr)} Cr)
+                        (+₹{formatIndianNumber(modeledMpladsCr - currentMpladsCr)} {knTxt(lang, 'Cr', 'ಕೋಟಿ')})
                       </span>
                     )}
                   </div>
                   <div className="text-[11px] text-[var(--text-muted)]">
-                    Goes to local public assets via District Collector (not salary)
+                    {knTxt(lang, 'Goes to local public assets via District Collector (not salary)', 'ಜಿಲ್ಲಾಧಿಕಾರಿ ಮೂಲಕ ಸ್ಥಳೀಯ ಸಾರ್ವಜನಿಕ ಕಾಮಗಾರಿಗಳಿಗೆ ಬಳಕೆಯಾಗುತ್ತದೆ (ವೇತನವಲ್ಲ)')}
                   </div>
                 </div>
               </div>
@@ -713,22 +732,22 @@ export const FiscalFederalism: React.FC<FiscalFederalismProps> = ({
               {/* Union Budget & Election Spending Context */}
               <div className="rounded-lg border border-[var(--border)] bg-[var(--bg-subtle)] p-3 text-xs space-y-1.5">
                 <div className="font-bold text-[var(--text)]">
-                  Budget &amp; Election Scale Reality Check
+                  {knTxt(lang, 'Budget & Election Scale Reality Check', 'ಬಜೆಟ್ ಮತ್ತು ಚುನಾವಣಾ ವೆಚ್ಚದ ವಾಸ್ತವ ಚಿತ್ರಣ')}
                 </div>
                 <div className="flex justify-between gap-2 tabular-nums">
-                  <span className="text-[var(--text-muted)]">Union Budget Parliament Total (FY25–26):</span>
+                  <span className="text-[var(--text-muted)]">{knTxt(lang, 'Union Budget Parliament Total (FY25–26):', 'ಕೇಂದ್ರ ಬಜೆಟ್ ಸಂಸತ್ ವೆಚ್ಚ (FY25–26):')}</span>
                   <span className="font-mono font-bold text-[var(--text)]">
-                    ₹{formatIndianNumber(PARLIAMENT_BUDGET_CONTEXT.lokSabha2526Cr + PARLIAMENT_BUDGET_CONTEXT.rajyaSabha2526Cr)} Cr (LS ₹{PARLIAMENT_BUDGET_CONTEXT.lokSabha2526Cr} + RS ₹{PARLIAMENT_BUDGET_CONTEXT.rajyaSabha2526Cr})
+                    ₹{formatIndianNumber(PARLIAMENT_BUDGET_CONTEXT.lokSabha2526Cr + PARLIAMENT_BUDGET_CONTEXT.rajyaSabha2526Cr)} {t.unitCrore} (LS ₹{PARLIAMENT_BUDGET_CONTEXT.lokSabha2526Cr} + RS ₹{PARLIAMENT_BUDGET_CONTEXT.rajyaSabha2526Cr})
                   </span>
                 </div>
                 <div className="flex justify-between gap-2 tabular-nums">
-                  <span className="text-[var(--text-muted)]">Parliament Share of Union Budget:</span>
-                  <span className="font-mono font-bold text-[var(--gain)]">~0.03% (FY26–27: ₹{formatIndianNumber(PARLIAMENT_BUDGET_CONTEXT.totalParliament2627Cr)} Cr)</span>
+                  <span className="text-[var(--text-muted)]">{knTxt(lang, 'Parliament Share of Union Budget:', 'ಕೇಂದ್ರ ಬಜೆಟ್‌ನಲ್ಲಿ ಸಂಸತ್ತಿನ ಪಾಲು:')}</span>
+                  <span className="font-mono font-bold text-[var(--gain)]">~0.03% (FY26–27: ₹{formatIndianNumber(PARLIAMENT_BUDGET_CONTEXT.totalParliament2627Cr)} {t.unitCrore})</span>
                 </div>
                 <div className="flex justify-between gap-2 tabular-nums border-t border-[var(--border)] pt-1.5">
-                  <span className="text-[var(--text-muted)]">2024 Election Total Spend (CMS/ADR est.):</span>
+                  <span className="text-[var(--text-muted)]">{knTxt(lang, '2024 Election Total Spend (CMS/ADR est.):', '2024ರ ಚುನಾವಣೆ ಒಟ್ಟು ವೆಚ್ಚ (CMS/ADR ಅಂದಾಜು):')}</span>
                   <span className="font-mono font-bold text-[var(--loss)]">
-                    ~₹{PARLIAMENT_BUDGET_CONTEXT.election2024TotalSpendLakhCr} Lakh Cr (₹{formatIndianNumber(PARLIAMENT_BUDGET_CONTEXT.eciSeizures2024Cr)}+ Cr seized)
+                    ~₹{PARLIAMENT_BUDGET_CONTEXT.election2024TotalSpendLakhCr} {knTxt(lang, 'Lakh Cr', 'ಲಕ್ಷ ಕೋಟಿ')} (₹{formatIndianNumber(PARLIAMENT_BUDGET_CONTEXT.eciSeizures2024Cr)}+ {t.unitCrore} {knTxt(lang, 'seized', 'ಜಪ್ತಿ')})
                   </span>
                 </div>
               </div>
@@ -738,10 +757,14 @@ export const FiscalFederalism: React.FC<FiscalFederalismProps> = ({
             <section className="rounded-xl border border-[var(--border)] bg-[var(--bg-elevated)] p-3.5 sm:p-4 space-y-2.5">
               <div>
                 <h3 className="text-base font-bold text-[var(--text)]">
-                  State MLA Monthly Package &amp; Annual State Pay Bill (Art. 194)
+                  {knTxt(lang, 'State MLA Monthly Package & Annual State Pay Bill (Art. 194)', 'ರಾಜ್ಯ ಶಾಸಕರ ಮಾಸಿಕ ಪ್ಯಾಕೇಜ್ ಮತ್ತು ವಾರ್ಷಿಕ ರಾಜ್ಯ ವೇತನ ಬಿಲ್ (ವಿಧಿ 194)')}
                 </h3>
                 <p className="mt-0.5 text-xs text-[var(--text-muted)]">
-                  Each State Legislature sets its own pay + allowances. Click any state to inspect; bars compare estimated total monthly packages (excl. non-personal MLALADS civic funds).
+                  {knTxt(
+                    lang,
+                    'Each State Legislature sets its own pay + allowances. Click any state to inspect; bars compare estimated total monthly packages (excl. non-personal MLALADS civic funds).',
+                    'ಪ್ರತಿ ರಾಜ್ಯ ಶಾಸಕಾಂಗವೂ ತನ್ನದೇ ವೇತನ + ಭತ್ಯೆಗಳನ್ನು ನಿಗದಿಪಡಿಸುತ್ತದೆ. ವಿವರ ನೋಡಲು ರಾಜ್ಯವನ್ನು ಕ್ಲಿಕ್ ಮಾಡಿ; ಪಟ್ಟಿಗಳು ಅಂದಾಜು ಮಾಸಿಕ ಪ್ಯಾಕೇಜ್ ತೋರಿಸುತ್ತವೆ.'
+                  )}
                 </p>
               </div>
 

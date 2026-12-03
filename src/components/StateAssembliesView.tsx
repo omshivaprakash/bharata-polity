@@ -10,8 +10,32 @@ import {
   type RegionId,
 } from '../data/indiaData';
 import { getLanguageMeta, getStateName, type LangCode, type TranslationPack } from '../i18n';
+import { knTxt } from '../i18n/knUi';
 import { ScrollStripWithArrows } from './ScrollStripWithArrows';
 import { StateAssemblyMap } from './StateAssemblyMap';
+
+const ASSEMBLY_CASE_STUDIES_KN: Record<string, { title: string; badge: string; detail: string }> = {
+  'rural-urban': {
+    title: '1. ಗ್ರಾಮೀಣ-ನಗರ ಮರುವಿಂಗಡಣೆ (ಉದಾ. ಬೆಂಗಳೂರು, ಪುಣೆ, ಎನ್‌ಸಿಆರ್)',
+    badge: 'ರಾಜ್ಯದ ಒಳಗೆ ಬದಲಾವಣೆ',
+    detail: 'ರಾಜ್ಯದ ಒಟ್ಟು ಶಾಸಕರ ಸಂಖ್ಯೆ ಸ್ಥಿರವಾಗಿದ್ದರೂ, ಜನಗಣತಿಯ ನಂತರ ಗ್ರಾಮೀಣ ಜಿಲ್ಲೆಗಳಿಂದ ವೇಗವಾಗಿ ಬೆಳೆಯುತ್ತಿರುವ ನಗರ/ಮಹಾನಗರ ಪಾಲಿಕೆಗಳಿಗೆ ಸ್ಥಾನಗಳು ಮರುಹಂಚಿಕೆಯಾಗುತ್ತವೆ.',
+  },
+  'women-332a': {
+    title: '2. ಶೇ.33 ಮಹಿಳಾ ಮೀಸಲಾತಿ (106ನೇ ತಿದ್ದುಪಡಿ / ವಿಧಿ 332A)',
+    badge: 'ಪ್ರತಿ ರಾಜ್ಯದ 1/3 ಸ್ಥಾನಗಳು',
+    detail: '2023ರ ನಾರಿ ಶಕ್ತಿ ವಂದನ್ ಅಧಿನಿಯಮದ ಪ್ರಕಾರ, ಮೊದಲ ಜನಗಣತಿ ಹಾಗೂ ಕ್ಷೇತ್ರ ಪುನರ್ವಿಂಗಡಣೆಯ ನಂತರ ಪ್ರತಿ ರಾಜ್ಯ ವಿಧಾನಸಭೆಯ ಮೂರನೇ ಒಂದು ಭಾಗದಷ್ಟು ಸ್ಥಾನಗಳನ್ನು ಮಹಿಳೆಯರಿಗೆ ಮೀಸಲಿಡಲಾಗುತ್ತದೆ.',
+  },
+  'sc-st-rotation': {
+    title: '3. ಎಸ್‌ಸಿ / ಎಸ್‌ಟಿ ಮೀಸಲು ಕ್ಷೇತ್ರಗಳ ಪರಿಷ್ಕರಣೆ (ವಿಧಿ 332)',
+    badge: '2026ರ ಜನಗಣತಿ ಆಧಾರಿತ',
+    detail: 'ರಾಜ್ಯದಲ್ಲಿ ಪರಿಶಿಷ್ಟ ಜಾತಿ (SC) ಮತ್ತು ಪರಿಶಿಷ್ಟ ಪಂಗಡಗಳ (ST) ಜನಸಂಖ್ಯಾ ಅನುಪಾತಕ್ಕೆ ತಕ್ಕಂತೆ ಮೀಸಲು ಸ್ಥಾನಗಳನ್ನು ಪುನರ್‌ನಿಗದಿಪಡಿಸುವುದರಿಂದ ಕೆಲವು ಸಾಮಾನ್ಯ ಕ್ಷೇತ್ರಗಳು ಮೀಸಲು ಆಗಬಹುದು.',
+  },
+  'expansion-cap': {
+    title: '4. ಸಂಸತ್ತು ವಿಸ್ತರಿಸಿದರೆ ವಿಧಾನಸಭೆ ಸ್ಥಾನಗಳ ಏರಿಕೆ (ವಿಧಿ 170 ಗರಿಷ್ಠ 500)',
+    badge: 'ಸಾಂವಿಧಾನಿಕ ಮಿತಿ',
+    detail: 'ಹೆಚ್ಚುತ್ತಿರುವ ಜನಸಂಖ್ಯೆಗೆ ತಕ್ಕಂತೆ ರಾಜ್ಯ ಶಾಸಕಾಂಗಗಳನ್ನು ವಿಸ್ತರಿಸಲು ಸಂಸತ್ತು ವಿಧಿ 170ನ್ನು ತಿದ್ದುಪಡಿ ಮಾಡಬಹುದು. ತಿದ್ದುಪಡಿ ಇಲ್ಲದೆ ಯಾವುದೇ ರಾಜ್ಯದಲ್ಲಿ 500 ಶಾಸಕರ ಸಾಂವಿಧಾನಿಕ ಗರಿಷ್ಠ ಮಿತಿ ಮೀರುವಂತಿಲ್ಲ.',
+  },
+};
 
 export type AssemblySubPane = 'stateMap' | 'grid' | 'impact' | 'disparity';
 
@@ -136,13 +160,13 @@ export const StateAssembliesView: React.FC<StateAssembliesViewProps> = ({
     <div className="flex flex-col gap-2.5">
       {/* Compact Header & Sub-View Bar */}
       <div className="flex shrink-0 flex-col gap-1.5 rounded-xl border border-[var(--border)] bg-[var(--bg-elevated)] p-2 lg:flex-row lg:items-center lg:justify-between">
-        <ScrollStripWithArrows dir={getLanguageMeta(lang).dir} ariaLabel="State assemblies views" className="min-w-0 lg:flex-1">
+        <ScrollStripWithArrows dir={getLanguageMeta(lang).dir} ariaLabel={knTxt(lang, 'State assemblies views', 'ರಾಜ್ಯ ವಿಧಾನಸಭೆಗಳ ನೋಟ')} className="min-w-0 lg:flex-1">
           {(
             [
-              ['stateMap', '1. State Assembly Maps'],
-              ['grid', `2. All ${TOTALS.assembliesCount} Assemblies (${nationalTotals.total} MLAs)`],
-              ['impact', '3. Impact on State Elections'],
-              ['disparity', '4. Citizens per MLA Disparity'],
+              ['stateMap', knTxt(lang, '1. State Assembly Maps', '1. ರಾಜ್ಯ ವಿಧಾನಸಭೆ ನಕ್ಷೆಗಳು')],
+              ['grid', knTxt(lang, `2. All ${TOTALS.assembliesCount} Assemblies (${nationalTotals.total} MLAs)`, `2. ಎಲ್ಲಾ ${TOTALS.assembliesCount} ವಿಧಾನಸಭೆಗಳು (${nationalTotals.total} ಶಾಸಕರು)`)],
+              ['impact', knTxt(lang, '3. Impact on State Elections', '3. ರಾಜ್ಯ ಚುನಾವಣೆಗಳ ಮೇಲಿನ ಪರಿಣಾಮ')],
+              ['disparity', knTxt(lang, '4. Citizens per MLA Disparity', '4. ಪ್ರತಿ ಶಾಸಕರಿಗೆ ನಾಗರಿಕರ ಅಂತರ')],
             ] as [SubPane, string][]
           ).map(([id, label]) => (
             <button
@@ -162,12 +186,12 @@ export const StateAssembliesView: React.FC<StateAssembliesViewProps> = ({
         </ScrollStripWithArrows>
 
         {/* Assembly Scenario Switch */}
-        <ScrollStripWithArrows dir={getLanguageMeta(lang).dir} ariaLabel="Assembly seat scenarios" className="min-w-0 shrink-0 text-[11px]">
+        <ScrollStripWithArrows dir={getLanguageMeta(lang).dir} ariaLabel={knTxt(lang, 'Assembly seat scenarios', 'ವಿಧಾನಸಭಾ ಸ್ಥಾನ ಸನ್ನಿವೇಶಗಳು')} className="min-w-0 shrink-0 text-[11px]">
           {(
             [
-              ['current', 'Current Frozen Totals'],
-              ['women332a', '+33% Women (Art. 332A)'],
-              ['expand50', '+50% Expansion & Art. 170 Cap'],
+              ['current', knTxt(lang, 'Current Frozen Totals', 'ಪ್ರಸ್ತುತ ಸ್ಥಿರ ಸ್ಥಾನಗಳು')],
+              ['women332a', knTxt(lang, '+33% Women (Art. 332A)', '+33% ಮಹಿಳಾ ಮೀಸಲಾತಿ (ವಿಧಿ 332A)')],
+              ['expand50', knTxt(lang, '+50% Expansion & Art. 170 Cap', '+50% ವಿಸ್ತರಣೆ ಮತ್ತು ವಿಧಿ 170 ಮಿತಿ')],
             ] as [AssemblyScenario, string][]
           ).map(([id, label]) => (
             <button
@@ -191,7 +215,7 @@ export const StateAssembliesView: React.FC<StateAssembliesViewProps> = ({
               className="inline-flex shrink-0 whitespace-nowrap items-center gap-1 rounded-md border border-[var(--border-strong)] bg-[var(--bg)] px-2 py-1 font-semibold text-[var(--text)] hover:border-[var(--primary)] cursor-pointer"
             >
               <IndianRupee className="h-3 w-3 text-[var(--accent)]" aria-hidden="true" />
-              <span>MP/MLA Pay →</span>
+              <span>{knTxt(lang, 'MP/MLA Pay →', 'ಸಂಸದ/ಶಾಸಕ ವೇತನ →')}</span>
             </button>
           )}
         </ScrollStripWithArrows>
@@ -214,10 +238,22 @@ export const StateAssembliesView: React.FC<StateAssembliesViewProps> = ({
             {/* Key Answer Strip + Filter */}
             <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[var(--border)] bg-[var(--accent-bg)]/55 px-3 py-2 text-xs">
               <div className="min-w-0 flex-1 text-[var(--text)]">
-                <strong>State Elections Impact:</strong> Unlike Parliament, states <strong>do NOT lose MLA seats to other states</strong> (Art. 170 freezes each state separately). Instead, delimitation triggers{' '}
-                <strong>(1) rural → urban seat shifts inside each state</strong>,{' '}
-                <strong>(2) SC/ST boundary &amp; count changes (Art. 332)</strong>, and{' '}
-                <strong>(3) 33% Women’s Reservation ({nationalTotals.women} MLAs nationwide, Art. 332A)</strong>.
+                {lang === 'kn' ? (
+                  <>
+                    <strong>ರಾಜ್ಯ ಚುನಾವಣೆಗಳ ಪರಿಣಾಮ:</strong> ಸಂಸತ್ತಿನಂತಲ್ಲದೆ, ರಾಜ್ಯಗಳು{' '}
+                    <strong>ಇತರ ರಾಜ್ಯಗಳಿಗೆ ಶಾಸಕ ಸ್ಥಾನಗಳನ್ನು ಕಳೆದುಕೊಳ್ಳುವುದಿಲ್ಲ</strong> (ವಿಧಿ 170 ಪ್ರತಿ ರಾಜ್ಯವನ್ನು ಪ್ರತ್ಯೇಕವಾಗಿ ಸ್ಥಿರಗೊಳಿಸುತ್ತದೆ). ಬದಲಾಗಿ,{' '}
+                    <strong>(1) ರಾಜ್ಯದ ಒಳಗೆ ಗ್ರಾಮೀಣ → ನಗರ ಸ್ಥಾನ ಬದಲಾವಣೆ</strong>,{' '}
+                    <strong>(2) SC/ST ಕ್ಷೇತ್ರ ಗಡಿ ಮತ್ತು ಸಂಖ್ಯೆ ಬದಲಾವಣೆ (ವಿಧಿ 332)</strong>, ಮತ್ತು{' '}
+                    <strong>(3) 33% ಮಹಿಳಾ ಮೀಸಲಾತಿ (ದೇಶಾದ್ಯಂತ {nationalTotals.women} ಶಾಸಕಿಯರು, ವಿಧಿ 332A)</strong> ಜಾರಿಯಾಗುತ್ತವೆ.
+                  </>
+                ) : (
+                  <>
+                    <strong>State Elections Impact:</strong> Unlike Parliament, states <strong>do NOT lose MLA seats to other states</strong> (Art. 170 freezes each state separately). Instead, delimitation triggers{' '}
+                    <strong>(1) rural → urban seat shifts inside each state</strong>,{' '}
+                    <strong>(2) SC/ST boundary &amp; count changes (Art. 332)</strong>, and{' '}
+                    <strong>(3) 33% Women’s Reservation ({nationalTotals.women} MLAs nationwide, Art. 332A)</strong>.
+                  </>
+                )}
               </div>
               <div className="flex shrink-0 items-center gap-1.5">
                 <input
@@ -231,12 +267,12 @@ export const StateAssembliesView: React.FC<StateAssembliesViewProps> = ({
                 <select
                   value={sortBy}
                   onChange={(e) => setSortBy(e.target.value as 'total' | 'density' | 'name')}
-                  aria-label="Sort state assemblies"
+                  aria-label={knTxt(lang, 'Sort state assemblies', 'ವಿಧಾನಸಭೆಗಳನ್ನು ವಿಂಗಡಿಸಿ')}
                   className="rounded-lg border border-[var(--border-strong)] bg-[var(--bg)] px-2 py-1 text-xs font-semibold text-[var(--text)]"
                 >
-                  <option value="total">Sort: Most MLAs</option>
-                  <option value="density">Sort: Citizens / MLA</option>
-                  <option value="name">Sort: State A–Z</option>
+                  <option value="total">{knTxt(lang, 'Sort: Most MLAs', 'ಕ್ರಮ: ಹೆಚ್ಚು ಶಾಸಕರು')}</option>
+                  <option value="density">{knTxt(lang, 'Sort: Citizens / MLA', 'ಕ್ರಮ: ನಾಗರಿಕರು / ಶಾಸಕ')}</option>
+                  <option value="name">{knTxt(lang, 'Sort: State A–Z', 'ಕ್ರಮ: ರಾಜ್ಯ ಹೆಸರು')}</option>
                 </select>
               </div>
             </div>
@@ -287,7 +323,7 @@ export const StateAssembliesView: React.FC<StateAssembliesViewProps> = ({
                           {t.majorityMark}: {majority}
                         </span>
                         <span className="rounded bg-[var(--bg-subtle)] px-1.5 py-0.5">
-                          Gen {assembly.gen} · SC {assembly.sc} · ST {assembly.st}
+                          {knTxt(lang, 'Gen', 'ಸಾಮಾನ್ಯ')} {assembly.gen} · SC {assembly.sc} · ST {assembly.st}
                         </span>
                         {scenarioWomenActive && (
                           <span className="rounded bg-pink-500/15 px-1.5 py-0.5 font-bold text-pink-700 dark:text-pink-300">
@@ -299,19 +335,19 @@ export const StateAssembliesView: React.FC<StateAssembliesViewProps> = ({
 
                     <div className="mt-1.5 flex items-center justify-between gap-2 border-t border-[var(--border)] pt-1 text-[11px] tabular-nums">
                       <span className="text-[var(--text-muted)]">
-                        {citizensPerMlaLakh.toFixed(1)} {t.unitLakh}/MLA
+                        {citizensPerMlaLakh.toFixed(1)} {t.unitLakh}/{knTxt(lang, 'MLA', 'ಶಾಸಕ')}
                       </span>
                       {assembly.sec26Target ? (
                         <span className="font-semibold text-[var(--accent-text)]">
-                          Sec. 26: {assembly.total}→{assembly.sec26Target}
+                          {knTxt(lang, 'Sec. 26', 'ಕಲಂ 26')}: {assembly.total}→{assembly.sec26Target}
                         </span>
                       ) : scenario === 'expand50' && hits500Cap ? (
                         <span className="font-bold text-[var(--loss)]">
-                          500 Cap (vs {expandedUncapped})
+                          {knTxt(lang, `500 Cap (vs ${expandedUncapped})`, `500 ಮಿತಿ (${expandedUncapped} ಕ್ಕೆ)`)}
                         </span>
                       ) : (
                         <span className="text-[var(--text-muted)]">
-                          {item.mlasPerMp.toFixed(1)} MLAs / MP
+                          {item.mlasPerMp.toFixed(1)} {knTxt(lang, 'MLAs / MP', 'ಶಾಸಕರು / ಸಂಸದ')}
                         </span>
                       )}
                     </div>
@@ -321,8 +357,9 @@ export const StateAssembliesView: React.FC<StateAssembliesViewProps> = ({
             </div>
 
             <div className="rounded-lg border border-[var(--border)] bg-[var(--bg-subtle)] px-3 py-1.5 text-[11px] text-[var(--text-muted)]">
-              <strong>5 Non-Legislated UTs (No Vidhan Sabha):</strong>{' '}
-              {nonAssemblyUts.map((u) => getStateName(u.id, lang, u.name)).join(', ')} — governed via Parliament / UT Administration (Art. 239–240).
+              <strong>{knTxt(lang, '5 Non-Legislated UTs (No Vidhan Sabha):', 'ವಿಧಾನಸಭೆ ಇಲ್ಲದ 5 ಕೇಂದ್ರಾಡಳಿತ ಪ್ರದೇಶಗಳು:')}</strong>{' '}
+              {nonAssemblyUts.map((u) => getStateName(u.id, lang, u.name)).join(', ')} —{' '}
+              {knTxt(lang, 'governed via Parliament / UT Administration (Art. 239–240).', 'ಸಂಸತ್ತು / ಕೇಂದ್ರಾಡಳಿತ ಆಡಳಿತದಿಂದ ನಿಯಂತ್ರಿತ (ವಿಧಿ 239–240).')}
             </div>
           </div>
         )}
@@ -335,7 +372,7 @@ export const StateAssembliesView: React.FC<StateAssembliesViewProps> = ({
                 <div className="flex items-center gap-2">
                   <Building2 className="h-4 w-4 text-[var(--accent)]" aria-hidden="true" />
                   <h2 className="text-base font-bold text-[var(--text)]">
-                    {getStateName(activeInspectorItem.state.id, lang, activeInspectorItem.state.name)} Vidhan Sabha
+                    {getStateName(activeInspectorItem.state.id, lang, activeInspectorItem.state.name)} {knTxt(lang, 'Vidhan Sabha', 'ವಿಧಾನಸಭೆ')}
                   </h2>
                 </div>
 
@@ -343,7 +380,7 @@ export const StateAssembliesView: React.FC<StateAssembliesViewProps> = ({
                   <select
                     value={activeInspectorItem.state.id}
                     onChange={(e) => onSelectState(e.target.value)}
-                    aria-label="Select state legislative assembly"
+                    aria-label={knTxt(lang, 'Select state legislative assembly', 'ರಾಜ್ಯ ವಿಧಾನಸಭೆಯನ್ನು ಆಯ್ಕೆಮಾಡಿ')}
                     className="rounded-lg border border-[var(--border-strong)] bg-[var(--bg)] px-2.5 py-1 text-xs font-semibold text-[var(--text)]"
                   >
                     {assemblyStates.map((item) => (
@@ -358,7 +395,7 @@ export const StateAssembliesView: React.FC<StateAssembliesViewProps> = ({
                     className="inline-flex items-center gap-1 rounded-lg border border-[var(--border)] bg-[var(--bg)] px-2 py-1 text-xs font-semibold text-[var(--text)] hover:border-[var(--primary)] cursor-pointer"
                   >
                     <MapPin className="h-3.5 w-3.5 text-[var(--primary)]" aria-hidden="true" />
-                    <span>Map</span>
+                    <span>{knTxt(lang, 'Map', 'ನಕ್ಷೆ')}</span>
                   </button>
                 </div>
               </div>
@@ -366,12 +403,12 @@ export const StateAssembliesView: React.FC<StateAssembliesViewProps> = ({
               {/* Assembly KPIs */}
               <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
                 <div className="rounded-lg border border-[var(--border)] bg-[var(--bg-subtle)] p-2.5">
-                  <div className="text-[11px] text-[var(--text-muted)]">Modeled MLAs</div>
+                  <div className="text-[11px] text-[var(--text-muted)]">{knTxt(lang, 'Modeled MLAs', 'ಮಾದರಿ ಶಾಸಕರು')}</div>
                   <div className="mt-0.5 text-xl font-extrabold tabular-nums text-[var(--text)]">
                     {activeInspectorItem.modeledTotal}
                   </div>
                   <div className="text-[10px] text-[var(--text-muted)]">
-                    Current: {activeInspectorItem.assembly.total}
+                    {knTxt(lang, 'Current:', 'ಪ್ರಸ್ತುತ:')} {activeInspectorItem.assembly.total}
                   </div>
                 </div>
                 <div className="rounded-lg border border-[var(--border)] bg-[var(--bg-subtle)] p-2.5">
@@ -379,22 +416,22 @@ export const StateAssembliesView: React.FC<StateAssembliesViewProps> = ({
                   <div className="mt-0.5 text-xl font-extrabold tabular-nums text-[var(--accent-text)]">
                     {activeInspectorItem.majority}
                   </div>
-                  <div className="text-[10px] text-[var(--text-muted)]">Half + 1 seats</div>
+                  <div className="text-[10px] text-[var(--text-muted)]">{knTxt(lang, 'Half + 1 seats', 'ಅರ್ಧ + 1 ಸ್ಥಾನಗಳು')}</div>
                 </div>
                 <div className="rounded-lg border border-[var(--border)] bg-[var(--bg-subtle)] p-2.5">
-                  <div className="text-[11px] text-[var(--text-muted)]">♀ 33% Women (Art. 332A)</div>
+                  <div className="text-[11px] text-[var(--text-muted)]">{knTxt(lang, '♀ 33% Women (Art. 332A)', '♀ 33% ಮಹಿಳೆಯರು (ವಿಧಿ 332A)')}</div>
                   <div className="mt-0.5 text-xl font-extrabold tabular-nums text-pink-700 dark:text-pink-300">
                     {computeWomenSeats(activeInspectorItem.modeledTotal)}
                   </div>
-                  <div className="text-[10px] text-[var(--text-muted)]">After Census + Delim.</div>
+                  <div className="text-[10px] text-[var(--text-muted)]">{knTxt(lang, 'After Census + Delim.', 'ಜನಗಣತಿ + ಪುನರ್ವಿಂಗಡಣೆ ನಂತರ')}</div>
                 </div>
                 <div className="rounded-lg border border-[var(--border)] bg-[var(--bg-subtle)] p-2.5">
-                  <div className="text-[11px] text-[var(--text-muted)]">Citizens / MLA</div>
+                  <div className="text-[11px] text-[var(--text-muted)]">{knTxt(lang, 'Citizens / MLA', 'ನಾಗರಿಕರು / ಶಾಸಕ')}</div>
                   <div className="mt-0.5 text-xl font-extrabold tabular-nums text-[var(--text)]">
-                    {activeInspectorItem.citizensPerMlaLakh.toFixed(1)}L
+                    {activeInspectorItem.citizensPerMlaLakh.toFixed(1)}{knTxt(lang, 'L', ' ಲಕ್ಷ')}
                   </div>
                   <div className="text-[10px] text-[var(--text-muted)]">
-                    {activeInspectorItem.mlasPerMp.toFixed(1)} MLAs / Lok Sabha MP
+                    {activeInspectorItem.mlasPerMp.toFixed(1)} {knTxt(lang, 'MLAs / Lok Sabha MP', 'ಶಾಸಕರು / ಲೋಕಸಭಾ ಸಂಸದ')}
                   </div>
                 </div>
               </div>
@@ -402,9 +439,9 @@ export const StateAssembliesView: React.FC<StateAssembliesViewProps> = ({
               {/* Seat Composition Stacked Bar */}
               <div className="rounded-lg border border-[var(--border)] p-3 space-y-2">
                 <div className="flex items-center justify-between text-xs font-semibold">
-                  <span>Assembly Seat Reservation Split (Art. 332)</span>
+                  <span>{knTxt(lang, 'Assembly Seat Reservation Split (Art. 332)', 'ವಿಧಾನಸಭಾ ಸ್ಥಾನ ಮೀಸಲಾತಿ ವಿಭಜನೆ (ವಿಧಿ 332)')}</span>
                   <span className="font-mono tabular-nums text-[var(--text-muted)]">
-                    Gen {activeInspectorItem.assembly.gen} · SC {activeInspectorItem.assembly.sc} · ST {activeInspectorItem.assembly.st}
+                    {knTxt(lang, 'Gen', 'ಸಾಮಾನ್ಯ')} {activeInspectorItem.assembly.gen} · SC {activeInspectorItem.assembly.sc} · ST {activeInspectorItem.assembly.st}
                   </span>
                 </div>
                 <div className="flex h-6 w-full overflow-hidden rounded-lg text-[11px] font-bold text-white">
@@ -444,24 +481,36 @@ export const StateAssembliesView: React.FC<StateAssembliesViewProps> = ({
                 {/* Statutory / Ceiling Projections */}
                 <div className="grid grid-cols-1 gap-2 pt-1 sm:grid-cols-2 text-xs">
                   <div className="rounded-lg bg-[var(--bg-subtle)] p-2">
-                    <div className="font-semibold text-[var(--text)]">Art. 170(1) 500-Seat Ceiling</div>
+                    <div className="font-semibold text-[var(--text)]">{knTxt(lang, 'Art. 170(1) 500-Seat Ceiling', 'ವಿಧಿ 170(1) 500-ಸ್ಥಾನ ಮಿತಿ')}</div>
                     <div className="mt-0.5 text-[11px] text-[var(--text-muted)]">
-                      If expanded +50%: <strong className="text-[var(--text)]">{activeInspectorItem.expandedUncapped}</strong> seats{' '}
+                      {knTxt(lang, 'If expanded +50%:', '+50% ವಿಸ್ತರಿಸಿದರೆ:')} <strong className="text-[var(--text)]">{activeInspectorItem.expandedUncapped}</strong> {t.seats}{' '}
                       {activeInspectorItem.hits500Cap ? (
-                        <span className="font-bold text-[var(--loss)]">(Capped at 500 unless Art. 170 is amended!)</span>
+                        <span className="font-bold text-[var(--loss)]">{knTxt(lang, '(Capped at 500 unless Art. 170 is amended!)', '(ವಿಧಿ 170 ತಿದ್ದುಪಡಿ ಇಲ್ಲದೆ 500ಕ್ಕೆ ಸೀಮಿತ)')}</span>
                       ) : (
-                        <span>(within 500 constitutional cap)</span>
+                        <span>{knTxt(lang, '(within 500 constitutional cap)', '(500 ಸಾಂವಿಧಾನಿಕ ಮಿತಿಯ ಒಳಗೆ)')}</span>
                       )}
                     </div>
                   </div>
                   <div className="rounded-lg bg-[var(--bg-subtle)] p-2">
-                    <div className="font-semibold text-[var(--text)]">Special Statutory Status</div>
+                    <div className="font-semibold text-[var(--text)]">{knTxt(lang, 'Special Statutory Status', 'ವಿಶೇಷ ಶಾಸನಬದ್ಧ ಸ್ಥಾನಮಾನ')}</div>
                     <div className="mt-0.5 text-[11px] text-[var(--text-muted)]">
                       {activeInspectorItem.assembly.sec26Target
-                        ? `AP Reorg Act Sec. 26 targets ${activeInspectorItem.assembly.total} → ${activeInspectorItem.assembly.sec26Target} MLAs.`
+                        ? knTxt(
+                            lang,
+                            `AP Reorg Act Sec. 26 targets ${activeInspectorItem.assembly.total} → ${activeInspectorItem.assembly.sec26Target} MLAs.`,
+                            `ಆಂಧ್ರ ಪುನರ್ವಿಂಗಡಣೆ ಕಾಯ್ದೆ ಕಲಂ 26: ${activeInspectorItem.assembly.total} → ${activeInspectorItem.assembly.sec26Target} ಶಾಸಕರು.`
+                          )
                         : activeInspectorItem.assembly.total < 60
-                        ? `Exempt from Art. 170(1) 60-seat minimum (${activeInspectorItem.assembly.total} seats by special provision).`
-                        : 'Subject to Art. 170 (60–500 range) & 84th/87th internal redrawing.'}
+                        ? knTxt(
+                            lang,
+                            `Exempt from Art. 170(1) 60-seat minimum (${activeInspectorItem.assembly.total} seats by special provision).`,
+                            `ವಿಧಿ 170(1)ರ 60-ಸ್ಥಾನ ಕನಿಷ್ಠ ಮಿತಿಯಿಂದ ವಿನಾಯಿತಿ (ವಿಶೇಷ ನಿಬಂಧನೆ ಅಡಿ ${activeInspectorItem.assembly.total} ಸ್ಥಾನ).`
+                          )
+                        : knTxt(
+                            lang,
+                            'Subject to Art. 170 (60–500 range) & 84th/87th internal redrawing.',
+                            'ವಿಧಿ 170 (60–500 ವ್ಯಾಪ್ತಿ) ಮತ್ತು 84ನೇ/87ನೇ ತಿದ್ದುಪಡಿಗಳ ಅಡಿ ಆಂತರಿಕ ಮರುರಚನೆಗೆ ಒಳಪಟ್ಟಿದೆ.'
+                          )}
                     </div>
                   </div>
                 </div>
@@ -480,25 +529,28 @@ export const StateAssembliesView: React.FC<StateAssembliesViewProps> = ({
               <div className="flex items-center gap-2">
                 <Users className="h-4 w-4 text-[var(--primary)]" aria-hidden="true" />
                 <h3 className="text-base font-bold text-[var(--text)]">
-                  4 Ways Delimitation Reshapes State Elections
+                  {knTxt(lang, '4 Ways Delimitation Reshapes State Elections', 'ಪುನರ್ವಿಂಗಡಣೆಯು ರಾಜ್ಯ ಚುನಾವಣೆಗಳನ್ನು ಬದಲಿಸುವ 4 ವಿಧಾನಗಳು')}
                 </h3>
               </div>
 
               <div className="space-y-2">
-                {ASSEMBLY_CASE_STUDIES.map((cs) => (
-                  <article
-                    key={cs.id}
-                    className="rounded-lg border border-[var(--border)] bg-[var(--bg-subtle)] p-2.5"
-                  >
-                    <div className="flex flex-wrap items-center justify-between gap-2">
-                      <h4 className="text-xs font-bold text-[var(--text)] sm:text-sm">{cs.title}</h4>
-                      <span className="rounded-full border border-[var(--border)] bg-[var(--bg)] px-2 py-0.5 text-[10px] font-bold text-[var(--accent-text)]">
-                        {cs.badge}
-                      </span>
-                    </div>
-                    <p className="mt-1 text-xs leading-relaxed text-[var(--text-muted)]">{cs.detail}</p>
-                  </article>
-                ))}
+                {ASSEMBLY_CASE_STUDIES.map((cs) => {
+                  const knCase = lang === 'kn' ? ASSEMBLY_CASE_STUDIES_KN[cs.id] : undefined;
+                  return (
+                    <article
+                      key={cs.id}
+                      className="rounded-lg border border-[var(--border)] bg-[var(--bg-subtle)] p-2.5"
+                    >
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <h4 className="text-xs font-bold text-[var(--text)] sm:text-sm">{knCase?.title ?? cs.title}</h4>
+                        <span className="rounded-full border border-[var(--border)] bg-[var(--bg)] px-2 py-0.5 text-[10px] font-bold text-[var(--accent-text)]">
+                          {knCase?.badge ?? cs.badge}
+                        </span>
+                      </div>
+                      <p className="mt-1 text-xs leading-relaxed text-[var(--text-muted)]">{knCase?.detail ?? cs.detail}</p>
+                    </article>
+                  );
+                })}
               </div>
             </section>
           </div>
@@ -508,10 +560,18 @@ export const StateAssembliesView: React.FC<StateAssembliesViewProps> = ({
           <section className="rounded-xl border border-[var(--border)] bg-[var(--bg-elevated)] p-3.5 sm:p-4">
             <div className="flex flex-wrap items-baseline justify-between gap-2">
               <h3 className="text-base font-bold text-[var(--text)]">
-                Citizens per MLA Across India (2026 Est. · {scenario === 'expand50' ? '+50% Cap-Adjusted' : 'Current Assembly Size'})
+                {knTxt(
+                  lang,
+                  `Citizens per MLA Across India (2026 Est. · ${scenario === 'expand50' ? '+50% Cap-Adjusted' : 'Current Assembly Size'})`,
+                  `ಭಾರತದಾದ್ಯಂತ ಪ್ರತಿ ಶಾಸಕರಿಗೆ ನಾಗರಿಕರು (2026 ಅಂದಾಜು · ${scenario === 'expand50' ? '+50% ಮಿತಿ ಸಹಿತ' : 'ಪ್ರಸ್ತುತ ವಿಧಾನಸಭಾ ಗಾತ್ರ'})`
+                )}
               </h3>
               <p className="text-xs text-[var(--text-muted)]">
-                Higher bar = more voters represented per MLA (UP/Bihar/Maharashtra MLAs serve 5–10× more people than Goa/Sikkim/NE MLAs)
+                {knTxt(
+                  lang,
+                  'Higher bar = more voters represented per MLA (UP/Bihar/Maharashtra MLAs serve 5–10× more people than Goa/Sikkim/NE MLAs)',
+                  'ಉದ್ದವಾದ ಪಟ್ಟಿ = ಪ್ರತಿ ಶಾಸಕರು ಪ್ರತಿನಿಧಿಸುವ ಹೆಚ್ಚಿನ ಮತದಾರರು (UP/ಬಿಹಾರ/ಮಹಾರಾಷ್ಟ್ರದ ಶಾಸಕರು ಗೋವಾ/ಸಿಕ್ಕಿಂ/ಈಶಾನ್ಯ ಶಾಸಕರಿಗಿಂತ 5–10× ಹೆಚ್ಚು ಜನರನ್ನು ಪ್ರತಿನಿಧಿಸುತ್ತಾರೆ)'
+                )}
               </p>
             </div>
 

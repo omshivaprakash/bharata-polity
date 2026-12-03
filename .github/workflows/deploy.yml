@@ -3,6 +3,9 @@ name: Deploy Bharata Polity to GitHub Pages
 on:
   push:
     branches: [main]
+  workflow_run:
+    workflows: ["Update Delimitation News Feed"]
+    types: [completed]
   workflow_dispatch:
 
 permissions:

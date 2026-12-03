@@ -9,7 +9,9 @@ import {
   Volume2,
 } from 'lucide-react';
 import { getLanguageMeta, getStateName, type LangCode, type TranslationPack } from '../i18n';
+import { knTxt } from '../i18n/knUi';
 import { THEORY_CHAPTERS, type TheorySectionTab } from '../data/theoryChapters';
+import { THEORY_CHAPTERS_KN } from '../data/theoryChaptersKn';
 import theoryDocsMarkdown from '../../docs/THEORY_AND_METHODOLOGY.md?raw';
 
 interface CitizenGuideProps {
@@ -71,7 +73,15 @@ export const CitizenGuide: React.FC<CitizenGuideProps> = ({ lang, t, onNavigateT
     { q: t.guideQ5Title, a: t.guideQ5Body, badge: '₹0.12 vs ₹7.06' },
   ];
 
-  const activeChapter = THEORY_CHAPTERS[chapterIdx] ?? THEORY_CHAPTERS[0];
+  const getChapter = (idx: number) => {
+    const ch = THEORY_CHAPTERS[idx] ?? THEORY_CHAPTERS[0];
+    if (lang === 'kn' && THEORY_CHAPTERS_KN[ch.id]) {
+      return { ...ch, ...THEORY_CHAPTERS_KN[ch.id] };
+    }
+    return ch;
+  };
+
+  const activeChapter = getChapter(chapterIdx);
   const chapterSpeechText = `${activeChapter.title}. ${activeChapter.subtitle}. ${activeChapter.paragraphs.join(' ')}`;
 
   return (
@@ -90,7 +100,13 @@ export const CitizenGuide: React.FC<CitizenGuideProps> = ({ lang, t, onNavigateT
             }`}
           >
             <BookOpen className="h-3.5 w-3.5" aria-hidden="true" />
-            <span>Full Theory &amp; Section Guide ({THEORY_CHAPTERS.length} Chapters)</span>
+            <span>
+              {knTxt(
+                lang,
+                `Full Theory & Section Guide (${THEORY_CHAPTERS.length} Chapters)`,
+                `ಸಂಪೂರ್ಣ ಸಿದ್ಧಾಂತ ಮತ್ತು ವಿಭಾಗ ಮಾರ್ಗದರ್ಶಿ (${THEORY_CHAPTERS.length} ಅಧ್ಯಾಯಗಳು)`
+              )}
+            </span>
           </button>
           <button
             type="button"
@@ -102,7 +118,7 @@ export const CitizenGuide: React.FC<CitizenGuideProps> = ({ lang, t, onNavigateT
                 : 'text-[var(--text-muted)] hover:bg-[var(--bg-subtle)] hover:text-[var(--text)]'
             }`}
           >
-            {t.tabCitizenGuide} (5 Q&amp;A &amp; Diagrams)
+            {t.tabCitizenGuide} ({knTxt(lang, '5 Q&A & Diagrams', '5 ಪ್ರಶ್ನೋತ್ತರ ಮತ್ತು ಚಿತ್ರಗಳು')})
           </button>
         </div>
 
@@ -113,7 +129,7 @@ export const CitizenGuide: React.FC<CitizenGuideProps> = ({ lang, t, onNavigateT
             className="inline-flex items-center gap-1 rounded-lg border border-[var(--border-strong)] bg-[var(--bg)] px-2.5 py-1 font-semibold text-[var(--text)] hover:border-[var(--accent)] cursor-pointer"
           >
             <Download className="h-3.5 w-3.5 text-[var(--accent)]" aria-hidden="true" />
-            <span>Download Theory (.md)</span>
+            <span>{knTxt(lang, 'Download Theory (.md)', 'ಸಿದ್ಧಾಂತ ಡೌನ್‌ಲೋಡ್ (.md)')}</span>
           </button>
           <a
             href="https://github.com/omshivaprakash/bharata-polity/blob/main/docs/THEORY_AND_METHODOLOGY.md"
@@ -121,7 +137,7 @@ export const CitizenGuide: React.FC<CitizenGuideProps> = ({ lang, t, onNavigateT
             rel="noopener noreferrer"
             className="inline-flex items-center gap-1 rounded-lg border border-[var(--border)] bg-[var(--bg)] px-2.5 py-1 font-semibold text-[var(--text-muted)] hover:border-[var(--primary)] hover:text-[var(--text)]"
           >
-            <span>Docs &amp; Review</span>
+            <span>{knTxt(lang, 'Docs & Review', 'ದಾಖಲೆ ಮತ್ತು ವಿಮರ್ಶೆ')}</span>
             <ExternalLink className="h-3 w-3" aria-hidden="true" />
           </a>
         </div>
@@ -132,7 +148,7 @@ export const CitizenGuide: React.FC<CitizenGuideProps> = ({ lang, t, onNavigateT
           {/* Mobile Chapter Dropdown */}
           <div className="shrink-0 lg:hidden">
             <label htmlFor="theory-chapter-select" className="visually-hidden">
-              Select Theory Chapter
+              {knTxt(lang, 'Select Theory Chapter', 'ಸಿದ್ಧಾಂತ ಅಧ್ಯಾಯವನ್ನು ಆಯ್ಕೆಮಾಡಿ')}
             </label>
             <select
               id="theory-chapter-select"
@@ -140,23 +156,27 @@ export const CitizenGuide: React.FC<CitizenGuideProps> = ({ lang, t, onNavigateT
               onChange={(e) => setChapterIdx(Number(e.target.value))}
               className="w-full rounded-xl border border-[var(--border-strong)] bg-[var(--bg-elevated)] px-3 py-2 text-xs font-bold text-[var(--text)]"
             >
-              {THEORY_CHAPTERS.map((ch, i) => (
-                <option key={ch.id} value={i}>
-                  {ch.number}. {ch.title}
-                </option>
-              ))}
+              {THEORY_CHAPTERS.map((ch, i) => {
+                const loc = getChapter(i);
+                return (
+                  <option key={ch.id} value={i}>
+                    {ch.number}. {loc.title}
+                  </option>
+                );
+              })}
             </select>
           </div>
 
           {/* Desktop Chapter Navigation List (Sticky while scrolling reading pane) */}
           <aside
-            aria-label="Theory chapters"
+            aria-label={knTxt(lang, 'Theory chapters', 'ಸಿದ್ಧಾಂತ ಅಧ್ಯಾಯಗಳು')}
             className="hidden lg:sticky lg:top-24 lg:flex lg:flex-col lg:max-h-[calc(100dvh-7.5rem)] lg:overflow-y-auto rounded-xl border border-[var(--border)] bg-[var(--bg-elevated)] p-2.5 space-y-1.5"
           >
             <div className="px-2 pb-1 text-[11px] font-bold uppercase tracking-wide text-[var(--text-muted)]">
-              Sections &amp; Constitutional Theory
+              {knTxt(lang, 'Sections & Constitutional Theory', 'ವಿಭಾಗಗಳು ಮತ್ತು ಸಾಂವಿಧಾನಿಕ ಸಿದ್ಧಾಂತ')}
             </div>
             {THEORY_CHAPTERS.map((ch, idx) => {
+              const loc = getChapter(idx);
               const selected = idx === chapterIdx;
               return (
                 <button
@@ -172,14 +192,14 @@ export const CitizenGuide: React.FC<CitizenGuideProps> = ({ lang, t, onNavigateT
                 >
                   <div className="flex items-center justify-between gap-2 text-[11px] font-bold">
                     <span className={selected ? 'text-[var(--accent-text)]' : 'text-[var(--text-muted)]'}>
-                      Chapter {ch.number}
+                      {knTxt(lang, `Chapter ${ch.number}`, `ಅಧ್ಯಾಯ ${ch.number}`)}
                     </span>
                     <span className="truncate font-mono text-[10px] text-[var(--text-muted)]">
-                      {ch.articles}
+                      {loc.articles}
                     </span>
                   </div>
                   <div className="mt-0.5 text-xs font-bold leading-snug text-[var(--text)]">
-                    {ch.title}
+                    {loc.title}
                   </div>
                 </button>
               );
@@ -192,7 +212,11 @@ export const CitizenGuide: React.FC<CitizenGuideProps> = ({ lang, t, onNavigateT
               <div className="min-w-0 flex-1">
                 <div className="flex flex-wrap items-center gap-2 text-xs">
                   <span className="rounded-full bg-[var(--accent-bg)] px-2.5 py-0.5 font-bold text-[var(--accent-text)]">
-                    Chapter {activeChapter.number} of {THEORY_CHAPTERS.length}
+                    {knTxt(
+                      lang,
+                      `Chapter ${activeChapter.number} of ${THEORY_CHAPTERS.length}`,
+                      `ಅಧ್ಯಾಯ ${activeChapter.number} / ${THEORY_CHAPTERS.length}`
+                    )}
                   </span>
                   <span className="rounded-full border border-[var(--border)] bg-[var(--bg-subtle)] px-2.5 py-0.5 font-semibold text-[var(--text-muted)]">
                     {activeChapter.articles}
@@ -245,7 +269,7 @@ export const CitizenGuide: React.FC<CitizenGuideProps> = ({ lang, t, onNavigateT
 
               <div className="rounded-xl border border-[var(--border)] bg-[var(--bg-subtle)] p-3.5">
                 <div className="text-xs font-bold uppercase tracking-wide text-[var(--accent-text)]">
-                  Key Takeaways &amp; Formulas
+                  {knTxt(lang, 'Key Takeaways & Formulas', 'ಪ್ರಮುಖ ಅಂಶಗಳು ಮತ್ತು ಸೂತ್ರಗಳು')}
                 </div>
                 <ul className="mt-2 list-disc space-y-1.5 pl-4 text-xs leading-relaxed text-[var(--text-muted)] sm:text-sm">
                   {activeChapter.keyTakeaways.map((point) => (
@@ -257,7 +281,7 @@ export const CitizenGuide: React.FC<CitizenGuideProps> = ({ lang, t, onNavigateT
               {activeChapter.officialSources.length > 0 && (
                 <div className="rounded-xl border border-[var(--border)] bg-[var(--bg)] p-3">
                   <div className="mb-2 text-[11px] font-bold uppercase tracking-wide text-[var(--text-muted)]">
-                    Official Gazettes, Bills &amp; Primary Sources
+                    {knTxt(lang, 'Official Gazettes, Bills & Primary Sources', 'ಅಧಿಕೃತ ಗಜೆಟ್‌ಗಳು, ಮಸೂದೆಗಳು ಮತ್ತು ಮೂಲ ಆಕರಗಳು')}
                   </div>
                   <div className="flex flex-wrap gap-1.5">
                     {activeChapter.officialSources.map((src) => (
@@ -286,11 +310,11 @@ export const CitizenGuide: React.FC<CitizenGuideProps> = ({ lang, t, onNavigateT
                 className="inline-flex items-center gap-1 rounded-lg border border-[var(--border)] bg-[var(--bg)] px-2.5 py-1 font-semibold text-[var(--text)] disabled:opacity-35 cursor-pointer disabled:cursor-default"
               >
                 <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
-                <span>Previous</span>
+                <span>{knTxt(lang, 'Previous', 'ಹಿಂದಿನ')}</span>
               </button>
 
               <span className="font-mono text-[11px] text-[var(--text-muted)] tabular-nums">
-                Saved in docs/THEORY_AND_METHODOLOGY.md
+                {knTxt(lang, 'Saved in docs/THEORY_AND_METHODOLOGY.md', 'docs/THEORY_AND_METHODOLOGY.md ನಲ್ಲಿ ಸಂಗ್ರಹಿಸಲಾಗಿದೆ')}
               </span>
 
               <button
@@ -299,7 +323,7 @@ export const CitizenGuide: React.FC<CitizenGuideProps> = ({ lang, t, onNavigateT
                 onClick={() => setChapterIdx((i) => Math.min(THEORY_CHAPTERS.length - 1, i + 1))}
                 className="inline-flex items-center gap-1 rounded-lg border border-[var(--border)] bg-[var(--bg)] px-2.5 py-1 font-semibold text-[var(--text)] disabled:opacity-35 cursor-pointer disabled:cursor-default"
               >
-                <span>Next Chapter</span>
+                <span>{knTxt(lang, 'Next Chapter', 'ಮುಂದಿನ ಅಧ್ಯಾಯ')}</span>
                 <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
               </button>
             </div>

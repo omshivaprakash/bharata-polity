@@ -5,6 +5,7 @@ import type { Topology, GeometryCollection } from 'topojson-specification';
 import type { FeatureCollection, Geometry } from 'geojson';
 import { ASSEMBLY_SEATS, STATES_DATA, type RegionId, type StatePolityData } from '../data/indiaData';
 import { formatIndianNumber, getLanguageMeta, getStateName, type LangCode, type TranslationPack } from '../i18n';
+import { knTxt } from '../i18n/knUi';
 import { ScrollStripWithArrows } from './ScrollStripWithArrows';
 
 export type MapMetric =
@@ -306,13 +307,13 @@ export const IndiaMap: React.FC<IndiaMapProps> = ({
 
   function formatMetricDisplay(s: StatePolityData): string {
     const val = getMetricValue(s);
-    if (val === null) return metric === 'mlaSeats' ? 'No Assembly' : 'N/A';
+    if (val === null) return metric === 'mlaSeats' ? knTxt(lang, 'No Assembly', 'ವಿಧಾನಸಭೆ ಇಲ್ಲ') : knTxt(lang, 'N/A', 'ಲಭ್ಯವಿಲ್ಲ');
     switch (metric) {
       case 'lsSeats':
       case 'rsSeats':
         return `${val} ${lang === 'en' && val === 1 ? 'Seat' : t.seats}`;
       case 'mlaSeats':
-        return `${val} MLAs`;
+        return `${val} ${knTxt(lang, 'MLAs', 'ಶಾಸಕರು')}`;
       case 'seatChange':
         return val > 0 ? `+${val}` : `${val}`;
       case 'citizensPerMp':
@@ -340,9 +341,9 @@ export const IndiaMap: React.FC<IndiaMapProps> = ({
     { id: 'lsSeats', label: t.metricLokSabha },
     { id: 'seatChange', label: t.metricSeatChange },
     { id: 'rsSeats', label: t.metricRajyaSabha },
-    { id: 'mlaSeats', label: 'Vidhan Sabha Seats (MLAs)' },
+    { id: 'mlaSeats', label: knTxt(lang, 'Vidhan Sabha Seats (MLAs)', 'ವಿಧಾನಸಭಾ ಸ್ಥಾನಗಳು (MLA)') },
     { id: 'citizensPerMp', label: t.metricCitizensPerMp },
-    { id: 'popGrowth', label: 'Pop. Growth % (1971→2026)' },
+    { id: 'popGrowth', label: knTxt(lang, 'Pop. Growth % (1971→2026)', 'ಜನಸಂಖ್ಯಾ ಬೆಳವಣಿಗೆ % (1971→2026)') },
     { id: 'gsdp', label: t.metricGsdp },
     { id: 'gst', label: t.metricGst },
     { id: 'returnPerRupee', label: t.metricReturnPerRupee },
@@ -658,7 +659,7 @@ export const IndiaMap: React.FC<IndiaMapProps> = ({
                       onClick={onOpenStateDetail}
                       className="shrink-0 rounded-md border border-[var(--accent)] bg-[var(--accent-bg)] px-2 py-0.5 text-[11px] font-bold text-[var(--accent-text)] cursor-pointer lg:hidden"
                     >
-                      Details →
+                      {knTxt(lang, 'Details →', 'ವಿವರಗಳು →')}
                     </button>
                   )}
                 </>

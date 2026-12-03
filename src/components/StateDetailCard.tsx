@@ -10,6 +10,7 @@ import {
   type RegionId,
 } from '../data/indiaData';
 import { formatIndianNumber, getStateName, type LangCode, type TranslationPack } from '../i18n';
+import { knTxt } from '../i18n/knUi';
 import { getStateCensusSeries } from '../data/historicalPopulation';
 
 interface StateDetailCardProps {
@@ -186,7 +187,7 @@ export const StateDetailCard: React.FC<StateDetailCardProps> = ({
               : 'text-[var(--text-muted)] hover:text-[var(--text)]'
           }`}
         >
-          {t.citizensPerMp} &amp; Shares
+          {t.citizensPerMp} &amp; {knTxt(lang, 'Shares', 'ಪಾಲುಗಳು')}
         </button>
         <button
           type="button"
@@ -218,15 +219,15 @@ export const StateDetailCard: React.FC<StateDetailCardProps> = ({
             )}
             {era === 'current' && state.ls1977Undivided && (
               <div className="rounded-lg border border-[var(--border)] bg-[var(--bg-subtle)] px-3 py-1.5 text-xs text-[var(--text-muted)]">
-                1977 pre-split: {state.ls1977Undivided}
+                {knTxt(lang, '1977 pre-split:', '1977 ವಿಭಜನೆಗೂ ಮುನ್ನ:')} {state.ls1977Undivided}
               </div>
             )}
 
             {/* Demographic & Voter Weight + 1951–2026 Census Trend */}
             <div className="rounded-lg border border-[var(--border)] p-3">
               <div className="mb-1.5 flex items-center justify-between text-xs font-semibold uppercase tracking-wide text-[var(--text-muted)]">
-                <span>Census History (1951–2026)</span>
-                <span className="tabular-nums">TFR: {state.tfr.toFixed(1)}</span>
+                <span>{knTxt(lang, 'Census History (1951–2026)', 'ಜನಗಣತಿ ಇತಿಹಾಸ (1951–2026)')}</span>
+                <span className="tabular-nums">{knTxt(lang, 'TFR', 'ಒಟ್ಟು ಫಲವತ್ತತೆ (TFR)')}: {state.tfr.toFixed(1)}</span>
               </div>
               {(() => {
                 const series = getStateCensusSeries(state);
@@ -271,7 +272,9 @@ export const StateDetailCard: React.FC<StateDetailCardProps> = ({
                     onClick={() => onOpenStateMap(state.id)}
                     className="rounded-md border border-[var(--accent)] bg-[var(--accent-bg)] px-2.5 py-1 text-[11px] font-bold text-[var(--accent-text)] hover:brightness-95 cursor-pointer"
                   >
-                    Open {state.name} Assembly Map →
+                    {lang === 'kn'
+                      ? `${getStateName(state.id, lang, state.name)} ವಿಧಾನಸಭಾ ನಕ್ಷೆ ತೆರೆಯಿರಿ →`
+                      : `Open ${state.name} Assembly Map →`}
                   </button>
                 </div>
               )}
@@ -292,7 +295,7 @@ export const StateDetailCard: React.FC<StateDetailCardProps> = ({
                     </div>
                   )}
                   <div className="mt-0.5 flex justify-between text-[var(--text-muted)]">
-                    <span>{t.allIndia} avg (543):</span>
+                    <span>{t.allIndia} {knTxt(lang, 'avg', 'ಸರಾಸರಿ')} (543):</span>
                     <span className="tabular-nums">
                       {nationalAvgCitizensPerMp.toFixed(1)} {t.unitLakh}
                     </span>
@@ -304,7 +307,7 @@ export const StateDetailCard: React.FC<StateDetailCardProps> = ({
             {/* Share comparison mini bars: Seat % vs GSDP % vs GST % */}
             <div className="rounded-lg border border-[var(--border)] p-3 space-y-1.5 text-xs">
               <div className="text-[11px] font-semibold uppercase tracking-wide text-[var(--text-muted)]">
-                National Share Comparison
+                {knTxt(lang, 'National Share Comparison', 'ರಾಷ್ಟ್ರೀಯ ಪಾಲು ಹೋಲಿಕೆ')}
               </div>
               <div className="flex items-center gap-2">
                 <span className="w-24 shrink-0 text-[var(--text-muted)]">{t.lokSabha} %</span>
@@ -345,8 +348,8 @@ export const StateDetailCard: React.FC<StateDetailCardProps> = ({
                 if (!assembly) {
                   return (
                     <div className="flex items-center justify-between text-[var(--text-muted)]">
-                      <span className="font-semibold">Vidhan Sabha (State Assembly):</span>
-                      <span>Direct UT Administration (No MLA Assembly)</span>
+                      <span className="font-semibold">{knTxt(lang, 'Vidhan Sabha (State Assembly):', 'ವಿಧಾನಸಭೆ (ರಾಜ್ಯ ಶಾಸನಸಭೆ):')}</span>
+                      <span>{knTxt(lang, 'Direct UT Administration (No MLA Assembly)', 'ಕೇಂದ್ರಾಡಳಿತ ಪ್ರದೇಶ (ವಿಧಾನಸಭೆ ಇಲ್ಲ)')}</span>
                     </div>
                   );
                 }
@@ -356,28 +359,28 @@ export const StateDetailCard: React.FC<StateDetailCardProps> = ({
                   <div className="space-y-1">
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <span className="font-bold text-[var(--text)]">
-                        Vidhan Sabha: {assembly.total} MLAs (Maj: {Math.floor(assembly.total / 2) + 1})
+                        {knTxt(lang, 'Vidhan Sabha:', 'ವಿಧಾನಸಭೆ:')} {assembly.total} {knTxt(lang, 'MLAs', 'ಶಾಸಕರು')} ({knTxt(lang, 'Maj', 'ಬಹುಮತ')}: {Math.floor(assembly.total / 2) + 1})
                       </span>
                       <span className="font-mono text-[11px] font-semibold text-[var(--text-muted)] tabular-nums">
-                        {perMla.toFixed(1)} {t.unitLakh}/MLA
+                        {perMla.toFixed(1)} {t.unitLakh}/{knTxt(lang, 'MLA', 'ಶಾಸಕ')}
                       </span>
                     </div>
                     <div className="flex flex-wrap items-center gap-1.5 text-[11px] tabular-nums text-[var(--text-muted)]">
-                      <span>Gen {assembly.gen} · SC {assembly.sc} · ST {assembly.st}</span>
+                      <span>{knTxt(lang, 'Gen', 'ಸಾಮಾನ್ಯ')} {assembly.gen} · SC {assembly.sc} · ST {assembly.st}</span>
                       {womenQuota && (
                         <span className="rounded bg-pink-500/15 px-1.5 py-0.5 font-bold text-pink-700 dark:text-pink-300">
-                          ♀ {computeWomenSeats(assembly.total)} (Art. 332A)
+                          ♀ {computeWomenSeats(assembly.total)} ({knTxt(lang, 'Art. 332A', 'ವಿಧಿ 332A')})
                         </span>
                       )}
                       {assembly.sec26Target && (
                         <span className="rounded bg-[var(--accent-bg)] px-1.5 py-0.5 font-semibold text-[var(--accent-text)]">
-                          Sec. 26: {assembly.total}→{assembly.sec26Target}
+                          {knTxt(lang, 'Sec. 26', 'ಕಲಂ 26')}: {assembly.total}→{assembly.sec26Target}
                         </span>
                       )}
                       {mlaPay && (
                         <span className="rounded bg-[var(--bg)] px-1.5 py-0.5 font-semibold text-[var(--text)] border border-[var(--border)]">
-                          MLA Pay: ~₹{(mlaPay.monthlyPackageK / 100).toFixed(2)}L/mo (₹
-                          {((assembly.total * mlaPay.monthlyPackageK * 12) / 10000).toFixed(1)} Cr/yr)
+                          {knTxt(lang, 'MLA Pay:', 'ಶಾಸಕರ ವೇತನ:')} ~₹{(mlaPay.monthlyPackageK / 100).toFixed(2)}L/{knTxt(lang, 'mo', 'ತಿಂಗಳು')} (₹
+                          {((assembly.total * mlaPay.monthlyPackageK * 12) / 10000).toFixed(1)} {knTxt(lang, 'Cr/yr', 'ಕೋಟಿ/ವರ್ಷ')})
                         </span>
                       )}
                     </div>
@@ -428,62 +431,62 @@ export const StateDetailCard: React.FC<StateDetailCardProps> = ({
                     >
                       ₹{state.returnPerRupee.toFixed(2)}
                     </span>
-                  ) : (
-                    'UT Grant'
-                  )}
-                </dd>
-              </div>
-              <div>
-                <dt className="text-[var(--text-muted)]">{t.fc15Label}</dt>
-                <dd className="font-semibold tabular-nums">
-                  {state.fc15Share > 0 ? `${state.fc15Share.toFixed(3)}%` : 'Union UT Pool'}
-                </dd>
-              </div>
-              <div>
-                <dt className="text-[var(--text-muted)]">{t.fc16Label}</dt>
-                <dd className="font-semibold tabular-nums">
-                  {state.fc16Share > 0 ? (
-                    <>
-                      {state.fc16Share.toFixed(2)}%{' '}
-                      <span
-                        className="text-[11px]"
-                        style={{
-                          color:
-                            state.fc16Share >= state.fc15Share ? 'var(--gain)' : 'var(--loss)',
-                        }}
-                      >
-                        ({state.fc16Share >= state.fc15Share ? '+' : ''}
-                        {(state.fc16Share - state.fc15Share).toFixed(2)})
-                      </span>
-                    </>
-                  ) : (
-                    'Union UT Pool'
-                  )}
-                </dd>
-              </div>
-            </dl>
+                    ) : (
+                      knTxt(lang, 'UT Grant', 'UT ಅನುದಾನ')
+                    )}
+                  </dd>
+                </div>
+                <div>
+                  <dt className="text-[var(--text-muted)]">{t.fc15Label}</dt>
+                  <dd className="font-semibold tabular-nums">
+                    {state.fc15Share > 0 ? `${state.fc15Share.toFixed(3)}%` : knTxt(lang, 'Union UT Pool', 'ಕೇಂದ್ರ UT ಪೂಲ್')}
+                  </dd>
+                </div>
+                <div>
+                  <dt className="text-[var(--text-muted)]">{t.fc16Label}</dt>
+                  <dd className="font-semibold tabular-nums">
+                    {state.fc16Share > 0 ? (
+                      <>
+                        {state.fc16Share.toFixed(2)}%{' '}
+                        <span
+                          className="text-[11px]"
+                          style={{
+                            color:
+                              state.fc16Share >= state.fc15Share ? 'var(--gain)' : 'var(--loss)',
+                          }}
+                        >
+                          ({state.fc16Share >= state.fc15Share ? '+' : ''}
+                          {(state.fc16Share - state.fc15Share).toFixed(2)})
+                        </span>
+                      </>
+                    ) : (
+                      knTxt(lang, 'Union UT Pool', 'ಕೇಂದ್ರ UT ಪೂಲ್')
+                    )}
+                  </dd>
+                </div>
+              </dl>
 
-            {GST_JOURNEY_DATA[state.id] && (
-              <div className="mt-2.5 rounded-lg border border-[var(--border)] bg-[var(--bg-subtle)] p-2.5 text-xs space-y-1">
-                {GST_JOURNEY_DATA[state.id].postSgstCr !== undefined && (
-                  <div className="flex justify-between">
-                    <span className="text-[var(--text-muted)]">Post-Settlement SGST (FY24):</span>
-                    <span className="font-mono font-bold tabular-nums">
-                      ₹{formatIndianNumber(GST_JOURNEY_DATA[state.id].postSgstCr!)} Cr (
-                      {((GST_JOURNEY_DATA[state.id].postSgstCr! / state.gstCr) * 100).toFixed(0)}% of Gen)
-                    </span>
-                  </div>
-                )}
-                {GST_JOURNEY_DATA[state.id].comp2017_23Cr !== undefined && (
-                  <div className="flex justify-between">
-                    <span className="text-[var(--text-muted)]">GST Comp. Received (2017–23):</span>
-                    <span className="font-mono font-bold tabular-nums text-[var(--accent-text)]">
-                      ₹{formatIndianNumber(GST_JOURNEY_DATA[state.id].comp2017_23Cr!)} Cr
-                    </span>
-                  </div>
-                )}
-              </div>
-            )}
+              {GST_JOURNEY_DATA[state.id] && (
+                <div className="mt-2.5 rounded-lg border border-[var(--border)] bg-[var(--bg-subtle)] p-2.5 text-xs space-y-1">
+                  {GST_JOURNEY_DATA[state.id].postSgstCr !== undefined && (
+                    <div className="flex justify-between">
+                      <span className="text-[var(--text-muted)]">{knTxt(lang, 'Post-Settlement SGST (FY24):', 'ಹೊಂದಾಣಿಕೆ ನಂತರದ SGST (FY24):')}</span>
+                      <span className="font-mono font-bold tabular-nums">
+                        ₹{formatIndianNumber(GST_JOURNEY_DATA[state.id].postSgstCr!)} {t.unitCrore} (
+                        {((GST_JOURNEY_DATA[state.id].postSgstCr! / state.gstCr) * 100).toFixed(0)}%)
+                      </span>
+                    </div>
+                  )}
+                  {GST_JOURNEY_DATA[state.id].comp2017_23Cr !== undefined && (
+                    <div className="flex justify-between">
+                      <span className="text-[var(--text-muted)]">{knTxt(lang, 'GST Comp. Received (2017–23):', 'ಪಡೆದ GST ಪರಿಹಾರ (2017–23):')}</span>
+                      <span className="font-mono font-bold tabular-nums text-[var(--accent-text)]">
+                        ₹{formatIndianNumber(GST_JOURNEY_DATA[state.id].comp2017_23Cr!)} {t.unitCrore}
+                      </span>
+                    </div>
+                  )}
+                </div>
+              )}
           </div>
         )}
       </div>

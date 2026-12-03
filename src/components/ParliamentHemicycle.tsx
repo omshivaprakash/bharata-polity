@@ -8,6 +8,7 @@ import {
   type RegionId,
 } from '../data/indiaData';
 import { getStateName, type LangCode, type TranslationPack } from '../i18n';
+import { knTxt } from '../i18n/knUi';
 
 interface ParliamentHemicycleProps {
   lang: LangCode;
@@ -391,7 +392,7 @@ export const ParliamentHemicycle: React.FC<ParliamentHemicycleProps> = ({
                       : 'text-[var(--text-muted)]'
                   }`}
                 >
-                  Current (245)
+                  {knTxt(lang, 'Current (245)', 'ಪ್ರಸ್ತುತ (245)')}
                 </button>
                 <button
                   type="button"
@@ -403,7 +404,7 @@ export const ParliamentHemicycle: React.FC<ParliamentHemicycleProps> = ({
                       : 'text-[var(--text-muted)]'
                   }`}
                 >
-                  2026 Prop.
+                  {knTxt(lang, '2026 Prop.', '2026 ಪ್ರಸ್ತಾವಿತ')}
                 </button>
               </div>
             </div>
@@ -449,10 +450,10 @@ export const ParliamentHemicycle: React.FC<ParliamentHemicycleProps> = ({
         <div className="flex min-h-8 shrink-0 items-center justify-between rounded-lg border border-[var(--border)] bg-[var(--bg-subtle)] px-3 py-1 text-xs text-[var(--text-muted)]">
           {hoverSeat ? (
             <span className="font-semibold text-[var(--text)]">
-              {hoverSeat.stateName} · {hoverSeat.region === 'nominated' ? 'Nominated' : regionLabels[hoverSeat.region]}
+              {hoverSeat.stateName} · {hoverSeat.region === 'nominated' ? knTxt(lang, 'Nominated', 'ನಾಮನಿರ್ದೇಶಿತ') : regionLabels[hoverSeat.region]}
             </span>
           ) : (
-            <span>Hover over any seat dot to see which State/UT holds it</span>
+            <span>{knTxt(lang, 'Hover over any seat dot to see which State/UT holds it', 'ಯಾವ ರಾಜ್ಯ/UT ಸ್ಥಾನವಾಗಿದೆ ಎಂದು ನೋಡಲು ಚುಕ್ಕಿಯ ಮೇಲೆ ಕರ್ಸರ್ ಇರಿಸಿ')}</span>
           )}
         </div>
       </div>
@@ -501,7 +502,7 @@ export const ParliamentHemicycle: React.FC<ParliamentHemicycleProps> = ({
                     }
                     className="rounded-lg border border-[var(--border)] bg-[var(--bg)] px-2 py-1 text-[11px] font-medium hover:bg-[var(--bg-muted)] cursor-pointer"
                   >
-                    Only North &amp; Central
+                    {knTxt(lang, 'Only North & Central', 'ಉತ್ತರ ಮತ್ತು ಮಧ್ಯ ಮಾತ್ರ')}
                   </button>
                   <button
                     type="button"
@@ -510,7 +511,7 @@ export const ParliamentHemicycle: React.FC<ParliamentHemicycleProps> = ({
                     }
                     className="rounded-lg border border-[var(--border)] bg-[var(--bg)] px-2 py-1 text-[11px] font-medium hover:bg-[var(--bg-muted)] cursor-pointer"
                   >
-                    Without North &amp; Central
+                    {knTxt(lang, 'Without North & Central', 'ಉತ್ತರ ಮತ್ತು ಮಧ್ಯ ಇಲ್ಲದೆ')}
                   </button>
                   <button
                     type="button"
@@ -519,7 +520,7 @@ export const ParliamentHemicycle: React.FC<ParliamentHemicycleProps> = ({
                     }
                     className="rounded-lg border border-[var(--border)] bg-[var(--bg)] px-2 py-1 text-[11px] font-medium hover:bg-[var(--bg-muted)] cursor-pointer"
                   >
-                    Without South India
+                    {knTxt(lang, 'Without South India', 'ದಕ್ಷಿಣ ಭಾರತ ಇಲ್ಲದೆ')}
                   </button>
                 </div>
               </div>

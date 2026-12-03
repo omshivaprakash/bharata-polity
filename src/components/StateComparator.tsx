@@ -6,6 +6,7 @@ import {
   computeWomenSeats,
 } from '../data/indiaData';
 import { formatIndianNumber, getLanguageMeta, getStateName, type LangCode, type TranslationPack } from '../i18n';
+import { knTxt } from '../i18n/knUi';
 import { ScrollStripWithArrows } from './ScrollStripWithArrows';
 
 interface StateComparatorProps {
@@ -46,7 +47,7 @@ export const StateComparator: React.FC<StateComparatorProps> = ({
 
     return [
       {
-        label: `${t.lokSabha} (Current 543)`,
+        label: `${t.lokSabha} (${knTxt(lang, 'Current 543', 'ಪ್ರಸ್ತುತ 543')})`,
         aVal: stateA.lsCurrent,
         bVal: stateB.lsCurrent,
         aText: `${stateA.lsCurrent}`,
@@ -92,15 +93,15 @@ export const StateComparator: React.FC<StateComparatorProps> = ({
         bText: `${stateB.rsCurrent}`,
       },
       {
-        label: 'Vidhan Sabha (MLAs)',
+        label: knTxt(lang, 'Vidhan Sabha (MLAs)', 'ವಿಧಾನಸಭೆ (ಶಾಸಕರು)'),
         aVal: ASSEMBLY_SEATS[stateA.id]?.total ?? 0,
         bVal: ASSEMBLY_SEATS[stateB.id]?.total ?? 0,
         aText: ASSEMBLY_SEATS[stateA.id]
           ? `${ASSEMBLY_SEATS[stateA.id]!.total}${womenQuota ? ` (♀ ${computeWomenSeats(ASSEMBLY_SEATS[stateA.id]!.total)})` : ''}`
-          : 'No Assembly',
+          : knTxt(lang, 'No Assembly', 'ವಿಧಾನಸಭೆ ಇಲ್ಲ'),
         bText: ASSEMBLY_SEATS[stateB.id]
           ? `${ASSEMBLY_SEATS[stateB.id]!.total}${womenQuota ? ` (♀ ${computeWomenSeats(ASSEMBLY_SEATS[stateB.id]!.total)})` : ''}`
-          : 'No Assembly',
+          : knTxt(lang, 'No Assembly', 'ವಿಧಾನಸಭೆ ಇಲ್ಲ'),
       },
       {
         label: t.citizensPerMp,
@@ -162,11 +163,11 @@ export const StateComparator: React.FC<StateComparatorProps> = ({
   }, [stateA, stateB, proj543, proj848, womenQuota, t]);
 
   const presets: [string, string, string][] = [
-    ['KA', 'UP', 'Karnataka vs Uttar Pradesh'],
-    ['TN', 'BR', 'Tamil Nadu vs Bihar'],
-    ['MH', 'MP', 'Maharashtra vs Madhya Pradesh'],
-    ['KL', 'RJ', 'Kerala vs Rajasthan'],
-    ['GJ', 'WB', 'Gujarat vs West Bengal'],
+    ['KA', 'UP', `${getStateName('KA', lang, 'Karnataka')} vs ${getStateName('UP', lang, 'Uttar Pradesh')}`],
+    ['TN', 'BR', `${getStateName('TN', lang, 'Tamil Nadu')} vs ${getStateName('BR', lang, 'Bihar')}`],
+    ['MH', 'MP', `${getStateName('MH', lang, 'Maharashtra')} vs ${getStateName('MP', lang, 'Madhya Pradesh')}`],
+    ['KL', 'RJ', `${getStateName('KL', lang, 'Kerala')} vs ${getStateName('RJ', lang, 'Rajasthan')}`],
+    ['GJ', 'WB', `${getStateName('GJ', lang, 'Gujarat')} vs ${getStateName('WB', lang, 'West Bengal')}`],
   ];
 
   return (
