@@ -465,13 +465,25 @@ export function App() {
       <header className="sticky top-0 z-30 border-b border-[var(--border)] bg-[var(--bg-elevated)]/95 backdrop-blur">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-x-2 gap-y-1 px-2.5 py-1.5 sm:flex-nowrap sm:px-4">
           <div className="flex min-w-0 shrink-0 items-center gap-2 sm:shrink">
-            <PolityLogo />
-            <div className="flex min-w-0 items-baseline gap-2">
-              <h1 className="truncate text-[15px] font-extrabold tracking-tight text-[var(--text)] sm:text-lg">
-                {t.appTitle}
-              </h1>
-              <p className="hidden truncate text-xs text-[var(--text-muted)] md:inline">{t.appSubtitle}</p>
-            </div>
+            <a
+              href="./"
+              onClick={(e) => {
+                if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+                e.preventDefault();
+                setActiveTab('map');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+              }}
+              aria-label={`${t.appTitle} — ${t.tabMapPower}`}
+              className="flex min-w-0 items-center gap-2 rounded-lg py-0.5 pr-1 text-left transition-opacity hover:opacity-85"
+            >
+              <PolityLogo />
+              <div className="flex min-w-0 items-baseline gap-2">
+                <h1 className="truncate text-[15px] font-extrabold tracking-tight text-[var(--text)] sm:text-lg">
+                  {t.appTitle}
+                </h1>
+                <p className="hidden truncate text-xs text-[var(--text-muted)] md:inline">{t.appSubtitle}</p>
+              </div>
+            </a>
           </div>
 
           <div className="flex w-full items-center justify-between gap-1.5 sm:w-auto sm:shrink-0 sm:justify-end">
