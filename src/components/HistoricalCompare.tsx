@@ -101,7 +101,7 @@ export const HistoricalCompare: React.FC<HistoricalCompareProps> = ({
         <ScrollStripWithArrows dir={getLanguageMeta(lang).dir} ariaLabel="Timeline and shift views" className="w-full min-w-0 lg:w-auto lg:flex-1">
           {(
             [
-              ['verdict', '1. Vote Share Shifts (Why Power Changes)'],
+              ['verdict', '1. Seat & Share Shifts'],
               ['votes', '2. Party Votes (1976–2026)'],
               ['timeline', '3. 1952–2026 Timeline & Shifts'],
               ['fairness', '4. Voters per MP Disparity'],
@@ -128,8 +128,8 @@ export const HistoricalCompare: React.FC<HistoricalCompareProps> = ({
           <div className="flex flex-wrap gap-1 text-xs">
             {(
               [
-                ['losers', 'Smaller Share %'],
-                ['gainers', 'Larger Share %'],
+                ['losers', 'Lower Share %'],
+                ['gainers', 'Higher Share %'],
                 ['all', 'All States'],
               ] as const
             ).map(([id, label]) => (
@@ -157,10 +157,10 @@ export const HistoricalCompare: React.FC<HistoricalCompareProps> = ({
             <div className="flex flex-wrap items-start justify-between gap-2">
               <div>
                 <h2 className="text-base font-bold text-[var(--text)] sm:text-lg">
-                  Why Do We Say States &ldquo;Lose&rdquo; or &ldquo;Gain&rdquo; Power After Delimitation?
+                  How State Seat Counts &amp; Vote Shares Shift Across Models
                 </h2>
                 <p className="mt-0.5 text-xs text-[var(--text-muted)]">
-                  Parliament passes laws and budgets by majority vote. When total seats are recalculated after a census, two things can happen to a state&apos;s voting weight:
+                  When parliamentary seats are updated after a census, changes appear either in <strong>raw MP counts</strong> (if the house stays fixed at 543) or in <strong>percentage vote share</strong> (even when expanded to 848).
                 </p>
               </div>
             </div>
@@ -168,25 +168,25 @@ export const HistoricalCompare: React.FC<HistoricalCompareProps> = ({
             {/* Citizen-Friendly 3-Card Concept Guide */}
             <div className="mt-2.5 grid grid-cols-1 gap-2 lg:grid-cols-3 text-xs">
               <div className="rounded-lg border border-[var(--border)] bg-[var(--bg-subtle)] p-2.5">
-                <div className="font-bold text-[var(--text)]">1. Fewer Seats OR Smaller % Slice</div>
+                <div className="font-bold text-[var(--text)]">1. Seat Count vs. Percentage Share</div>
                 <p className="mt-1 leading-relaxed text-[var(--text-muted)]">
-                  Think of Parliament as a room of <strong>100 voters</strong>. If total seats stay <strong>543</strong>, slower-growing states lose MPs directly. Even if seats expand to <strong>848</strong> so nobody loses an existing seat, adding ~200 more new seats elsewhere makes your state&apos;s <strong>% share of the final vote shrink</strong> (e.g., Tamil Nadu goes 7.2% → 5.8%, a <strong>-19%</strong> relative drop in voting weight).
+                  If the house remains <strong>543 seats</strong>, slower-growing states have fewer seats in reallocation. Even in an <strong>848-seat expansion</strong> where no state drops below its current seat count, adding new seats mainly to faster-growing states reduces other states&apos; percentage of the total vote (for example, 39/543 = 7.2% vs 49/848 = 5.8%).
                 </p>
               </div>
 
               <div className="rounded-lg border border-[var(--border)] bg-[var(--bg-subtle)] p-2.5">
-                <div className="font-bold text-[var(--text)]">2. Both Perspectives in the Debate</div>
+                <div className="font-bold text-[var(--text)]">2. Two Constitutional Principles</div>
                 <p className="mt-1 leading-relaxed text-[var(--text-muted)]">
-                  <strong>Slower-growing states</strong> argue they met national family-planning goals early (TFR ~1.6) and shouldn&apos;t lose federal influence over taxes and laws. <strong>Faster-growing states</strong> point out that 1 MP in UP or Bihar serves <strong>~30–33 lakh people</strong> vs <strong>~18–20 lakh</strong> in Kerala/TN—so adjusting seats restores <em>one citizen, one vote</em> equality.
+                  Advocates of preserving existing regional shares highlight that slower-growing states reached low fertility earlier (TFR ~1.6) and value stable federal influence. Advocates of reapportionment highlight Article 81&apos;s equal-weight principle: one MP currently serves ~30–33 lakh residents in UP or Bihar vs ~18–20 lakh in Kerala or Tamil Nadu.
                 </p>
               </div>
 
               <div className="rounded-lg border border-[var(--border)] bg-[var(--bg-subtle)] p-2.5">
-                <div className="font-bold text-[var(--text)]">3. How to Read the State Cards Below</div>
+                <div className="font-bold text-[var(--text)]">3. Reading the State Cards</div>
                 <p className="mt-1 leading-relaxed text-[var(--text-muted)]">
-                  <strong>Fixed 543:</strong> raw MPs lost/gained if total stays capped.{' '}
-                  <strong>848 %:</strong> each state&apos;s % share of Parliament even when seats are protected.{' '}
-                  <strong>Top badge:</strong> relative change in voting weight (<em>note: the +50% 132nd Bill freezes every state&apos;s % share at 0% change until 2051</em>).
+                  <strong>If 543 fixed:</strong> projected MP change under a capped house.{' '}
+                  <strong>Share at 848:</strong> each state&apos;s % of Lok Sabha votes under the Carnegie 848-seat floor model.{' '}
+                  (<em>Under the uniform +50% 132nd Bill model, each state&apos;s % share remains unchanged until 2051.</em>)
                 </p>
               </div>
             </div>
@@ -504,7 +504,7 @@ export const HistoricalCompare: React.FC<HistoricalCompareProps> = ({
               {t.citizensPerMp} (2026 Est. / Current 543 Seats)
             </h3>
             <p className="mt-0.5 text-xs text-[var(--text-muted)]">
-              Why North India feels under-represented &amp; South India fears seat cuts
+              Comparing citizens represented per Lok Sabha MP across states under the 1971-frozen 543-seat allocation
             </p>
 
             <div className="mt-3 grid grid-cols-1 gap-x-6 gap-y-2 lg:grid-cols-2">

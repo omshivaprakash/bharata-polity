@@ -25,7 +25,7 @@ India's Constitution makes two promises that pull against each other:
 * **Equal weight per voter:** Article 81(2)(a) says every MP should represent roughly the same number of citizens across every state.
 * **Updating seats after each census:** Article 82 expects Parliament to readjust seats every ten years.
 
-That arrangement held until the 1970s. Once southern and western states brought family sizes down toward replacement fertility (`1.6–1.8` children per woman) ahead of northern and central states (`2.4+` longer), strict census updates would have rewarded slower family-planning progress with more MPs and penalized states that controlled population growth early.
+That arrangement held until the 1970s. Once southern and western states brought family sizes down toward replacement fertility (`1.6–1.8` children per woman) ahead of northern and central states (`2.4+` longer), strict census updates would have shifted parliamentary seats away from states whose growth slowed early toward faster-growing states.
 
 During the Emergency in **1976**, Parliament passed the [42nd Constitutional Amendment](https://www.eci.gov.in/) to freeze inter-state seat totals at the **1971 Census**. Fifty years later, that freeze leaves a wide representation gap: by 2026 population estimates, one Lok Sabha MP in Kerala or Tamil Nadu speaks for about **18–20 lakh residents**, while one MP in Uttar Pradesh, Bihar, or Rajasthan speaks for **30–33 lakh+ residents**.
 
@@ -76,11 +76,11 @@ A frequent worry is that national delimitation will cut MLAs in southern or east
 
 ---
 
-## 5. Who Loses Power & How Parties Actually Voted (1976–2026)
+## 5. Seat Shifts, Percentage Share & Recorded Party Votes (1976–2026)
 
-"Losing power" means two different things depending on the rules used:
-* **Losing raw seats (`Fixed 543`):** Slower-growing states lose physical MPs when the total stays capped at `543`.
-* **Losing voting share (`Expanded 848`):** Even if existing seats are protected, states with little or no additional seats see their percentage share of Parliament fall by `15%–22%`.
+"Reduced parliamentary influence" can occur in two distinct mathematical ways depending on the rules used:
+* **Lower raw seat counts (`Fixed 543`):** Slower-growing states see direct MP reductions when total seats stay capped at `543`.
+* **Lower percentage vote share (`Expanded 848`):** Even when existing seat counts are protected by adding seats elsewhere, states receiving fewer added seats see their percentage of Parliament fall by `15%–22%`.
 
 ### Five Major Parliamentary Votes Disclosed in the App
 1. **42nd Amendment Act (Nov 1976):** Passed Lok Sabha `366–4` during the Emergency; froze seats at 1971 levels until 2000. Backed by INC and CPI; opposed by 4 dissenting MPs while most opposition leaders were imprisoned or absent.

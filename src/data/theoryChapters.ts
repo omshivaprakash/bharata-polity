@@ -37,12 +37,12 @@ export const THEORY_CHAPTERS: TheoryChapter[] = [
     targetLabel: 'Open State Comparator',
     paragraphs: [
       'How do you divide seats in Parliament when one half of the country slows its population growth decades before the other? India’s Constitution makes two promises that pull in opposite directions: Article 81(2)(a) asks for roughly equal voters behind every MP, while Article 82 expects seats to be updated after every ten-year census.',
-      'That worked smoothly until the 1970s. Once southern and coastal states brought fertility down toward replacement levels (1.6–1.8 children per woman) far ahead of northern and central states (2.4+ for much longer), regular census updates would have rewarded slower family-planning progress with extra MPs and penalized states that controlled population early.',
+      'That worked straightforwardly until the 1970s. Once southern and coastal states lowered fertility rates toward replacement levels (1.6–1.8 children per woman) earlier than northern and central states (2.4+ for longer), regular census updates would have shifted parliamentary seats away from states whose growth slowed early toward faster-growing states.',
       'In 1976, the 42nd Constitutional Amendment suspended inter-state seat changes and locked Lok Sabha allocations to the 1971 Census. Fifty years later, one MP in Kerala or Tamil Nadu speaks for about 18–20 lakh residents, whereas one MP in Bihar, Uttar Pradesh, or Rajasthan speaks for 30–33 lakh or more.',
     ],
     keyTakeaways: [
       'Article 81(2)(a) seeks equal voter weight; Article 82 mandates census-based readjustment.',
-      'The 1976 freeze avoided punishing early population stabilization, at the cost of growing per-MP inequality.',
+      'The 1976 freeze preserved existing inter-state seat shares, while allowing per-MP population differences to widen over time.',
       'Use the State Comparator to weigh each state’s voter count against its GSDP and GST contribution.',
     ],
     officialSources: [
@@ -123,14 +123,14 @@ export const THEORY_CHAPTERS: TheoryChapter[] = [
   {
     id: 'losers-and-votes',
     number: '05',
-    title: 'Vote Share Shifts, Both Viewpoints & Party Votes (1976–2026)',
-    subtitle: 'Why reduced seat share feels like lost influence to low-fertility states, while equal-weight advocates seek one-citizen-one-vote parity',
+    title: 'Parliamentary Seat Shifts, Competing Viewpoints & Party Votes (1976–2026)',
+    subtitle: 'Raw seat counts, percentage vote-share changes, and recorded parliamentary votes across constitutional bills',
     articles: '42nd, 84th, 106th, 131st & 132nd Bills',
     targetTab: 'history',
     targetLabel: 'View Voting History',
     paragraphs: [
-      'Why do people say certain states "lose power" after delimitation? In Parliament, bills, budgets, and confidence motions are decided by majority vote. If Parliament stays fixed at 543 seats, slower-growing states lose physical MPs directly (-8 in Tamil Nadu, -6 in Andhra Pradesh). Even if Parliament expands to 848 seats so no state loses an existing seat, adding ~200 extra MPs mostly to high-growth northern states reduces a southern state\'s percentage slice of every floor vote by 15%–22%—meaning less coalition bargaining leverage on federal taxes and national legislation.',
-      'At the same time, supporters of population-based reapportionment frame the issue around equal citizenship: under the 1971 freeze, one Lok Sabha MP in Uttar Pradesh or Bihar represents roughly 30–33 lakh residents compared to 18–20 lakh in Kerala or Tamil Nadu. From that perspective, updating seat counts corrects decades of growing per-voter disparity rather than penalizing anyone.',
+      'Evaluating delimitation scenarios requires looking at two distinct metrics side by side: raw seats gained or reduced if Lok Sabha stays capped at 543, and percentage vote-share shifts if Parliament expands to 848 seats with existing counts protected. Under an 848-seat floor model, slower-growing states keep every seat yet still experience a 15%–22% relative reduction in overall floor-vote percentage.',
+      'Across India’s federal debate, both perspectives rest on recognized democratic arguments. Slower-growing states note that early demographic stabilization should not dilute their voice over federal taxes and national laws; meanwhile, faster-growing states point out that one MP in Uttar Pradesh or Bihar serves roughly 30–33 lakh residents compared to 18–20 lakh in Kerala or Tamil Nadu, creating unequal per-voter weight under Article 81.',
       'Parliament’s voting record shows shifting coalitions across five decades. In November 1976, the 42nd Amendment passed 366–4 (INC and CPI supporting during the Emergency). In 2001–03, the 84th and 87th Amendments passed with broad multi-party agreement across NDA, INC, and the Left. In September 2023, the 106th Women’s Reservation Act passed Lok Sabha 454–2 (only AIMIM opposed, asking for OBC and Muslim sub-quotas).',
       'In April 2026, the Constitution (131st Amendment) Bill proposing 2011-census reapportionment was defeated in Lok Sabha 298–230 (short of the 352 special majority required). On December 1, 2026, the revised 132nd Amendment Bill (+50% uniform expansion across every unit + 2051 freeze) cleared Lok Sabha 363–166 (1 abstention), with DMK (22 MPs) and NCP(SP) (7 MPs) voting in favor alongside NDA while INC, SP, RJD, Left, BRS, BJD, and allies opposed.',
     ],
@@ -155,7 +155,7 @@ export const THEORY_CHAPTERS: TheoryChapter[] = [
     paragraphs: [
       'Every five years, the Finance Commission recommends how central tax revenue is shared. Both the 15th (2021–26) and 16th (2026–31) Finance Commissions fixed vertical devolution at 41% of the Divisible Pool (down 1% from 14th FC’s 42% solely to fund Jammu & Kashmir and Ladakh as Union Territories).',
       'Between the 15th and 16th Commissions, the horizontal criteria that split that pool among states shifted meaningfully: Income Distance moved from 45.0% to 42.5%, Area dropped from 15.0% to 10.0%, 2011 Population increased from 15.0% to 17.5%, Demographic Performance moved 12.5% to 10.0%, Tax Effort went 2.5% to 0.0%, and a new 10.0% weight for GDP Contribution was introduced.',
-      'Cesses and surcharges sit outside that shared pool. Because the Union collects roughly 16% of gross taxes through cesses and surcharges (Articles 270–271) and retains ~6% for UT expenses and collection costs, states effectively receive around ₹32 out of every ₹100 in Gross Tax Revenue via devolution—while industrialized states (Maharashtra ~₹0.12, Karnataka ~₹0.15, Haryana ~₹0.18, Tamil Nadu ~₹0.29, Gujarat ~₹0.31 returned per ₹1 contributed) subsidize equalizing transfers to poorer, populous states.',
+      'Cesses and surcharges sit outside that shared pool. Because the Union collects roughly 16% of gross taxes through cesses and surcharges (Articles 270–271) and retains ~6% for UT expenses and collection costs, states effectively receive around ₹32 out of every ₹100 in Gross Tax Revenue via devolution—while industrialized states (Maharashtra ~₹0.12, Karnataka ~₹0.15, Haryana ~₹0.18, Tamil Nadu ~₹0.29, Gujarat ~₹0.31 returned per ₹1 contributed) generate larger net central tax receipts that horizontal Finance Commission criteria allocate toward lower-per-capita-income and more populous states.',
     ],
     keyTakeaways: [
       'Cesses and surcharges keep ~16% of gross Union taxes outside the divisible pool.',
