@@ -101,7 +101,7 @@ export const HistoricalCompare: React.FC<HistoricalCompareProps> = ({
         <ScrollStripWithArrows dir={getLanguageMeta(lang).dir} ariaLabel="Timeline and shift views" className="w-full min-w-0 lg:w-auto lg:flex-1">
           {(
             [
-              ['verdict', '1. Power Gain / Loss Verdict'],
+              ['verdict', '1. Vote Share Shifts (Why Power Changes)'],
               ['votes', '2. Party Votes (1976–2026)'],
               ['timeline', '3. 1952–2026 Timeline & Shifts'],
               ['fairness', '4. Voters per MP Disparity'],
@@ -128,8 +128,8 @@ export const HistoricalCompare: React.FC<HistoricalCompareProps> = ({
           <div className="flex flex-wrap gap-1 text-xs">
             {(
               [
-                ['losers', 'Losing Power'],
-                ['gainers', 'Gaining Power'],
+                ['losers', 'Smaller Share %'],
+                ['gainers', 'Larger Share %'],
                 ['all', 'All States'],
               ] as const
             ).map(([id, label]) => (
@@ -157,11 +157,36 @@ export const HistoricalCompare: React.FC<HistoricalCompareProps> = ({
             <div className="flex flex-wrap items-start justify-between gap-2">
               <div>
                 <h2 className="text-base font-bold text-[var(--text)] sm:text-lg">
-                  Which States Lose or Gain Power After Delimitation?
+                  Why Do We Say States &ldquo;Lose&rdquo; or &ldquo;Gain&rdquo; Power After Delimitation?
                 </h2>
                 <p className="mt-0.5 text-xs text-[var(--text-muted)]">
-                  There are two ways a state loses power: <strong>(1) Losing raw seats</strong> if total seats stay at 543, OR{' '}
-                  <strong>(2) Losing % share of Parliament</strong> even if seats expand to 848 with no raw seat cuts.
+                  Parliament passes laws and budgets by majority vote. When total seats are recalculated after a census, two things can happen to a state&apos;s voting weight:
+                </p>
+              </div>
+            </div>
+
+            {/* Citizen-Friendly 3-Card Concept Guide */}
+            <div className="mt-2.5 grid grid-cols-1 gap-2 lg:grid-cols-3 text-xs">
+              <div className="rounded-lg border border-[var(--border)] bg-[var(--bg-subtle)] p-2.5">
+                <div className="font-bold text-[var(--text)]">1. Fewer Seats OR Smaller % Slice</div>
+                <p className="mt-1 leading-relaxed text-[var(--text-muted)]">
+                  Think of Parliament as a room of <strong>100 voters</strong>. If total seats stay <strong>543</strong>, slower-growing states lose MPs directly. Even if seats expand to <strong>848</strong> so nobody loses an existing seat, adding ~200 more new seats elsewhere makes your state&apos;s <strong>% share of the final vote shrink</strong> (e.g., Tamil Nadu goes 7.2% → 5.8%, a <strong>-19%</strong> relative drop in voting weight).
+                </p>
+              </div>
+
+              <div className="rounded-lg border border-[var(--border)] bg-[var(--bg-subtle)] p-2.5">
+                <div className="font-bold text-[var(--text)]">2. Both Perspectives in the Debate</div>
+                <p className="mt-1 leading-relaxed text-[var(--text-muted)]">
+                  <strong>Slower-growing states</strong> argue they met national family-planning goals early (TFR ~1.6) and shouldn&apos;t lose federal influence over taxes and laws. <strong>Faster-growing states</strong> point out that 1 MP in UP or Bihar serves <strong>~30–33 lakh people</strong> vs <strong>~18–20 lakh</strong> in Kerala/TN—so adjusting seats restores <em>one citizen, one vote</em> equality.
+                </p>
+              </div>
+
+              <div className="rounded-lg border border-[var(--border)] bg-[var(--bg-subtle)] p-2.5">
+                <div className="font-bold text-[var(--text)]">3. How to Read the State Cards Below</div>
+                <p className="mt-1 leading-relaxed text-[var(--text-muted)]">
+                  <strong>Fixed 543:</strong> raw MPs lost/gained if total stays capped.{' '}
+                  <strong>848 %:</strong> each state&apos;s % share of Parliament even when seats are protected.{' '}
+                  <strong>Top badge:</strong> relative change in voting weight (<em>note: the +50% 132nd Bill freezes every state&apos;s % share at 0% change until 2051</em>).
                 </p>
               </div>
             </div>
@@ -217,12 +242,12 @@ export const HistoricalCompare: React.FC<HistoricalCompareProps> = ({
                             : 'var(--bg-muted)',
                         }}
                       >
-                        {r.relPowerPct > 0 ? `+${r.relPowerPct.toFixed(1)}%` : `${r.relPowerPct.toFixed(1)}%`}
+                        Share {r.relPowerPct > 0 ? `+${r.relPowerPct.toFixed(1)}%` : `${r.relPowerPct.toFixed(1)}%`}
                       </span>
                     </div>
                     <div className="mt-1.5 grid grid-cols-3 gap-1 text-[10px] tabular-nums text-[var(--text-muted)]">
                       <div>
-                        <div>543</div>
+                        <div>If 543 fixed</div>
                         <div
                           className="font-mono font-bold"
                           style={{
@@ -238,13 +263,13 @@ export const HistoricalCompare: React.FC<HistoricalCompareProps> = ({
                         </div>
                       </div>
                       <div>
-                        <div>848 %</div>
+                        <div>Share at 848</div>
                         <div className="font-mono font-bold text-[var(--text)]">
                           {r.shareCurrent.toFixed(1)}→{r.share848.toFixed(1)}%
                         </div>
                       </div>
                       <div>
-                        <div>RS</div>
+                        <div>Rajya Sabha</div>
                         <div
                           className="font-mono font-bold"
                           style={{

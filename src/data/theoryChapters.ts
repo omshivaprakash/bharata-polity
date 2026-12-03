@@ -123,13 +123,14 @@ export const THEORY_CHAPTERS: TheoryChapter[] = [
   {
     id: 'losers-and-votes',
     number: '05',
-    title: 'Who Loses Power & How Parties Actually Voted (1976–2026)',
-    subtitle: 'Checking both raw seat cuts and percentage dilution alongside Parliament’s recorded division tallies',
+    title: 'Vote Share Shifts, Both Viewpoints & Party Votes (1976–2026)',
+    subtitle: 'Why reduced seat share feels like lost influence to low-fertility states, while equal-weight advocates seek one-citizen-one-vote parity',
     articles: '42nd, 84th, 106th, 131st & 132nd Bills',
     targetTab: 'history',
     targetLabel: 'View Voting History',
     paragraphs: [
-      'To see whether a state loses power after delimitation, check two numbers side by side: raw seats gained or lost if Parliament stays fixed at 543, and percentage share dilution if Parliament grows to 848 with current seats protected. Under an 848-seat expansion, slower-growing states keep every seat yet still lose 15%–22% of their relative voting weight.',
+      'Why do people say certain states "lose power" after delimitation? In Parliament, bills, budgets, and confidence motions are decided by majority vote. If Parliament stays fixed at 543 seats, slower-growing states lose physical MPs directly (-8 in Tamil Nadu, -6 in Andhra Pradesh). Even if Parliament expands to 848 seats so no state loses an existing seat, adding ~200 extra MPs mostly to high-growth northern states reduces a southern state\'s percentage slice of every floor vote by 15%–22%—meaning less coalition bargaining leverage on federal taxes and national legislation.',
+      'At the same time, supporters of population-based reapportionment frame the issue around equal citizenship: under the 1971 freeze, one Lok Sabha MP in Uttar Pradesh or Bihar represents roughly 30–33 lakh residents compared to 18–20 lakh in Kerala or Tamil Nadu. From that perspective, updating seat counts corrects decades of growing per-voter disparity rather than penalizing anyone.',
       'Parliament’s voting record shows shifting coalitions across five decades. In November 1976, the 42nd Amendment passed 366–4 (INC and CPI supporting during the Emergency). In 2001–03, the 84th and 87th Amendments passed with broad multi-party agreement across NDA, INC, and the Left. In September 2023, the 106th Women’s Reservation Act passed Lok Sabha 454–2 (only AIMIM opposed, asking for OBC and Muslim sub-quotas).',
       'In April 2026, the Constitution (131st Amendment) Bill proposing 2011-census reapportionment was defeated in Lok Sabha 298–230 (short of the 352 special majority required). On December 1, 2026, the revised 132nd Amendment Bill (+50% uniform expansion across every unit + 2051 freeze) cleared Lok Sabha 363–166 (1 abstention), with DMK (22 MPs) and NCP(SP) (7 MPs) voting in favor alongside NDA while INC, SP, RJD, Left, BRS, BJD, and allies opposed.',
     ],
