@@ -1,230 +1,311 @@
 {
-  "updatedAt": "2026-12-03T12:47:07.124Z",
+  "updatedAt": "2026-12-03T14:03:41.312Z",
   "sourceCount": 4,
   "items": [
+    {
+      "id": "9f0817e4c9008d38",
+      "title": "HM Amit Shah defends Women’s Reservation, Delimitation Bills in Rajya Sabha, targets Opposition",
+      "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPVEpmcTBsWWMxRmtxTzJEN3l4aEJYY0ljRmxIUUtmaXRGZXpLN0VYUEh3aHdkNHE3ZTZhVVpqcEI4ZEJWUUxFQklzZHk5a3FJRlh0V0poUlBFUk1jTkdfTG5GOXh2WENIbktrdWFOZTNmMlFXaFdEVWVvOHlheU9vYTFCNk43QXVKTU1UbmFVOEdTQl9PUGp1dU9TY2MwSVpWNV9VdHpqN0R4ZWtYemRsenNxVDBLZF82Z1E?oc=5",
+      "source": "DD News",
+      "sourceDomain": "ddnews.gov.in",
+      "topic": "Parliament & Women Quota",
+      "publishedAt": "2026-12-03T13:53:14.000Z",
+      "articleUrl": "https://ddnews.gov.in/en/hm-amit-shah-defends-womens-reservation-delimitation-bills-in-rajya-sabha-targets-opposition/"
+    },
+    {
+      "id": "af216474456f978b",
+      "title": "The next chapter of Indian democracy will be written by women",
+      "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxQVUk2Vl9FZEhMQ2NEc25CYm1tVmNUV2ZnYjYwSVVDeVpvVUg1ZzNscUJfU1hvYWVwUElHYkJQeHJBYmdrckc0NFZxaUtVWllESHczUnVjYTgybXlDMXRtZExURWVQS1ZjUnl2MGVGWjRXMWs5MEtYaXZlX01faUhfUWJCZEFMd3NQelJaYjJ1MWNmVEtHQWNUSUpYZ1M5MmNJQ3JKWHItY0FGaHJ3UlNZcHlxR0FtS0QxRmpmRlJCVDNOWmtSWmfSAcwBQVVfeXFMUGlQWHc5eWFOQkxrSWJMb2sya2V6QTJxMEItV182eWlwc3FlLUV2OGJlWmtqYjNXMUo1Z1Rid0hwTEZtRDhiY2kzeU1vRXRLY0dKNVcyZXdJRF8xZDBCU1FpSVFXWUlIM3lDeDF1cmFmazdnR0pwQjlOS0hGSnBrZkZoYUdsYWtkR3BINTBWb1piSGoyRlBDdS00cWE0dlU0MTE4Qy1jQzdsZlUzZmdtMVNJVC1rYXlzX3BwMDdBX1BjRnhKc2Rhd2hMMTRw?oc=5",
+      "source": "The Indian Express",
+      "sourceDomain": "indianexpress.com",
+      "topic": "Parliament & Women Quota",
+      "publishedAt": "2026-12-03T13:52:09.000Z",
+      "articleUrl": "https://indianexpress.com/article/opinion/columns/next-chapter-indian-democracy-will-be-written-by-women-delimitation-10990330/",
+      "thumbnail": "https://images.indianexpress.com/2026/12/PTI09_22_2023_000106B_20261203134100.jpg"
+    },
+    {
+      "id": "11221f8c93411a32",
+      "title": "Kamal Haasan calls passage of Women's Reservation, Delimitation Bills \"historic\", says \"happy to be part of it\"",
+      "url": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxOQ25JSGJSRGpGVTdXTC1LZjFnWEdEeVpUbUxQX3pyZmFJY3ZWa21lVjNldWNEZG5MTVJyVjF6cVJORUotdmhnTVVSUFRTcFY0Um1pZzJPZFVnZzlsOEkyX3dnX05semI0UmJZWlRTTXdnRDRKMmtTWXp0OEk1TnE2dnhhZTRHeDBnM0hRbnFvOXlGMTFiQkxxSWpPYXRndEQwa1gyY2tYc3BacDlMbjJNdTBfdENkeW1mcTZ1MUVMdWZMQ3NXcTFEenM2T253ZTdGejJnbjQtWGJLTWx6NHB4SGRJdw?oc=5",
+      "source": "Big News Network.com",
+      "sourceDomain": "bignewsnetwork.com",
+      "topic": "Parliament & Women Quota",
+      "publishedAt": "2026-12-03T13:51:00.000Z",
+      "articleUrl": "https://www.bignewsnetwork.com/news/279481775/kamal-haasan-calls-passage-of-women-reservation-delimitation-bills-historic-says-happy-to-be-part-of-it"
+    },
+    {
+      "id": "222a2d142733aeb6",
+      "title": "In delimitation debate, women’s reservation is a smokescreen",
+      "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNc0xZa1Zhd2c3TlpKZHBrZUZjZWw5bC1qcFFMZkRtUzlUZGQ5dUo3dVBpNzVFRkwxZUpILXYyVF9JV3hPYl9veDdiVGdPR1ZTdUgzU0VvX3NRTkZKZUxTT2FJSUlkSnhCUDV3SEpRbjBwY0cxSVdZYjl1MWszU20wbjgwWFBaYU1tZVZ0UUFsNGhrSS0zMXNrQ2lEbjZrS29oWnh5ZUg5UTB6RTdfR0lfYXRhbC16ZkRJ0gG_AUFVX3lxTE9fN2ZNbV9WVXVpMjBpcnNMX0duTUdmR2U3eHRMVENBdXlaWWVZdGFBVDBKWE9LMGFRd29RaGU2QjY3S21LYnFUVF9PWjBTUUp0ZzZ3aV9qc2NDNHpNcVBTbm41UVpFMEI0YTVCWXpXVXBJNHRUSmp0NEZiRmotNEY4TFdfbmN2UWl5T2RhZ2VkcndPTXhZWUZFV2xqME1nZlBDTkU2cTJTQl9OTGdEaFkyaFRvdlh4ZGRNMVREN0NJ?oc=5",
+      "source": "The Indian Express",
+      "sourceDomain": "indianexpress.com",
+      "topic": "Parliament & Women Quota",
+      "publishedAt": "2026-12-03T13:42:10.000Z",
+      "articleUrl": "https://indianexpress.com/article/opinion/columns/in-delimitation-debate-womens-reservation-is-a-smokescree-10990255/",
+      "thumbnail": "https://images.indianexpress.com/2026/12/parliament-1.jpg"
+    },
+    {
+      "id": "6b6ae7dc9de1ba16",
+      "title": "Delimitation and Rajya Sabha’s Federal Relevance",
+      "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxQM2VLTVpoSU0tVDdna3BPcVh0T210SnEzLVBlVDdUQzV4TUMyM3hOLS04cnRPS0RGbmhSdjR3TWNjajB3SFpoaEJpbVF5eFlZc1BrNUozek0wd2h6SGU0V0ZEUUdNMzMzVmJqR0oxMDF0VDBkSXpoQXd1NlFQc0h2UTBiVVEwM0FkQy1malZnNW03VDRMUnBGaDdSX0FkbHUybjNRcTB4UmRGdUNm?oc=5",
+      "source": "Drishti IAS",
+      "sourceDomain": "drishtiias.com",
+      "topic": "Delimitation & Census",
+      "publishedAt": "2026-12-03T13:40:08.000Z",
+      "articleUrl": "https://www.drishtiias.com/daily-updates/daily-news-analysis/delimitation-and-rajya-sabhas-federal-relevance",
+      "thumbnail": "https://www.drishtiias.com/drishti/img/drishti-dual-logo.jpg"
+    },
+    {
+      "id": "00ab6512e9d13396",
+      "title": "Delimitation Bill passed in Parliament: Why new seats and women’s reservation will still take time",
+      "url": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxPbExseEhyUWFqNVZLaTFOc3FncTQ4UVZyMkFKUzZIM2tsX1hWUWRqSDh5RUFUdGxQakc1aXFZckVKQkREbHl4SkpIbFIwYU85eWszS21SeVBEekZDRU84RDU5RG8tWF9HNHRxSVZ1em5fN3BOa3l1bUlYRXljTnBZXzJENkZod2tUODJhbGhDM0pIR3Y0bU15dm9VV3pUN3ozSzl6S2tuLXgyN2RGNWVzQ2cxNWVjVHpMeWQzSF9TOXJvbURHMEJQWXBja3FmWkdCYmsyN0RwNU1UMlg5OTN2etIB5gFBVV95cUxNTlQ1Zms5czZpZHNNX2RpUm82d3lTVVN2c1UzcGNoWHo3eHMyeDlnMHRfX2p2YjhpbVN6T0FyQ1BOLWZnVERMbWlkSnBuUDZZOHotRGh5eXUtSXdrcmhiME91OXYwZmFkdmZyTWRtZXRSWG5vZk5fVmJTUmtmcUU2WEJVOC0yeXhTRm8tQ1g5LWVBQXNoODdEQVlQVWxJSWNuOE1DT1BaNnQtLUVManZvbk56bnJrYmhDdEg2SDdwcFdvNkoweExQQ3Zsckk3aGhNSHY0dTFRUlFFeWphd3BhQWFnSTlyZw?oc=5",
+      "source": "Firstpost",
+      "sourceDomain": "firstpost.com",
+      "topic": "Parliament & Women Quota",
+      "publishedAt": "2026-12-03T13:35:29.000Z",
+      "articleUrl": "https://www.firstpost.com/explainers/delimitation-bill-passed-in-parliament-why-new-seats-and-womens-reservation-will-still-take-time-14064379.html",
+      "thumbnail": "https://images.firstpost.com/uploads/2026/12/delimitation-2026-12-6b520efbd4a8dbf58ac8a3c562ebb43b-1200x675.jpg?im=FitAndFill,width=1200,height=675"
+    },
+    {
+      "id": "8714630d95b47942",
+      "title": "Passage of delimitation-linked Bills for women’s reservation marks historic occasion, says PM Modi",
+      "url": "https://news.google.com/rss/articles/CBMi8wFBVV95cUxPVjRsaXJMUVJoazBCS3VRMmhXb0J2RzE1TGVvLUNrc1VPc0hsaWltN1JPWlJhNUJTbmNkNlZvQThIYTRQajRxY0UxakxBelhadnlRUFpoNGpINE8xT184aV9VX3I0NFBWeTZ0c3d6aEdMbDAtNk90QkNadURRaU1GUHJFY0hNRE5LZFRUVWhobGhPNXFCZm16cnQyVU04Si1HMHZQdlZFUzg5SHcyQjRuM250cHhrRmZyRHM4NmJGblVaRUpmSmtpSGZzN3NDYnp3Nmg2eDlieVJkOUFwWFVhMnpFckxVeXNzenhkV2trZHduekHSAfMBQVVfeXFMT1Y0bGlyTFFSaGswQkt1UTJoV29CdkcxNUxlby1Da3NVT3NIbGlpbTdST1pSYTVCU25jZDZWb0E4SGE0UGo0cWNFMWpMQXpYWnZ5UVBaaDRqSDRPMU9fOGlfVV9yNDRQVnk2dHN3emhHTGwwLTZPdEJDWnVEUWlNRlByRWNITUROS2RUVFVoaGxoTzVxQmZtenJ0MlVNOEotRzB2UHZWRVM4OUh3MkI0bjNudHB4a0ZmckRzODZiRm5VWkVKZkpraUhmczdzQ2J6dzZoNng5YnlSZDlBcFhVYTJ6RXJMVXlzc3p4ZFdra2R3bnpB?oc=5",
+      "source": "The Tribune",
+      "sourceDomain": "tribuneindia.com",
+      "topic": "Parliament & Women Quota",
+      "publishedAt": "2026-12-03T13:20:59.000Z",
+      "articleUrl": "https://www.tribuneindia.com/news/india/passage-of-delimitation-linked-bills-for-womens-reservation-marks-historic-occasion-says-pm-modi/amp/?utm=relatedarticles",
+      "thumbnail": "https://www.tribuneindia.com/sortd-service/imaginary/v22-01/jpg/large/high?url=dGhldHJpYnVuZS1zb3J0ZC1wcm8tcHJvZC1zb3J0ZC9tZWRpYTViMjZiNzMwLWVmMWQtMTFmMS1iZjQ2LThmMTIyOWM0OWE3YS5qcGc="
+    },
+    {
+      "id": "f2deb99d807e127b",
+      "title": "Union Ministers and Chief Ministers welcome passage of Women’s Reservation and Delimitation Bills",
+      "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxOQXVCNEJSMEhtQTBjaGhHWGd4TmNsWl9TWm1NQm5lRXBjSkhjOGkzMXNnZ3NTTHlhZVB4QUczWVJtaTY2R2Nwa2lvbU5Id0ZSNHhCdXhaNGVDZ2lOZFdYMmQwSDVUdkNoR0JCU1haNDJkY3Z2eURzazZaMXJZR3Joazhmc1R5OFYxWGE2VVRHdC1lUmlNNy1pQWxiRzZWTmVBRG12WmZHZkExeWJ3OGRteVpWM3U5bHd4RlE?oc=5",
+      "source": "News On AIR",
+      "sourceDomain": "newsonair.gov.in",
+      "topic": "Parliament & Women Quota",
+      "publishedAt": "2026-12-03T13:19:20.000Z",
+      "articleUrl": "https://newsonair.gov.in/maharashtra-cm-devendra-fadnavis-congratulates-pm-modi-on-passage-of-womens-reservation-bill/"
+    },
+    {
+      "id": "b02da48f71a427da",
+      "title": "Rajya Sabha passes Women’s Reservation and Delimitation Bills",
+      "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxNYVZ0ZllCU25EUlZCdFZCRUFFM3dIeVh2UHBFVmxoSjZvQWlmYmR4b1dCZ21yMkVSNDdqZG1HYzJObERpcFJZR2FKaVJfV3B5TVpmcW4tM0F4MWE5VnhhbEZrdTg3QnVzVVVab0xWdjhDZzlxQUMyR1VSTVVqX1Z6dVYtZWVnMnl4UERmZmdwSzdOS1lOZ2hpMw?oc=5",
+      "source": "The News Mill",
+      "sourceDomain": "thenewsmill.com",
+      "topic": "Parliament & Women Quota",
+      "publishedAt": "2026-12-03T13:12:34.000Z",
+      "articleUrl": "https://thenewsmill.com/2026/12/rajya-sabha-passes-womens-reservation-and-delimitation-bills/",
+      "thumbnail": "https://thenewsmill.com/tnm-og/628622.jpg"
+    },
+    {
+      "id": "d000451423e6e0f7",
+      "title": "A united Opposition now in disarray: INDIA bloc faces its biggest crisis after delimitation vote",
+      "url": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxPZExPTVNxXzFqUUpWekc1eFNESm16YmF4SWVEbElNRzZWZnBaaGpFUWo1cDc2bmUteXVub3NfVE9PMzdoWHZlMW9NNmdydnBIVVdYQkMyY2tRWkJmMHRSVUhUVDI0SzJ3X1hyXzR4eFJGeXh0ak93bTJUOVA2TmV0NV9OdloyMTRaWlZucTlZVVBoemE1eWpHU0lRWm5Id2NFeDVhNFBhUVJIbWs3Nm5URE92LWpEUWJfeGtZSlowY055VWhSS09fdDZzWHNpY01jUGJ4N0lmLXEtdXREalVV0gHsAUFVX3lxTE9iREN3c2dlYWdGVkVteTRQSDZoT1NjOWd6WElhemNmQmNVbklSUnc4aE9XVGFTNkZIbWctRm1FeHJULXBkblozSGFicG9hNDFMZzZ5QnNwaWNDdnN5Z1F5VXdtTnBTU0lXNDJKRWhwbHdYSVd4TzJQWUdmYnBBZ09zSHY3dGphQjA0a2dJbS1pSVdKQXkwS0EzV1hUdnk4SDBuOUhDUmJLLXhwTGc3UVdIRVVQdXFuNkdtOWZJdTV3aFpyem1iZTFJS1UySjBsMUlSc0NKc1hYZFUxdGozT3BoQnhqZ0NUSGJnWVRU?oc=5",
+      "source": "The New Indian Express",
+      "sourceDomain": "newindianexpress.com",
+      "topic": "Delimitation & Census",
+      "publishedAt": "2026-12-03T13:03:51.000Z",
+      "articleUrl": "https://www.newindianexpress.com/india/2026/Dec/03/a-united-opposition-now-in-disarray-india-bloc-faces-its-biggest-crisis-after-delimitation-vote",
+      "thumbnail": "https://cf-images.assettype.com/newindianexpress%2F2026-12-03%2Fnkafnpwx%2F20261130016L.jpg?rect=156%2C0%2C1124%2C590&w=1200&ar=40%3A21&auto=format%2Ccompress&ogImage=true&mode=crop&enlarge=true&overlay=false&overlay_position=bottom&overlay_width=100"
+    },
+    {
+      "id": "ab0589fc6be9b622",
+      "title": "'Rahul Gandhi Not Allowed To Speak': Congress Boycotts Speaker's Tea Party",
+      "url": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxQVUFLQVJIY1dfcDUxRm5hWlNzS3lMdGhyUlJ4cElKUWN2THcwTmJkMmZuT29wQ2xXRWJLZFpDSW9YTEhPMk8zaUVEU2VHQnVEZzlrbk9zQmpaNGE1cmt5Skh4ZEtkS1pyUGlBWC1rRU4wRzZjUDlkU0FLTHQzcXowcmFQZVMtRHZKUGp0NkhkUnJyS2hBTjhTSTlfTldyS2prRE96ck5uamJxYzVENjZ3QzdsLUhSVXh0clNzXzF3LUhBY2U2VUJBTHpLNV9tdGNaRkdjNURaODg5cWhUNjFN0gHnAUFVX3lxTFBmTGc1Q29yYzhFM01LcHBqbkZydHJDWXJqSHQ4N21kUHNuaTFRWUZ3QUxEenM1eGRYUVF2VkROdHFmc0x5eTdkTERabU9hS1pHU3F4SElwVHN3RVVMYVRER25OQzc4WnVCamFBTUZnaS1qeGUwUDEzRHpERFpiVHZYcG5tbFJJRUZKOTFpT2ladUdwdFlrSl9ZS2ZuMVJnS01vOHpOMUliLU1OTk8wVDJMb09CZzZhV0RkbWVHaUdQLTRia09QS0hsRV9PWmpBVm5BZ2ZCNlBEcy1yU0hzZVNFbTcwZFk3UQ?oc=5",
+      "source": "NDTV",
+      "sourceDomain": "ndtv.com",
+      "topic": "Delimitation & Census",
+      "publishedAt": "2026-12-03T12:32:26.000Z",
+      "articleUrl": "https://www.ndtv.com/india-news/delimitation-lok-sabha-rajya-sabha-rahul-gandhi-not-allowed-to-speak-congress-boycotts-speakers-tea-party-12412809",
+      "thumbnail": "https://c.ndtvimg.com/2026-12/62wy1om9g_lok-sabha-tea-party-ndtv_625x300_03_December_26.jpeg"
+    },
     {
       "id": "21c02b7b2dd793d7",
       "title": "Delimitation Bill passed. The next steps before Lok Sabha gets bigger",
       "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxNVEI1NjJCNF9oQmF0Wlc4TkdoVHVFQnh1Rmo2SXUyU0VCUzlZb2kta2pJM0lrd1VoVEY1RUs1SHo2WG9rMWZTZ2gybFVNT294WHkwZFh0MVBCNUszMjZFblhiM2FoOWVGN0dmTXZWbFZnTFRFdFItbjZXRlJZRldud2JJb0RrTWdYc2dkMzBFdjdndGVuY1d4eG9HcE1BOFJGODV0amJ5Q0s3UGZDeWxZWjFDRWRrYUdYcFVzMGNlTFVFSzBkYzhUcmEwWWphaENpSkVlS1dn0gHbAUFVX3lxTE1FRXRmVlowMWJjRG9ndl80WGZIWENMSEY4VGd0anNDclNjS3VxNTRvdGVQNGdEX0RVSWtMMnZobDFZM0F3ZUpkdlBWZWdnN3A1cnRGTXBHX3ZrbXFhN2NRTXlyWUVoYWpObmFodkVPTWpkYXdhQ1VRU1d6cVBDbnJUbVA3SHhtREZpYzJfWjFiTm1ldjNzbmZEaTF6ckxSTTZWM1BVYVVsYkRoZm1ab0dkWmV0RWVHQVhDN2FIXzViMkhPODl5aWtUaW1UeUstb2V0QXBDc05sRXdfWQ?oc=5",
       "source": "India Today",
+      "sourceDomain": "indiatoday.in",
       "topic": "Delimitation & Census",
-      "publishedAt": "2026-12-03T12:30:30.000Z"
+      "publishedAt": "2026-12-03T12:30:30.000Z",
+      "articleUrl": "https://www.indiatoday.in/india/story/delimitation-bill-passed-parliament-what-next-women-reservation-lok-sabha-strength-3053102-2026-12-03",
+      "thumbnail": "https://akm-img-a-in.tosshub.com/indiatoday/images/story/202612/delimitation-bill-032007675-16x9_0.jpg?VersionId=Ji5AG9CdWtRQ_zz4wMHLp6kv0xRzCqc9"
     },
     {
       "id": "5b86046c265b8904",
       "title": "Parliament passes delimitation-linked women’s quota; day to remember, says PM",
       "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOUW9DNEdTcWNxQzBEZ0phNjJ2VnlTT21TVUdFa2tUYXl2S2FtVF9KVFg1X3FPaDdhbHprS3hBM0pZM3pVMTZtZHM2bDd3dVpIcGhMczY4ZjF5Q25SRnRCb2xuclFrVUhmRHlrV0U3UmV1am5na3dMejdOVXd3aGgwR2tqQnFodmd3eVBxQVZ0aVJzMVBqMFJqUU0wcjd5aURsejJmc215b0VUX0RU?oc=5",
       "source": "The Meghalayan Express",
+      "sourceDomain": "themeghalayanexpress.com",
       "topic": "Delimitation & Census",
-      "publishedAt": "2026-12-03T12:29:44.000Z"
+      "publishedAt": "2026-12-03T12:29:44.000Z",
+      "articleUrl": "https://themeghalayanexpress.com/parliament-passes-delimitation-linked-womens-quota-day-to-remember-says-pm/",
+      "thumbnail": "https://themeghalayanexpress.com/wp-content/uploads/2026/12/TME-Feature-Image-2026-12-03T175635.046.jpg"
     },
     {
       "id": "d77ad6a77dcda5f5",
       "title": "Delimitation Bill Clears Rajya Sabha as Parliament Backs 50% Increase in Seats",
       "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNS0RmWDdhRmFOalBad2o0ajVkZ1lCMkp4V0dSZ2g2M216OTc1SHI5VnlpdmVLazB4T0pnbEZvWTJtMktFeW9aLUFlSEpfM096MTFrV1JNSXJxUlJqd0IxR0pKYVBUVk9kWWlxQVg0dENGcm80RkpDcVNGV1hFWWQxUG1nMEtLamVoM2ZfaEFlaXYxY1BoM3duLU5HZ0J2UmIzUkIyYl9WOWMtNXZfMDRxTS1n?oc=5",
       "source": "G Plus News",
+      "sourceDomain": "guwahatiplus.com",
       "topic": "Delimitation & Census",
-      "publishedAt": "2026-12-03T12:23:57.000Z"
-    },
-    {
-      "id": "3bdb134dd7eb9a9f",
-      "title": "Rajya Sabha passes delimitation, women’s reservation Bills",
-      "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPRU5HZGR3anI0LVJxMXdTeElkdk1nUEFubTU2bXBKREVYV19oU3A3VWZYRS1TcDJYSEszemszOXhlNEZxaUNkMXo2MldVVXJvUmNIQ0RqSHBnNnpPZGxHeXA5Mks1akJIVHlBanpPbElud1l4NGJIMGtyYlNDTkVCbVhTNHpDVllaWEdEbXg2TGYwZTRjdmtMTUtKSzN6TFXSAawBQVVfeXFMUFl6SEpYeTYybzJpdGtzbnNTbWhFYTVNVS0wWVFkdTNrTGtDZzFqQmhQT3k3REVpVE5QbzhlaUlvX3k4aDVLM0o0dEpQVXI3VTc3UXRrU3ZUVFA3OV9YYy1KTWdMNDM5d2tqSnNIM3dVeW1BLWVlZGhFbWdTcEp4b0hPNnBDZ1E3RkJwRjhfWFdnNmU2dURITVpESDNQTER4YTRfMkh1cjFSdzlVWg?oc=5",
-      "source": "Fortune India",
-      "topic": "Parliament & Women Quota",
-      "publishedAt": "2026-12-03T12:22:53.000Z"
-    },
-    {
-      "id": "81df098d9e9c3f08",
-      "title": "NDA celebrates the passage of women's reservation and delimitation bills in Parliament - India Today",
-      "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxPR0JvSEYtM3pSd08xVzc5bmt5eGQtSGdVTDRsYXk1NDlMU2JQS1lNaVFueGxoOVc2aHpoczZKWW8xWElvSVRrVU1IUl8yM0djMzNhWlI1UUJ5SElnWHV2OUNqUnEyLTVEQXBXRXRMaExJUDBEUE9CSzc2UDVWUFAxV05LNG5TMExMYThsMzlKM0NXWFFQbHR3N1NVdkphSHNZUjV0ZXJseG9uMy1kTUNoRGM3c3U5U1l4dU8zeHpuVzFDTTBfUERzUWFGMFNYc01KSV9KU1pYWdIB1wFBVV95cUxPR0JvSEYtM3pSd08xVzc5bmt5eGQtSGdVTDRsYXk1NDlMU2JQS1lNaVFueGxoOVc2aHpoczZKWW8xWElvSVRrVU1IUl8yM0djMzNhWlI1UUJ5SElnWHV2OUNqUnEyLTVEQXBXRXRMaExJUDBEUE9CSzc2UDVWUFAxV05LNG5TMExMYThsMzlKM0NXWFFQbHR3N1NVdkphSHNZUjV0ZXJseG9uMy1kTUNoRGM3c3U5U1l4dU8zeHpuVzFDTTBfUERzUWFGMFNYc01KSV9KU1pYWQ?oc=5",
-      "source": "India Today",
-      "topic": "Parliament & Women Quota",
-      "publishedAt": "2026-12-03T12:17:58.000Z"
-    },
-    {
-      "id": "876809085796caec",
-      "title": "Parliament's Monsoon Session adjourned sine die after passage of Delimitation, Women's Reservation Bills",
-      "url": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxPckdHeDF0dTNXNGdobDEtUzJsMGRDdW5SVTJGMFIwakFReWZxWk5YUmtBNXB2UWM3TThXYmpNMTR0ZGJWdEdwM2hqTUZqT2RZbHZhNkljOGNCODIyR2hnblY1NzFJMzIycmtucFBQNjlGTUxPYW9Ub0NKVk1sRGpkSGhibWlVc1RtRk1DUVlkR3Vvbm1PNWgxNF95MnUxQWFfMDRnNkt0NWhPQ290Q2N6TTBUZFhYQ29fUVBVcTh0TWN1N1hMTjdMWFRDZFN6Yi1VRi03QjhhMjl2Y2RVLXc?oc=5",
-      "source": "Big News Network.com",
-      "topic": "Parliament & Women Quota",
-      "publishedAt": "2026-12-03T12:17:00.000Z"
-    },
-    {
-      "id": "8d8c45bfe0b3a37d",
-      "title": "\"Women will serve as architects of developed India\": BJP's Nitin Nabin hails passage of Women's Reservation, Delimitation Bills in RS",
-      "url": "https://news.google.com/rss/articles/CBMiuAJBVV95cUxOTjNqVnFmVTRVWjJGM1R1Tm1ZdTJ6QmZBSHFWMWpYNTVqYVROd3hHZU1rMnc1d0NUbHhrZmJpZTE4V2VUOGdaTGFQUzY5T3NPa3NYVDIzZVlscnBGRHZxZ3JoWk9heFVPV0VVQ19zOTExdEtoNnJNS2lGYVJtdDY4azhJNktKdFZZa2ppNTBUNUhHMkx5WUQ0cXhsT1pXSzZfYm9VaXJEdFlHc2JuaWVSZ1VZaTJhZm91MW5wbmU3Y29XZjZDSGxlM1h0OVgxcFgtZkRDMHlJUFZCdXozNngtRlpJMUdobmtsTGtLZ28zZVZKa3dQaFV1dFVYWHdwNUdRVE42cmVMWGJfTllxQlVDODBWQi10OTBvaGR4bVVyR081aHVKbVB0cU1INEpLSDNjaWdkQmNWTHE?oc=5",
-      "source": "Dailyhunt",
-      "topic": "Parliament & Women Quota",
-      "publishedAt": "2026-12-03T12:13:48.000Z"
+      "publishedAt": "2026-12-03T12:23:57.000Z",
+      "articleUrl": "https://www.guwahatiplus.com/india/delimitation-bill-clears-rajya-sabha-as-parliament-backs-50-increase-in-seats",
+      "thumbnail": "https://www.guwahatiplus.com/storage/app/public/daily_banners/fb_image/e0c5429fb9be83135777f3fb722f4fde.webp"
     },
     {
       "id": "3ff15ffaa3b94832",
       "title": "Women's quota bills: A look at key provisions and proposed changes",
       "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxOeWlWNkpHNW5MYW9NN0lnbmltbGdDSXhVZ0xVdXlKMVU3SnE5RmRxQUM3Sk5mVEpLdXpZYzFCelIyVkliZDk0MW11QjNobGF4Tk5vWjEwZWdPQlI0NmVRU3A4LUx2bDhNdzlaNnN4c3dST3hobzIyZ1pOWUtaRTNMUzVJTFh2aTV6Qkx0cVF4Y3ZPV0Q3NlN5OFdmc3lsQXlob1NuNXBPMzc5aGpJcjROaUdn0gG0AUFVX3lxTE5WRm9LektDN0lKTHhtcGNfb1VNR2dUS3psTm1GN3hSYm14LUZMNm5CeEFtNWZ5Uy1yd2V6b19BXzdlaWdEWUFTak9XbDVfRzRzVnV3bDNOVVBscXpNTFU1UTRqWlpNYlZKektGSUl4SnNLSndpejkxLVk0WXJRNnZrd3B6UTlrRkpTVTE1SnpaSEUwS3JvWWlZamh2ZUtNNU0yWmk4T25LWThJNUhWdkdSNzU5RA?oc=5",
       "source": "Rediff.com",
+      "sourceDomain": "rediff.com",
       "topic": "Delimitation & Census",
-      "publishedAt": "2026-12-03T12:08:52.000Z"
+      "publishedAt": "2026-12-03T12:08:52.000Z",
+      "articleUrl": "https://www.rediff.com/news/report/womens-quota-bills-a-look-at-key-provisions-and-proposed-changes/20261203.htm",
+      "thumbnail": "https://im.rediff.com/1200-630/news/2026/dec/03stalin.jpg"
     },
     {
       "id": "b7d7a3deecab01d4",
       "title": "Delimitation Bill breezes through Rajya Sabha, 177 MPs vote in favour, 65 against",
       "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxQRU1sbm5SbnBkSzRNaHl0M0xta1dLT3QyRjEyZDl6TWhKSDRXNVRyOTB3eElwbG01N2ZTSkFSN045TlZqZEdDRHdyTHZyRDRldUVBU01PcFRKdldSTDBuSjhiYVd0NVpac0xPZEpjRWVQeVFkUXZiMVd6UDU1RG1mbkZwbks5MzlBNkNCbTRhX0wxNFROUlE1cWNMekpGbm44NDRPbG5xVGpyald3aFNjQzdkeGRQYzBhRndsZkU5dEpycThrVUZqSU9QZmxaeFc0ODRZN2ttWV_SAd4BQVVfeXFMUFV1Q0E1b3c4S0dTUk16QzgtQUl6eGd2aUZIZHZGYWs3SFZ3dXZNcUxmekx4dDY4MW5JenNaR0xESkVmaF9fRmVlOUdzRnpNWml4NVpsTW5TZXQ4YzFsQW54ZnAwUUtVRXlqOUptTFpJQzNEY3MzVENld1dlbmRRbkU4dDVQWkNVN1pGSklWTXZtVnI0dUVza0tFb1M1bXFxbXBRSVdJaTRoUDlIaGVnWFZwU1lGVHRKT3dFLXBpQUxMTlVHM2o5SnpPemlOTHlyZEtoWnlfZy1qMTNrRlJB?oc=5",
       "source": "India Today",
+      "sourceDomain": "indiatoday.in",
       "topic": "Delimitation & Census",
-      "publishedAt": "2026-12-03T11:59:22.000Z"
-    },
-    {
-      "id": "e6e56733944be063",
-      "title": "Delimitation Bill passed. When will new seats, women's quota kick in?",
-      "url": "https://news.google.com/rss/articles/CBMi8AFBVV95cUxNQkR3S1NPN1JOZ0JxNDRmd3RnVGlQN1ZBS3pDSVhla1Y1YURfNWFCY2NtbmJKdVBBMVhqNXB3MmJZVXphTFJoc1lSSHdMaHMwVjVDTXNmRTFZRktkUEZCSFRLR1dvOG1BODkzVHJjRXUwclVwNDFGM09HVFRDaXVMS0NkaGZjemw0eDdUTTBYUWhYVUdEQlBZR2JQbE5XX09UMWNDZi0wNFpuY19xZkRlMXZUOVloRlNvQ2dwUXF0a0tUUkZsU2pRb0xIS0s0Q0psUHJHRmpXcktfa0R1N3YyQzRkZFBNRVU0aldOcEIwU27SAfYBQVVfeXFMTUJ4a0hLOGZuWTFMTnE1aXo1MmMyeVlJaEFNN21mQ3NONHhTWUFQQlBmYVlXVEFuWDdCVWdWR1FSVmYxRmlTRjdWTDR1ZVZ2RVg1YzBmVDlLZHhxd0NER285UmtHMGNmQldDeGVyY1dISHlMMHhlTFM3aDVWUk8yQ1E5WFk2STJVNUJMYUJ2Z3k4OHM2bG1sb0cySGZHV25UblFqYlE3aEZlSGVBaWFhekdoRF9PcnZ1X2QwZC04RHhReGZ2ZGJFMXBOZ1ZZcDZlU1dFQkQwR1lNc3BpQ016Q0FUVlFQUmxjY3VzSkdKWlBLYTFFVVpB?oc=5",
-      "source": "India Today",
-      "topic": "Delimitation & Census",
-      "publishedAt": "2026-12-03T11:58:54.000Z"
-    },
-    {
-      "id": "c84a177734c08884",
-      "title": "The Constitutional and judicial hurdles facing delimitation exercise explained",
-      "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxNczZkQVRmYTkwalNmb0lNdTRINDB6by1nWFFWUFBndXZGOXZSbXBGUlFvMTA4bmViRWFhTDMyd3oxOWRGTHdhMGtQWktYemt5QmdlRlktamJmOW5zbzkyZ2tnN3k5ek5ibldGUl9fQThMNTI4UXk3bG00c0E1V1NkYVBNRER6RWN6MGdralp4WFVqUHVx0gGaAUFVX3lxTE5jdHlJZUpEMGRNMVBIRmJLWjJaWGxkbERYTzc1Z3U4V292Y3ctMmlKTFFqQk8zRHlYc0xCa3hDN1JUaEloM3RiM0lYNGU1WVBUdjFUNzV1RGlVOThyc21lZTUzTnQ5M2xOM2JNeDBaZVhCdFd3OWlFN1o4MVRXMWkzLThGTFREQWNwVkNoSHgzYWZ4dk92ai0yZ3c?oc=5",
-      "source": "The Week",
-      "topic": "Delimitation & Census",
-      "publishedAt": "2026-12-03T11:54:00.000Z"
-    },
-    {
-      "id": "7dc35fd87effde9f",
-      "title": "Parliament approves delimitation bills to establish women's reservation in legislatures - India Today",
-      "url": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxNMzd4MUtFbEpiekdVTW9UdWI0ZGZsNmVUNDFVcTJNVVR2SHQzR0stbVZPMVM2MDJzV2Z2V0txbUpZZnBVaU9YYlRmVUdXa2l2TTh0NXdQYXRNd1JKNmRZdmw4YXpPaGhRSWlQbFQtSnpxOW82QnZvWXdmMFozYXFkLThYLUsyQ3E5QlBXZHhfT0pzRWhndF9KeUxKWklnYjB2ZVNYZ1RKU3dGSE5kYVo1YUN2Zjlkbjc3UnM1czNkMHl2bnk5cElfeFRmMml0Um1jZWxXYmV2bi1uUGfSAeABQVVfeXFMT2ZfYVRaX1laMkx0ZmJ4LVUzWDhfYjlvWkEzWmlOcmJMTmRHR0hOazJRYUttZk5mWUtYSU5PUmhCMmwtQnJFdVhWcDU5a1c5SEZrNnlsb1pGcHlnWUx3NnltZXFOUk1rMC14RU9qaWZhTTFWZ2p4dDNyREZmZl80SHZXQVRUY1FxX2VwaEJBSGxBTDJZSGVKMkNGQzVlMjRBSFJNcHVUTS1xTUM5cTFoRDdrTkUxSXIyTVhWWDRpVmkxeUVsTjFIcXJxV2NkMHRWeG5vUzA2WDRZUUVpWkhQcEo?oc=5",
-      "source": "India Today",
-      "topic": "Parliament & Women Quota",
-      "publishedAt": "2026-12-03T11:45:06.000Z"
-    },
-    {
-      "id": "80474e29551e583e",
-      "title": "No Injustice to South India in Delimitation: Naidu",
-      "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNeUg5cS1GTW5RS3lPWDNvTFRBSDNGRzZVNUVnekxsd2pLd0VSQm5vMm1WN3hUZGlfcVFfYWQxU0plNGhZbFJyalVlVWI3WFdrNko4eHpXeFlaaFZkWXNnWHpFRXRpcnJQOHVUODc3ajB2T2lQcHZ2S3dfRkVZUU1nZFlIZmI4aHRSOHFpQ184Y3U1TDgxYV9STUZvTm1hSDlxOTQ0MFRfalMxLV9uNnpzZ2w4R28zOXF5VldPRdIBwgFBVV95cUxOVS13d0FQeVNjanNHNGQtdHk2Q3NFMHJ1LXNwTzRQdkpHS1dFWVFUSGZTUVFNYlM3SlZqQ1dQR1B6dVY2QXhuWkgtdnQxX1NCV0VjMDNtcUg5SVFEQWFqTGc2dlU5S2l0LU5JMWlHNXgyNzJzbS1aeXcyNkVOUzF0TTJ5NnpBY1ZCSXh3X3kxelRVellJakxnYTZGbElGQkhaa2R6ekhxU1d5V0NyaG8xQTFxNjlHU1U2TzBiSjA2eGd0QQ?oc=5",
-      "source": "Deccan Chronicle",
-      "topic": "Delimitation & Census",
-      "publishedAt": "2026-12-03T11:43:06.000Z"
-    },
-    {
-      "id": "658c06d06953906f",
-      "title": "Delimitation, Women’s Reservation Bills Passed By Parliament: Know How ‘GERRYMANDERING’ Became Word Of The Session",
-      "url": "https://news.google.com/rss/articles/CBMi8gFBVV95cUxQLWFoNF9BVnFvUjlhMW94Y1RQR0d6U1pGb1hKQkhleWZGdlQyM2hBSWU3UXAycG9YVWN0dm90ZzY3R3BMUVBOU3JBOS1WMERabkhvNUdvRkVsYUcxZEhWYndIWEY5bW1FR25rY2Y0TEtUR05uNF82WHpXYWo3MVhXRmtscGZMTjRfLVNYa3dPWHA1d3JhMERUYzNxWS1FRkNBM2U1M0tIV01fLUVESTdoZ3RUMXl3bkZJVGFQNTJMRVdicHc5ZFJLUm93ZGlSVU9QSThac3doUElONlYzOElIUzBNVU1rS1hDTjFSYXFnYnY0QdIB9wFBVV95cUxNOWJPOVVDYXZGcGFuV3dydWZacEtTM0QyYjVPVWlUTEd1Y3ZzcGNxVUxMRmZRR2FvcVBLbkhmUHZLU1QxU0xIbDRXVE9yMkdNV1JqZEd6ZWV1dzY5ZXpueTVHVDdzYWY2UzFpaTBHX002c25KVllFN0RDbHZNNFUyN0RObmd6UjF4SjA0YVJaVzlocVpNSW5Kak8yMF94SWVuWG1OSm5nU29YMEJXTHJKTEp4eFU1WGRoSHFjV0xBeU80SkwxRnpNWEl0VnVDaUtrcUV2YlZ0R3I0U2RJdmhDTVBENkd5bUtfU0xVNzV3Z3kwa1lzdW9z?oc=5",
-      "source": "The Statesman",
-      "topic": "Parliament & Women Quota",
-      "publishedAt": "2026-12-03T11:39:00.000Z"
-    },
-    {
-      "id": "44b3945de3e4114b",
-      "title": "Today News Headlines for School Assembly, December 4, 2026: Rajya Sabha passes Delimitation, Women’s Reservation Bill 2026",
-      "url": "https://news.google.com/rss/articles/CBMigAJBVV95cUxNSWYtRGJ3bDQ0Y01hSlRUdGVfeHNJUHRveFJhX1VJeUFPYk11WkRHRkV0cE54NVVUdUoyT3pCaGVCYjlqamthMVhXemJMU2g1czZndzlsNW1qbkdKUE9tbE9xaUdBc1R5eERrdUx0TEY0RHVyRzJ4TDNRQURpUUFEM08yYlRoMnBzbmp0dXc1UmVHSUhqaFN3c283QzZKbklfZUF5QmRDVUxla3V6YnJYVTFvbmpPN3pXd1JZdmw2MHBpenUxVGY0MWktdWd6NUFxcGY1d0JXWVkxMzVCYzZTeXZqRklYd3BvYTdvUWNlSXU5eU1CUEFuaUtWUGhDcGlW0gGHAkFVX3lxTE1FZXRqdHdYUF9XYWpFdEw1dW9NUlFWenZxXzNGX3dTTlJxNXhVYXNmZGNqTDVHUE5DVG9WNkhWb0tSOWJfS29iMk1KTlpYUjAtR1VPd3ZfcUthUjdmazVFWUt4RWllNEtuT0tQb0xNa3lLQ2FvN2pBaFF1SWp4WTlXaXZNS0lCLWlsMmRITFlWcVppbU50ZDFRVmFsNUM3QUdfZ013cjVidFJ4QWltMENBcGVhV2VqZUw1TUZqZVoxaWJ1QVdTVnVNN01QRkVNT3J0aUg0MFlhTTdhMTFQWjl3R0QxUjN3by1Md0JGYTdQc0lvSXdlSjVSbGVtbWktNnM1V0dlTDNJ?oc=5",
-      "source": "The Indian Express",
-      "topic": "Parliament & Women Quota",
-      "publishedAt": "2026-12-03T11:27:13.000Z"
-    },
-    {
-      "id": "fc296c8b6af17eb1",
-      "title": "'A day to be remembered forever': PM Modi hails passage of women's reservation, Delimitation Bills",
-      "url": "https://news.google.com/rss/articles/CBMingJBVV95cUxOLWFqa2w0VGM2ek1HdkNhSUhsNUlTLWdEakpiUElmajNjSF92WUtGUnhJSjh6dE9rc2hhX3p6UVR0aExPeVVFcldkaC1WczliVXcxbU9VRk8yazBwVkJickV2RG0tenZmbUdta1NrY0FWLXN4V2IzTDFrVDU3RWZwQ1lfdnhaekdGeUZOM0VqSFdnRkgzejVjTjhHZzNfbnoxdjFZYnltT2RONDZ2NEhIVjRZdHlmZ1h6WHNveWI2VFYxUXRHeTBaQ0FaUlVxNF9YUU42LVZnelZlcDRFN0FHajdxNmNtcTJsajZiOFJvUWtVSURQajcyS19BcUtuMU9OanItSjZodF8wbmt2NFdGMEJCUUFEUzFsRzctWlNn0gGjAkFVX3lxTE1qbXVQYUtkbGNFMFFHS3ZCb3MwVHhJRjdHM3FjazQyd1ZXUUhsclVDQU40N0RzTEpPdEdaNTMtSHJITWxkelFPS3VRS0dWbWRxaXkxUzNYVEFtZ1E4MzlYUHgyMm4tNjBPdGxkbXd4dkNKc19QeFFCb2pfS1JqQ1Y2Tk5zTkxuVkJyNXlfb3RjVkxzSFV4YmpJYVU5MmEyQThFQ3VvUWo1ZWpJTzdpbE9zNHlvYkxYX0ZVQWJ3aGdIc0Ruemd3bDhkVzFxQTFJV0dxUEFqMFlpQTZNVWkxWXEyc2s4c1I1dXNOTkJITkJxMUZLdk1Hdjk0MW51ZXhXYVgwZWN3dmpYZVRUTDc5RE5uYnBETkxkOWJfUlF0VUV6c0lPZw?oc=5",
-      "source": "Business Today",
-      "topic": "Parliament & Women Quota",
-      "publishedAt": "2026-12-03T11:13:02.000Z"
+      "publishedAt": "2026-12-03T11:59:22.000Z",
+      "articleUrl": "https://www.indiatoday.in/india/story/delimitation-bill-breezes-through-rajya-sabha-177-mps-vote-in-favour-65-vote-against-3052881-2026-12-03",
+      "thumbnail": "https://akm-img-a-in.tosshub.com/indiatoday/images/story/202612/rajya-sabha-032203299-16x9_0.png?VersionId=WGbcCNWeFdLbMsF_LSvyuVdyMdDIPGhm"
     },
     {
       "id": "1e283965a34bac1e",
       "title": "Amit Shah defends Assam delimitation amid opposition claims in Rajya Sabha debate - India Today",
       "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxNX0JPWmlqVFdQdy1zS3NTV2JOUThUU0tVcVZJd2xVc3BNVFVsRmt6ZTRfNmpBenBlWmVOeEc0MVFUY1NJT3dkRjR4Tkx0Ri0tYVY3a29GcEJxVU01dzNMU1FKUWE4UFJ3RHp5THFpR1hjLWFRUS05U3RvT2t5TVNiczBnQnhpMTFITDgzS19tRnNOUlpXMFdvMFJJeE1JVkFEQzgtUEFqWU5iYVVSVVNHZEoycnp4VHNSTG5vVGhyS3dqdGllRjk2UtIBzgFBVV95cUxPMjFRNWtWN1E5d1JMaFhQek1wV3dLZ2hyd1BTckJNek9rU3RoNVU1ZHdQeXFPVE5sanE5RjFjRldBR3FwT0MyZWlrVHdwZGF3RGF5S25TU2lOaXNOVnNoMkF3OHZydkhzU1Z3VFZ2NzJfVExVdG15cEpHRkZycWtZNUo5bUZIWnhvUVdfNkpIUllzSmJ6MnZ4Wm1KZkwtcXh1LTlGMVA5c2xlaTNqLUxScXp6a1Z2eUhlempXZ1dPTVRIdVNSNnhhOTdLa0Rfdw?oc=5",
       "source": "India Today",
+      "sourceDomain": "indiatoday.in",
       "topic": "State Assemblies",
-      "publishedAt": "2026-12-03T10:55:56.000Z"
+      "publishedAt": "2026-12-03T10:55:56.000Z",
+      "articleUrl": "https://www.indiatoday.in/india/video/amit-shah-defends-assam-delimitation-exercise-in-rajya-sabha-debate-ytvd-3052986-2026-12-03",
+      "thumbnail": "https://akm-img-a-in.tosshub.com/indiatoday/images/video/202612/amitshahonassamdelimitation-s0-original-sixteen-to-nine.jpg?VersionId=cZbpbcOKzYaSrjkvGWRnoyjA6MPQlLGG"
     },
     {
       "id": "5afd3a29fda9faac",
       "title": "Delimitation Bill Passed in Rajya Sabha: What Changes for Lok Sabha Seats, Women's Reservation and Southern States?",
       "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxPbGRZRnoxdTh5Y0tJUVVZZDIyVmxqMVl3UHBiNlVSY2FFRXIwbm5qb2RlenVrMDN3Rk9NaG9HRW9sd3Z4NXVzX01SbDQ2blBFd3ZUVFpJTktlNEhwb2tBT0oydU1Zb3Ixek0yQ1ZhUExvSEV6NHdQRWhscjJ4Ny1EVENnMmNwbFpPZzI1Z3BFNjlXWnRVZzdwc1N0ZzJ3SDRGMndfZnpGVWhDdGdFd25jMzdKQlVOVGNDTEFfejUwVHNzV3ppNU1MdFFn0gHXAUFVX3lxTE9wajBHQUxFNU12ZUstdURxME1rNktKT1pUOWxGY09FREJhS0luQnBaczZNczJBdGQxQ2tTREV3cnN6NzNVZkFzVjFpVjRzb0lDbzhKWkFSd1VfWFFUMUlMWGh2SVhOM3p2RHFlb0RJaU5QMUdWWkViam8tWm9GUU5sdWVEU2ZaZS04NDBxVmZ4a1JaZUU4YzNxZ2tDbGxSNUtMTUp1MDd5NUcwYnZLRVNyRGNSMlctQ2pyTklhU0dsSlhFa1VrYXFhUDItZDVFcEJ3WkIxU1VR?oc=5",
       "source": "Outlook India",
+      "sourceDomain": "outlookindia.com",
       "topic": "State Assemblies",
-      "publishedAt": "2026-12-03T10:16:26.000Z"
+      "publishedAt": "2026-12-03T10:16:26.000Z",
+      "articleUrl": "https://www.outlookindia.com/national/delimitation-bill-passed-rajya-sabha-177-65-lok-sabha-850-seats-womens-reservation-amit-shah",
+      "thumbnail": "https://cf-images.assettype.com/outlookindia/2026-12-03/jctles9e/PTI12032026000042B.jpg-1.jpeg?w=1200&amp;ar=40%3A21&amp;auto=format%2Ccompress&amp;ogImage=true&amp;mode=crop&amp;enlarge=true&amp;overlay=false&amp;overlay_position=bottom&amp;overlay_width=100"
     },
     {
       "id": "071fc2fbbc02dc7f",
       "title": "Delimitation May Take Assam’s Lok Sabha Seats to 21, Assembly to 189: CM Sarma",
       "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxQbjRsNnQzcTVxY0tOYk1TZURCNVBNdkh6NUwxWGVlTjQ1ZXdBLXdqRllSamlDeDFmRkhPTWZRVnQyNF81RTJGaVpNSVBieDhpVUYzRzg1bDNEbFVGbXdEMEJFUmFTeG52c0R0WUtNUXBRcW5rTHYxXzJJOXZTcHUzNmV5RWtGeTJrSUNqSmU0UFFaM0NMTlVWY01OQm5OVnpENUdNNWU5czNIMUlyWnJldVlIM2lEYzFaWjhVU2xsNlROTWxsTE5XZDNKOXRwb2VMWXZiM9IB4gFBVV95cUxNb2VwM05KcXE3Y0xCekRLYVFvdEM3X1lIaUU5NUl3Yjc2WVNlLVl2T0cxd3BXbEszQkZPbFNOdTdxRmZ4TUd3WHBPeFZrNWF4dkd0cDVxRFI1UHZmUFE3M21CWUdpSWpfSFhSWDQ5MjFjcHQ1SjJFZnF2cXZ6d2w5cEg0azJISU5oWmVIeVVRd0lmUWRRUVU0dnFvb1FKNlRENy1COUlKYWVzTHlsUDZwY3IzRks1Z3NtQmxsV1pIU1E5bzBsUnhTOHQ5aFMwLWNabHI1a0tRclRqZzhKOElSa1NB?oc=5",
       "source": "The Sentinel - of this Land, for its People",
+      "sourceDomain": "sentinelassam.com",
       "topic": "State Assemblies",
-      "publishedAt": "2026-12-03T04:49:25.000Z"
+      "publishedAt": "2026-12-03T04:49:25.000Z",
+      "articleUrl": "https://www.sentinelassam.com/north-east-india-news/assam-news/delimitation-may-take-assams-lok-sabha-seats-to-21-assembly-to-189-cm-sarma",
+      "thumbnail": "https://media.assettype.com/sentinelassam-english%2F2026-12-03%2Fyanghimg%2FHimanta-Biswa-Sarma-3.jpg?w=1200&ar=40%3A21&auto=format%2Ccompress&ogImage=true&mode=crop&enlarge=true&overlay=false&overlay_position=bottom&overlay_width=100"
     },
     {
       "id": "d2f00b4e669e6eed",
       "title": "Assam Lok Sabha seats may rise to 21, Assembly strength to 189 under women's quota: Himanta",
       "url": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxQc2dqclEyejU5UW5xdlNTMkFwNzdieFdnWEM0bnJsU0xKSEdSaTE4Y3dFc29GWkJJWHoxTFg3ZVhJeHduVEFZVGtISGkxSW9HTWdaRDNOR1VXS29jalBpSTBZLVBnZV9jOEwySUpFTDAya3FxdjQzZ2t3N2V3U1l5cHBmQmc4UWdaQy1vZ2UwTHhET1Z5MTdDTDNLWmFFamJZZzFRZWYxWDJ0bFMzNnZpWVFKV3lPblktTVFycnQ3d2JrZDhsWkQ2UENpanN5Sm4zaEFZd3pKYUtCNkVTWnVKODBIaTY4QdIB5gFBVV95cUxQc2dqclEyejU5UW5xdlNTMkFwNzdieFdnWEM0bnJsU0xKSEdSaTE4Y3dFc29GWkJJWHoxTFg3ZVhJeHduVEFZVGtISGkxSW9HTWdaRDNOR1VXS29jalBpSTBZLVBnZV9jOEwySUpFTDAya3FxdjQzZ2t3N2V3U1l5cHBmQmc4UWdaQy1vZ2UwTHhET1Z5MTdDTDNLWmFFamJZZzFRZWYxWDJ0bFMzNnZpWVFKV3lPblktTVFycnQ3d2JrZDhsWkQ2UENpanN5Sm4zaEFZd3pKYUtCNkVTWnVKODBIaTY4QQ?oc=5",
       "source": "India Today NE",
+      "sourceDomain": "indiatodayne.in",
       "topic": "State Assemblies",
-      "publishedAt": "2026-12-02T13:07:21.000Z"
+      "publishedAt": "2026-12-02T13:07:21.000Z",
+      "articleUrl": "https://www.indiatodayne.in/amp/assam/story/assam-lok-sabha-seats-may-rise-to-21-assembly-strength-to-189-under-womens-quota-himanta-1482748-2026-12-02",
+      "thumbnail": "https://cf-img-a-in.tosshub.com/lingo/itne/images/story/202612/6b1017035b6e0-cm-himanta-biswa-sarma-020257471-16x9.jpg"
     },
     {
       "id": "99b3368209314cf6",
       "title": "An imperfect delimitation deal that benefits the South",
       "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPVHJRX2prdGhsTS0zU0kzSEpYVnR6SjBwc1ZCR2NjT1h1ekxOYXNpb3RNRGVSUXBMdXRVQW5wdTFMdVZiWnhGUzVySWdFb1BqTUNJeC1BZFJYeDdxRERBSUdkTndXa3UtUlloUFg3cG9YMl84RGFNNjRUSVg3WHFHNnN5dnZTZ3EwUGVtZThOdDA4amg3TEVBY2dNejJzd0xiQUYzR25WUVUwZ3N2UGx2R19Pa9IBugFBVV95cUxNSGFpWFVnTUVZTWZaSmtiU3dfX3VqSVFaSG9la21UOE83R1o1OEktVVRpQUdjalQ1Mk94OFIwRTE3TzJpTlZTbE1La25hOFpfSXp3WWg5cldPNFU5M0Q1NmFMandiNkxOTVhDY0JJSms1akU1X2otQS1QbE8zWExuOVNTXzAyOWczd0xDakpzRjR6SnV0YkRZbDQ3cmtHQm5MSW9adXZsUHZfdi1CMU04cmhYVFNRWTBjTnc?oc=5",
       "source": "The Hindu",
+      "sourceDomain": "thehindu.com",
       "topic": "State Assemblies",
-      "publishedAt": "2026-12-02T09:52:46.000Z"
+      "publishedAt": "2026-12-02T09:52:46.000Z",
+      "articleUrl": "https://www.thehindu.com/news/national/an-imperfect-delimitation-deal-that-benefits-the-south/article71768518.ece",
+      "thumbnail": "https://th-i.thgim.com/public/incoming/61sa61/article71768621.ece/alternates/LANDSCAPE_1200/20261201180L.jpg"
     },
     {
       "id": "531503cfc19859ee",
       "title": "Assam's 2023 delimitation: What changed, why was it controversial and why is it back in focus?",
       "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPekRmX0N6NHBuU2J2R3lxS1IwcWtCMUU3VF9fLWs5ckI2MmQ3VENtSENZU2FpalV0Ymc5RFJ4eVFiSE9kOEUxWkRqcGdwSFJzRWUtSzF0djgtaEhIczE2N09HRFBvTWxtZ1VVX3ZDbTI1MEFTMVFRT1U5cHhOdTRSSWl3RElBRDQ0Zm56NHZLSkxMcHAwTEN3eGJON1ducVdtamZn0gGjAUFVX3lxTE96RGZfQ3o0cG5TYnZHeXFLUjBxa0IxRTdUX18tazlyQjYyZDdUQ21IQ1lTYWlqVXRiZzlEUnh5UWJIT2Q4RTFaRGpwZ3BIUnNFZS1LMXR2OC1oSEhzMTY3T0dEUG9NbG1nVVVfdkNtMjUwQVMxUVFPVTlweE51NFJJaXdESUFENDRmbno0dktKTExwcDBMQ3d4Yk43V25xV21qZmc?oc=5",
       "source": "Mathrubhumi English",
+      "sourceDomain": "english.mathrubhumi.com",
       "topic": "State Assemblies",
-      "publishedAt": "2026-12-02T04:28:56.000Z"
+      "publishedAt": "2026-12-02T04:28:56.000Z",
+      "articleUrl": "https://english.mathrubhumi.com/amp/news/india/assam-delimitation-2023-explained-controversy-upixr6dh",
+      "thumbnail": "https://img.mathrubhumi.com/view/acePublic/alias/contentid/1vhuwxf0oo4296rol1d/0/parliament.webp?$p=f162f31&f=16:9&w=1200&q=1"
     },
     {
       "id": "2b593ffd4e805dda",
       "title": "Assam delimitation: EC bent rules, Muslim strongholds shrunk. And then the poll results changed",
       "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxOVjVwRVpzWGJMSVN5TXliMVc1U01FblZSZXFfUEhqYkhlQzRNNHZpZ0syc3llNGtMSk00bHFBYUJncl8wV2ltRzJpaXBxMGR2c3BBSnZTaTJVRXA0eEx2QkE5YUQwX3cxSmlIX2pjSXhMbVNKSVF4T2FlY0hLd1RKVVMtX2hhM0pkcDEwQ0RKQmljMi0zeklfVEhGb3A1U0lWejFQYTFnTUVfNXNYaFRVcUo5V2YxY25IM05mZUF4LTFZSVlZX2N1RDRn0gHPAUFVX3lxTE5iRlFSU29TY2xxNC1FNGtMX0Zsd0tycThWLXEyN1BiU1R1TXlfNF9aMktJZzZNUTR1c2ZxTHFSbDFkSUJNalJvcUNHSV9HNnhmaHZTaVRiOG5mcjdUREt4YjVVbVdKQmNKaVBIMXhVNTNUNGdtQ3pFNGVKNHlWQVpFRVJwNE5NM3VhRkp3Q2MyajZYQ19RenFfNnd0Zko1VzRsU2djVEVUN1o3Q19udm9DV0VWM19YU05DbkQxOXh3UUJWd3lub3dueTMycDcyRQ?oc=5",
       "source": "ThePrint",
+      "sourceDomain": "theprint.in",
       "topic": "State Assemblies",
-      "publishedAt": "2026-12-02T03:10:42.000Z"
+      "publishedAt": "2026-12-02T03:10:42.000Z",
+      "articleUrl": "https://theprint.in/politics/assam-delimitation-ec-bent-rules-muslim-strongholds-shrunk-and-then-the-poll-results-changed/3114015/",
+      "thumbnail": "https://staticprintenglish.theprint.in/wp-content/uploads/2026/12/Assam-FT.png"
     },
     {
       "id": "5afb758a281b1170",
-      "title": "India wants a bigger parliament – but who wins, who loses?",
+      "title": "India delimitation: Who wins or loses with a bigger parliament?",
       "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE9oOFpqQ2U5Rkg5S003MU9rMzZtTUFLS3ZLWm5WOXA5U0VPZDlSeEpaRklOTy1vcV9OYVdlS3NvTXYxbVFhbG5QcTlsbGtBYnNuc0FlNldEOEtDbjA?oc=5",
       "source": "BBC",
+      "sourceDomain": "bbc.com",
       "topic": "State Assemblies",
-      "publishedAt": "2026-12-02T01:15:13.000Z"
+      "publishedAt": "2026-12-02T01:15:13.000Z",
+      "articleUrl": "https://www.bbc.com/news/articles/c60qjpp72l3go",
+      "thumbnail": "https://ichef.bbci.co.uk/news/1024/branded_news/f59b/live/7b1275d0-ed50-11f1-9331-5f10f19f68d9.jpg"
     },
     {
       "id": "58cb488d6523ed0b",
       "title": "Nagaland relies on Centre for 86% of revenue receipts as 16th FC cuts tax share",
       "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPdTRUTEtNWER0cHNnYmd6ZlZ0UjVVYXBadXIyVGNJZTRWNUVjLVh4WVFlV0d6Xy0xN3cxN01ySXFrZER6VFpYR2dfSS00ei1uRmJMSW1iTUR5Q3pWYmtpWlJKLVlJYUJESDhrSHNzcGluWWRiLWtqMS1fdUZ3UXZhOE5IZGFFTXh2ZjEyaFVERkFrZ0lzS3B6Q1FmZkRKdU1yNXhocDk5eldvUE52WUtFN3JUcEtnMXM?oc=5",
       "source": "Eastern Mirror",
+      "sourceDomain": "easternmirrornagaland.com",
       "topic": "Finance Commission & Tax",
-      "publishedAt": "2026-11-17T08:00:00.000Z"
+      "publishedAt": "2026-11-17T08:00:00.000Z",
+      "articleUrl": "https://www.easternmirrornagaland.com/nagaland-relies-on-centre-for-86-of-revenue-receipts-as-16th-fc-cuts-tax-share",
+      "thumbnail": "https://easternmirror-assets.s3.ap-south-1.amazonaws.com/images/2026/11/tax%20devolution-1793547757541.webp"
     },
     {
       "id": "2863af1a78211be1",
       "title": "Sixteenth Finance Commission (2026–31): Tax Devolution And Fiscal Federalism In India",
       "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE5HLXAyVTd5bFZZX2JnYU5rdDlSdXMyakoyRnZyU09KeFNkRTBIcXlyOTZZV0Q3dXNwTXBMc09FS3VHWl9LemFwTmltM05SUlI2MEdMalpIcWQ5OUZyazJqT29pSkFhWFNSRmVmNUdlaGJtNUdHZ1JGc1ZvaHJ4TEU?oc=5",
       "source": "IMPRI Impact and Policy Research Institute",
+      "sourceDomain": "impriindia.com",
       "topic": "Finance Commission & Tax",
-      "publishedAt": "2026-10-17T07:00:00.000Z"
+      "publishedAt": "2026-10-17T07:00:00.000Z",
+      "articleUrl": "https://www.impriindia.com/insights/policy-update/16th-finance-commission/",
+      "thumbnail": "https://i0.wp.com/www.impriindia.com/wp-content/uploads/2026/10/WhatsApp-Image-2026-10-17-at-11.09.01-AM-e1792217012748.jpeg"
     },
     {
       "id": "c9ea0ef924c3e5a5",
       "title": "15th Finance Commission, Recommendations",
       "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTFBRcXZPUzMwbDlWQnFEQ3VGYnhJdGNiM3d4MFB4Y21fWDF1aDAzaVFuY1JmWHhkeGlaa2c4c3BZbEQzLWRGb2F0VUZfVFozaFdfMDAyTW5aVGVkTzJfTjJhaV9Id1B2dmR6cmRMSi1R?oc=5",
       "source": "Vajiram & Ravi",
+      "sourceDomain": "vajiramandravi.com",
       "topic": "Finance Commission & Tax",
-      "publishedAt": "2026-10-13T07:00:00.000Z"
+      "publishedAt": "2026-10-13T07:00:00.000Z",
+      "articleUrl": "https://vajiramandravi.com/upsc-exam/15th-finance-commission/",
+      "thumbnail": "https://vajiramias.sgp1.cdn.digitaloceanspaces.com/wp/upsc-exam/2025/01/data-428-scaled.webp?v=2"
     },
     {
       "id": "ad1a3bf43cf36a8b",
       "title": "Finance Commission, Members, Constitutional Provision",
       "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE1Sd0hReEJlemNoZTgwb2JjVjFlR0hDTEZFeHlhaTBnSVFKanZRRkdEVWFMY1RQQXhtRG9OMG1ra0tCRFVTclpOWUY2SE83V2hUU0lQQ2VMY2xHbWU2SDF1WXg4R0t4ZjQ?oc=5",
       "source": "Vajiram & Ravi",
+      "sourceDomain": "vajiramandravi.com",
       "topic": "Finance Commission & Tax",
-      "publishedAt": "2026-10-13T07:00:00.000Z"
+      "publishedAt": "2026-10-13T07:00:00.000Z",
+      "articleUrl": "https://vajiramandravi.com/upsc-exam/finance-commission/",
+      "thumbnail": "https://vajiramias.sgp1.cdn.digitaloceanspaces.com/wp/upsc-exam/2025/01/data-303.webp?v=2"
     }
   ]
 }

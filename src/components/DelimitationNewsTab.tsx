@@ -8,7 +8,10 @@ interface NewsItem {
   id: string;
   title: string;
   url: string;
+  articleUrl?: string;
   source: string;
+  sourceDomain?: string;
+  thumbnail?: string;
   topic: string;
   publishedAt: string;
 }
@@ -62,6 +65,7 @@ export const DelimitationNewsTab: React.FC<DelimitationNewsTabProps> = ({ lang }
   const [error, setError] = useState<string | null>(null);
   const [topicFilter, setTopicFilter] = useState<string>('All Topics');
   const [query, setQuery] = useState<string>('');
+  const [failedThumbs, setFailedThumbs] = useState<Record<string, boolean>>({});
 
   useEffect(() => {
     let active = true;
@@ -197,34 +201,90 @@ export const DelimitationNewsTab: React.FC<DelimitationNewsTabProps> = ({ lang }
         <div className="grid grid-cols-1 gap-2.5 md:grid-cols-2">
           {filteredItems.map((item) => {
             const badge = TOPIC_COLORS[item.topic] ?? { color: 'var(--accent-text)', bg: 'var(--accent-bg)' };
+            const targetUrl = item.articleUrl || item.url;
+            const hasPhotoThumb = Boolean(item.thumbnail && !failedThumbs[item.id]);
+            const faviconUrl = item.sourceDomain
+              ? `https://www.google.com/s2/favicons?domain=${encodeURIComponent(item.sourceDomain)}&sz=128`
+              : null;
+
             return (
               <a
                 key={item.id}
-                href={item.url}
+                href={targetUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group flex flex-col justify-between gap-2 rounded-xl border border-[var(--border)] bg-[var(--bg-elevated)] p-3.5 transition-colors hover:border-[var(--accent)]"
+                className="group flex flex-col justify-between gap-2.5 rounded-xl border border-[var(--border)] bg-[var(--bg-elevated)] p-3 sm:p-3.5 transition-colors hover:border-[var(--accent)]"
               >
-                <div className="space-y-1.5">
-                  <div className="flex items-center justify-between gap-2 text-[11px]">
-                    <span
-                      className="rounded-full px-2 py-0.5 font-bold"
-                      style={{ color: badge.color, backgroundColor: badge.bg }}
-                    >
-                      {lang === 'kn' ? (TOPIC_KN[item.topic] ?? item.topic) : item.topic}
-                    </span>
-                    <span className="font-mono text-[var(--text-muted)] tabular-nums">
-                      {formatDateBadge(item.publishedAt, lang)}
-                    </span>
+                <div className="flex items-start justify-between gap-3">
+                  <div className="min-w-0 flex-1 space-y-1.5">
+                    <div className="flex flex-wrap items-center gap-2 text-[11px]">
+                      <span
+                        className="rounded-full px-2 py-0.5 font-bold"
+                        style={{ color: badge.color, backgroundColor: badge.bg }}
+                      >
+                        {lang === 'kn' ? (TOPIC_KN[item.topic] ?? item.topic) : item.topic}
+                      </span>
+                      <span className="font-mono text-[var(--text-muted)] tabular-nums">
+                        {formatDateBadge(item.publishedAt, lang)}
+                      </span>
+                    </div>
+                    <h3 className="text-sm font-bold leading-snug text-[var(--text)] group-hover:text-[var(--primary)] line-clamp-3">
+                      {item.title}
+                    </h3>
                   </div>
-                  <h3 className="text-sm font-bold leading-snug text-[var(--text)] group-hover:text-[var(--primary)]">
-                    {item.title}
-                  </h3>
+
+                  {/* Article Thumbnail or Publisher Visual Badge */}
+                  <div
+                    className="relative h-20 w-24 sm:h-22 sm:w-28 shrink-0 overflow-hidden rounded-lg border border-[var(--border)] bg-[var(--bg-subtle)]"
+                    style={!hasPhotoThumb ? { backgroundColor: badge.bg } : undefined}
+                  >
+                    {hasPhotoThumb ? (
+                      <img
+                        src={item.thumbnail}
+                        alt=""
+                        loading="lazy"
+                        referrerPolicy="no-referrer"
+                        onError={() =>
+                          setFailedThumbs((prev) => (prev[item.id] ? prev : { ...prev, [item.id]: true }))
+                        }
+                        className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+                      />
+                    ) : (
+                      <div className="flex h-full w-full flex-col items-center justify-center gap-1 p-2 text-center">
+                        {faviconUrl ? (
+                          <img
+                            src={faviconUrl}
+                            alt=""
+                            loading="lazy"
+                            className="h-7 w-7 rounded-md bg-white/90 p-0.5 shadow-sm"
+                          />
+                        ) : (
+                          <Newspaper className="h-6 w-6" style={{ color: badge.color }} aria-hidden="true" />
+                        )}
+                        <span
+                          className="max-w-full truncate text-[9px] font-bold uppercase tracking-wider"
+                          style={{ color: badge.color }}
+                        >
+                          {item.source}
+                        </span>
+                      </div>
+                    )}
+                  </div>
                 </div>
 
                 <div className="flex items-center justify-between gap-2 border-t border-[var(--border)] pt-2 text-[11px] text-[var(--text-muted)]">
-                  <span className="font-semibold text-[var(--text)]">{item.source}</span>
-                  <span className="inline-flex items-center gap-1 font-semibold text-[var(--accent-text)]">
+                  <div className="flex min-w-0 items-center gap-1.5">
+                    {faviconUrl && (
+                      <img
+                        src={faviconUrl}
+                        alt=""
+                        loading="lazy"
+                        className="h-3.5 w-3.5 shrink-0 rounded-sm"
+                      />
+                    )}
+                    <span className="truncate font-semibold text-[var(--text)]">{item.source}</span>
+                  </div>
+                  <span className="inline-flex shrink-0 items-center gap-1 font-semibold text-[var(--accent-text)]">
                     <span>{knTxt(lang, 'Read article', 'ಲೇಖನ ಓದಿ')}</span>
                     <ExternalLink className="h-3 w-3" aria-hidden="true" />
                   </span>

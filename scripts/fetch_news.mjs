@@ -23,6 +23,12 @@ const FEEDS = [
   },
 ];
 
+const UA_BROWSER =
+  'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36';
+
+const GOOGLE_NEWS_DEFAULT_LOGO =
+  'J6_coFbogxhRI9iM864NL_liGXvsQp2AupsKei7z0cNNfDvGUmWUy20nuUhkREQyrpY4bEeIBuc';
+
 function decodeEntities(str) {
   return str
     .replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, '$1')
@@ -37,10 +43,31 @@ function decodeEntities(str) {
     .trim();
 }
 
+function decodeHtmlAttr(str) {
+  return str
+    .replace(/&amp;/g, '&')
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;|&apos;/g, "'")
+    .trim();
+}
+
 function extractTag(block, tagName) {
   const re = new RegExp(`<${tagName}[^>]*>([\\s\\S]*?)<\\/${tagName}>`, 'i');
   const m = block.match(re);
   return m ? decodeEntities(m[1]) : '';
+}
+
+function extractSourceUrl(block) {
+  const m = block.match(/<source\b[^>]*url=["']([^"']+)["']/i);
+  return m ? decodeHtmlAttr(m[1]) : '';
+}
+
+function getDomain(urlStr) {
+  try {
+    return new URL(urlStr).hostname.replace(/^www\./, '');
+  } catch {
+    return '';
+  }
 }
 
 function parseRssItems(xml, defaultTopic) {
@@ -51,6 +78,7 @@ function parseRssItems(xml, defaultTopic) {
     const link = extractTag(raw, 'link');
     const pubDateRaw = extractTag(raw, 'pubDate');
     let source = extractTag(raw, 'source');
+    const sourceUrl = extractSourceUrl(raw);
 
     if (!title || !link) continue;
 
@@ -74,11 +102,176 @@ function parseRssItems(xml, defaultTopic) {
       title,
       url: link,
       source: source || 'News Report',
+      sourceDomain: getDomain(sourceUrl) || undefined,
       topic: defaultTopic,
       publishedAt: isoDate,
     });
   }
   return items;
+}
+
+async function resolveGoogleNewsUrl(gnUrl, attempt = 0) {
+  if (!gnUrl.includes('news.google.com/')) return gnUrl;
+  try {
+    await new Promise((r) => setTimeout(r, 180 + attempt * 700));
+    const pageRes = await fetch(gnUrl, {
+      headers: { 'User-Agent': UA_BROWSER },
+      signal: AbortSignal.timeout(9000),
+    });
+    if (pageRes.status === 429 && attempt < 1) {
+      return resolveGoogleNewsUrl(gnUrl, attempt + 1);
+    }
+    if (!pageRes.ok) return gnUrl;
+    const html = await pageRes.text();
+    const id = html.match(/data-n-a-id=["']([^"']+)["']/)?.[1];
+    const ts = html.match(/data-n-a-ts=["']([^"']+)["']/)?.[1];
+    const sg = html.match(/data-n-a-sg=["']([^"']+)["']/)?.[1];
+    if (!id || !ts || !sg) return gnUrl;
+
+    const inner = JSON.stringify([
+      'garturlreq',
+      [
+        ['X', 'X', ['X', 'X'], null, null, 1, 1, 'IN:en', null, 1, null, null, null, null, null, 0, 1],
+        'X',
+        'X',
+        1,
+        [1, 1, 1],
+        1,
+        1,
+        null,
+        0,
+        0,
+        null,
+        0,
+      ],
+      id,
+      Number(ts),
+      sg,
+    ]);
+    const freq = JSON.stringify([[['Fbv4je', inner, null, 'generic']]]);
+
+    const batchRes = await fetch('https://news.google.com/_/DotsSplashUi/data/batchexecute', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8',
+        'User-Agent': UA_BROWSER,
+      },
+      body: `f.req=${encodeURIComponent(freq)}`,
+      signal: AbortSignal.timeout(9000),
+    });
+    if (batchRes.status === 429 && attempt < 1) {
+      return resolveGoogleNewsUrl(gnUrl, attempt + 1);
+    }
+    if (!batchRes.ok) return gnUrl;
+    const batchText = await batchRes.text();
+    const line = batchText.split('\n').find((l) => l.includes('garturlres'));
+    if (!line) return gnUrl;
+    const parsedOuter = JSON.parse(line);
+    const parsedInner = JSON.parse(parsedOuter[0][2]);
+    const decodedUrl = parsedInner?.[1];
+    return typeof decodedUrl === 'string' && decodedUrl.startsWith('http') ? decodedUrl : gnUrl;
+  } catch {
+    return gnUrl;
+  }
+}
+
+function extractMetaImage(html, baseUrl) {
+  const headSlice = html.slice(0, 120000);
+  const metaTags = headSlice.match(/<meta\b[^>]*>/gi) || [];
+  const candidates = [];
+
+  for (const tag of metaTags) {
+    const keyMatch = tag.match(/(?:property|name|itemprop)=["']([^"']+)["']/i);
+    if (!keyMatch) continue;
+    const key = keyMatch[1].toLowerCase();
+    if (
+      key !== 'og:image' &&
+      key !== 'og:image:secure_url' &&
+      key !== 'twitter:image' &&
+      key !== 'twitter:image:src' &&
+      key !== 'image'
+    ) {
+      continue;
+    }
+    const contentMatch = tag.match(/content=["']([^"']+)["']/i);
+    if (!contentMatch) continue;
+    let imgUrl = decodeHtmlAttr(contentMatch[1]);
+    if (!imgUrl || imgUrl.startsWith('data:') || imgUrl.includes(GOOGLE_NEWS_DEFAULT_LOGO)) continue;
+
+    try {
+      imgUrl = new URL(imgUrl, baseUrl).href;
+    } catch {
+      continue;
+    }
+    if (imgUrl.startsWith('http://')) {
+      imgUrl = `https://${imgUrl.slice(7)}`;
+    }
+    if (key === 'og:image' || key === 'og:image:secure_url') {
+      candidates.unshift(imgUrl);
+    } else {
+      candidates.push(imgUrl);
+    }
+  }
+
+  if (candidates.length === 0) {
+    const jsonLdImg = headSlice.match(/"image"\s*:\s*(?:\[\s*)?["'](https?:\/\/[^"'\s\\]+)["']/i)?.[1];
+    if (jsonLdImg && !jsonLdImg.includes(GOOGLE_NEWS_DEFAULT_LOGO)) {
+      candidates.push(jsonLdImg.startsWith('http://') ? `https://${jsonLdImg.slice(7)}` : jsonLdImg);
+    }
+  }
+  return candidates[0] || undefined;
+}
+
+async function enrichArticleMetadata(item) {
+  if (item.thumbnail && item.articleUrl) return item;
+
+  const targetUrl =
+    item.articleUrl && !item.articleUrl.includes('news.google.com/')
+      ? item.articleUrl
+      : await resolveGoogleNewsUrl(item.url);
+
+  const resolvedDomain = getDomain(targetUrl);
+  const out = {
+    ...item,
+    ...(targetUrl && targetUrl !== item.url ? { articleUrl: targetUrl } : {}),
+    sourceDomain:
+      (resolvedDomain && !resolvedDomain.endsWith('google.com') ? resolvedDomain : undefined) ||
+      item.sourceDomain,
+  };
+
+  if (!out.thumbnail && targetUrl && !targetUrl.includes('news.google.com/')) {
+    try {
+      const res = await fetch(targetUrl, {
+        headers: {
+          'User-Agent': UA_BROWSER,
+          Accept: 'text/html,application/xhtml+xml',
+        },
+        redirect: 'follow',
+        signal: AbortSignal.timeout(9000),
+      });
+      if (res.ok && res.headers.get('content-type')?.includes('text/html')) {
+        const html = await res.text();
+        const thumb = extractMetaImage(html, res.url || targetUrl);
+        if (thumb) out.thumbnail = thumb;
+      }
+    } catch {
+      // Non-fatal: publisher may block bots or timeout
+    }
+  }
+  return out;
+}
+
+async function mapWithConcurrency(list, limit, fn) {
+  const results = new Array(list.length);
+  let cursor = 0;
+  async function worker() {
+    while (cursor < list.length) {
+      const idx = cursor++;
+      results[idx] = await fn(list[idx]);
+    }
+  }
+  await Promise.all(Array.from({ length: Math.min(limit, list.length) }, () => worker()));
+  return results;
 }
 
 function normalizeTitle(title) {
@@ -130,7 +323,17 @@ async function main() {
     return;
   }
 
-  const combined = [...collected, ...existing];
+  const existingById = new Map(existing.map((it) => [it.id, it]));
+  const combined = [...collected, ...existing].map((it) => {
+    const cached = existingById.get(it.id);
+    if (!cached) return it;
+    return {
+      ...it,
+      ...(cached.articleUrl ? { articleUrl: cached.articleUrl } : {}),
+      ...(cached.sourceDomain && !it.sourceDomain ? { sourceDomain: cached.sourceDomain } : {}),
+      ...(cached.thumbnail ? { thumbnail: cached.thumbnail } : {}),
+    };
+  });
   combined.sort((a, b) => Date.parse(b.publishedAt) - Date.parse(a.publishedAt));
 
   const seen = new Set();
@@ -147,15 +350,18 @@ async function main() {
     if (deduped.length >= 28) break;
   }
 
+  const enriched = await mapWithConcurrency(deduped, 3, enrichArticleMetadata);
+  const thumbCount = enriched.filter((it) => Boolean(it.thumbnail)).length;
+
   const payload = {
     updatedAt: new Date().toISOString(),
     sourceCount: fetchedFeeds,
-    items: deduped,
+    items: enriched,
   };
 
   await fs.mkdir(path.dirname(OUT_PATH), { recursive: true });
   await fs.writeFile(OUT_PATH, `${JSON.stringify(payload, null, 2)}\n`, 'utf8');
-  console.log(`Wrote ${deduped.length} items to ${OUT_PATH}`);
+  console.log(`Wrote ${enriched.length} items (${thumbCount} with thumbnails) to ${OUT_PATH}`);
 }
 
 main().catch((err) => {
