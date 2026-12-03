@@ -39,7 +39,7 @@ import { StatesDataTable } from './components/StatesDataTable';
 import { StateComparator } from './components/StateComparator';
 import { SourcesDialog } from './components/SourcesDialog';
 import { ScrollStripWithArrows } from './components/ScrollStripWithArrows';
-import { StateAssembliesView } from './components/StateAssembliesView';
+import { StateAssembliesView, type AssemblySubPane } from './components/StateAssembliesView';
 import { PolityLogo } from './components/PolityLogo';
 
 type TabId = 'map' | 'parliament' | 'assemblies' | 'history' | 'compare' | 'fiscal' | 'guide' | 'table';
@@ -76,6 +76,7 @@ const VALID_METRICS = new Set<MapMetric>([
   'rsSeats',
   'mlaSeats',
   'citizensPerMp',
+  'popGrowth',
   'gsdp',
   'gst',
   'returnPerRupee',
@@ -143,6 +144,7 @@ export function App() {
   const [eraNoteOpen, setEraNoteOpen] = useState<boolean>(false);
   const [mobileScenarioOpen, setMobileScenarioOpen] = useState<boolean>(false);
   const [fiscalSubPane, setFiscalSubPane] = useState<FiscalSubPane | undefined>(undefined);
+  const [assemblySubPane, setAssemblySubPane] = useState<AssemblySubPane | undefined>(undefined);
 
   const tablistRef = useRef<HTMLDivElement | null>(null);
   const tabRefs = useRef<Partial<Record<TabId, HTMLButtonElement | null>>>({});
@@ -1034,6 +1036,11 @@ export function App() {
                   eraSeats={eraSeats}
                   rsSeatsMap={rsSeatsMap}
                   womenQuota={womenQuota}
+                  onOpenStateMap={(id) => {
+                    setSelectedStateId(id);
+                    setAssemblySubPane('stateMap');
+                    setActiveTab('assemblies');
+                  }}
                 />
               </div>
             </div>
@@ -1062,6 +1069,7 @@ export function App() {
               t={t}
               selectedStateId={selectedStateId}
               onSelectState={setSelectedStateId}
+              initialSubPane={assemblySubPane}
               onOpenOnMap={(id) => {
                 setSelectedStateId(id);
                 setMapMetric('mlaSeats');

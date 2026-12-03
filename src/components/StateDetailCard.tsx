@@ -10,6 +10,7 @@ import {
   type RegionId,
 } from '../data/indiaData';
 import { formatIndianNumber, getStateName, type LangCode, type TranslationPack } from '../i18n';
+import { getStateCensusSeries } from '../data/historicalPopulation';
 
 interface StateDetailCardProps {
   stateId: string;
@@ -19,6 +20,7 @@ interface StateDetailCardProps {
   eraSeats: Record<string, number | null>;
   rsSeatsMap: Record<string, number>;
   womenQuota: boolean;
+  onOpenStateMap?: (id: string) => void;
 }
 
 const REGION_BADGE: Record<RegionId, { color: string; bg: string }> = {
@@ -38,6 +40,7 @@ export const StateDetailCard: React.FC<StateDetailCardProps> = ({
   eraSeats,
   rsSeatsMap,
   womenQuota,
+  onOpenStateMap,
 }) => {
   const state = STATES_DATA.find((s) => s.id === stateId) ?? STATES_DATA[0];
   const seats = eraSeats[state.id];
@@ -219,32 +222,59 @@ export const StateDetailCard: React.FC<StateDetailCardProps> = ({
               </div>
             )}
 
-            {/* Demographic & Voter Weight */}
+            {/* Demographic & Voter Weight + 1951–2026 Census Trend */}
             <div className="rounded-lg border border-[var(--border)] p-3">
               <div className="mb-1.5 flex items-center justify-between text-xs font-semibold uppercase tracking-wide text-[var(--text-muted)]">
-                <span>{t.citizensPerMp}</span>
+                <span>Census History (1951–2026)</span>
                 <span className="tabular-nums">TFR: {state.tfr.toFixed(1)}</span>
               </div>
-              <div className="grid grid-cols-3 gap-2 text-xs">
-                <div>
-                  <div className="text-[var(--text-muted)]">1971</div>
-                  <div className="font-semibold tabular-nums">
-                    {(state.pop1971K / 10000).toFixed(2)} {t.unitCrore}
+              {(() => {
+                const series = getStateCensusSeries(state);
+                const maxPop = Math.max(...series.map((pt) => pt.popK ?? 0), 1);
+                return (
+                  <div className="grid grid-cols-4 gap-1.5 sm:grid-cols-8 text-[10px]">
+                    {series.map((pt) => {
+                      const pctH = pt.popK ? Math.max(8, (pt.popK / maxPop) * 100) : 0;
+                      const label =
+                        pt.popK === null
+                          ? 'n.a.'
+                          : pt.popK >= 10000
+                          ? `${(pt.popK / 10000).toFixed(1)}Cr`
+                          : pt.popK >= 100
+                          ? `${Math.round(pt.popK / 100)}L`
+                          : `${pt.popK}K`;
+                      return (
+                        <div key={pt.year} className="flex flex-col items-center rounded bg-[var(--bg-subtle)] px-1 py-1">
+                          <div className="flex h-8 w-3 items-end rounded-sm bg-[var(--bg-muted)] overflow-hidden">
+                            <div
+                              className="w-full rounded-sm"
+                              style={{
+                                height: `${pctH}%`,
+                                backgroundColor: pt.year === '1971' ? 'var(--accent)' : 'var(--primary)',
+                              }}
+                            />
+                          </div>
+                          <span className="mt-1 font-mono font-bold tabular-nums text-[var(--text)]">{label}</span>
+                          <span className="text-[9px] text-[var(--text-muted)]">
+                            {pt.year === '2026' ? '26*' : pt.year.slice(2)}
+                          </span>
+                        </div>
+                      );
+                    })}
                   </div>
+                );
+              })()}
+              {onOpenStateMap && (
+                <div className="mt-2 flex justify-end">
+                  <button
+                    type="button"
+                    onClick={() => onOpenStateMap(state.id)}
+                    className="rounded-md border border-[var(--accent)] bg-[var(--accent-bg)] px-2.5 py-1 text-[11px] font-bold text-[var(--accent-text)] hover:brightness-95 cursor-pointer"
+                  >
+                    Open {state.name} Assembly Map →
+                  </button>
                 </div>
-                <div>
-                  <div className="text-[var(--text-muted)]">2011</div>
-                  <div className="font-semibold tabular-nums">
-                    {(state.pop2011K / 10000).toFixed(2)} {t.unitCrore}
-                  </div>
-                </div>
-                <div>
-                  <div className="text-[var(--text-muted)]">2026 est.</div>
-                  <div className="font-semibold tabular-nums">
-                    {(state.pop2026K / 10000).toFixed(2)} {t.unitCrore}
-                  </div>
-                </div>
-              </div>
+              )}
               {citizensPerMpCurrent !== null && (
                 <div className="mt-2 border-t border-[var(--border)] pt-2 text-xs">
                   <div className="flex justify-between">

@@ -67,8 +67,12 @@ const SOURCE_GROUPS = [
     category: 'Population, Projections & Fertility (TFR)',
     items: [
       {
-        title: 'Census of India (ORGI) — 1971 & 2011 State-wise Population Tables',
+        title: 'Census of India (ORGI) — Table A-2 Decadal Variation & 1951–2011 State Population Tables',
         url: 'https://censusindia.gov.in/',
+      },
+      {
+        title: 'Reserve Bank of India (RBI) — Handbook of Statistics on Indian States (Table 1: 1951–2011 Census Series)',
+        url: 'https://rbi.org.in/',
       },
       {
         title: 'NCP / Ministry of Health & Family Welfare — Population Projections for India & States (2011–2036) & NFHS-5',
@@ -101,8 +105,12 @@ const SOURCE_GROUPS = [
     category: 'India Map Boundaries (TopoJSON)',
     items: [
       {
-        title: 'udit-001/india-maps-data (36 States & Union Territories TopoJSON)',
+        title: 'udit-001/india-maps-data (36 States, UTs & Districts TopoJSON)',
         url: 'https://github.com/udit-001/india-maps-data',
+      },
+      {
+        title: 'DataMeet Community Maps (India Assembly Constituencies AC & Parliamentary Constituencies)',
+        url: 'https://github.com/datameet/maps',
       },
     ],
   },

@@ -7,6 +7,7 @@ import {
 } from '../data/indiaData';
 import { getLanguageMeta, getStateName, type LangCode, type TranslationPack } from '../i18n';
 import { ScrollStripWithArrows } from './ScrollStripWithArrows';
+import { PopulationHistoryPane } from './PopulationHistoryPane';
 
 interface HistoricalCompareProps {
   lang: LangCode;
@@ -20,7 +21,7 @@ export const HistoricalCompare: React.FC<HistoricalCompareProps> = ({
   onSelectState,
 }) => {
   const [verdictFilter, setVerdictFilter] = useState<'all' | 'losers' | 'gainers'>('all');
-  const [subPane, setSubPane] = useState<'verdict' | 'votes' | 'timeline' | 'fairness'>('verdict');
+  const [subPane, setSubPane] = useState<'verdict' | 'votes' | 'timeline' | 'fairness' | 'popHistory'>('verdict');
 
   const proj543 = useMemo(() => computeWebsterApportionment(543, false), []);
   const proj848 = useMemo(() => computeWebsterApportionment(848, true), []);
@@ -104,6 +105,7 @@ export const HistoricalCompare: React.FC<HistoricalCompareProps> = ({
               ['votes', '2. Party Votes (1976–2026)'],
               ['timeline', '3. 1952–2026 Timeline & Shifts'],
               ['fairness', '4. Voters per MP Disparity'],
+              ['popHistory', '5. Population History (1951–2026)'],
             ] as const
           ).map(([id, label]) => (
             <button
@@ -513,6 +515,10 @@ export const HistoricalCompare: React.FC<HistoricalCompareProps> = ({
               })}
             </div>
           </section>
+        )}
+
+        {subPane === 'popHistory' && (
+          <PopulationHistoryPane lang={lang} t={t} onSelectState={onSelectState} />
         )}
       </div>
     </div>

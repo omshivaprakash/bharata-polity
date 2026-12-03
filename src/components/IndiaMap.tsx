@@ -13,6 +13,7 @@ export type MapMetric =
   | 'rsSeats'
   | 'mlaSeats'
   | 'citizensPerMp'
+  | 'popGrowth'
   | 'gsdp'
   | 'gst'
   | 'returnPerRupee'
@@ -231,6 +232,8 @@ export const IndiaMap: React.FC<IndiaMapProps> = ({
         if (!seats || seats <= 0) return null;
         return s.pop2026K / 100 / seats;
       }
+      case 'popGrowth':
+        return s.pop1971K > 0 ? ((s.pop2026K - s.pop1971K) / s.pop1971K) * 100 : null;
       case 'gsdp':
         return s.gsdpLakhCr;
       case 'gst':
@@ -288,6 +291,7 @@ export const IndiaMap: React.FC<IndiaMapProps> = ({
       rsSeats: Math.max(...STATES_DATA.map((st) => rsSeatsMap[st.id] ?? st.rsCurrent), 31),
       mlaSeats: 403,
       citizensPerMp: 35,
+      popGrowth: 260,
       gsdp: 46,
       gst: 320117,
       fc16Share: 18,
@@ -313,6 +317,8 @@ export const IndiaMap: React.FC<IndiaMapProps> = ({
         return val > 0 ? `+${val}` : `${val}`;
       case 'citizensPerMp':
         return `${val.toFixed(1)} ${t.unitLakh}`;
+      case 'popGrowth':
+        return `+${val.toFixed(0)}%`;
       case 'gsdp':
         return `₹${val.toFixed(2)} ${t.unitLakhCr.replace('₹ ', '')}`;
       case 'gst':
@@ -336,6 +342,7 @@ export const IndiaMap: React.FC<IndiaMapProps> = ({
     { id: 'rsSeats', label: t.metricRajyaSabha },
     { id: 'mlaSeats', label: 'Vidhan Sabha Seats (MLAs)' },
     { id: 'citizensPerMp', label: t.metricCitizensPerMp },
+    { id: 'popGrowth', label: 'Pop. Growth % (1971→2026)' },
     { id: 'gsdp', label: t.metricGsdp },
     { id: 'gst', label: t.metricGst },
     { id: 'returnPerRupee', label: t.metricReturnPerRupee },
@@ -532,6 +539,8 @@ export const IndiaMap: React.FC<IndiaMapProps> = ({
                           ? `${Math.round(val / 1000)}k`
                           : metric === 'citizensPerMp'
                           ? `${Math.round(val)}L`
+                          : metric === 'popGrowth'
+                          ? `+${Math.round(val)}%`
                           : `${val}`;
 
                       return (

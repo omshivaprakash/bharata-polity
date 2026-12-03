@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { Building2, IndianRupee, MapPin, ShieldAlert, Users } from 'lucide-react';
 import {
   ASSEMBLY_CASE_STUDIES,
@@ -9,9 +9,11 @@ import {
   type AssemblySeatInfo,
   type RegionId,
 } from '../data/indiaData';
-import { getStateName, type LangCode, type TranslationPack } from '../i18n';
-import { getLanguageMeta } from '../i18n';
+import { getLanguageMeta, getStateName, type LangCode, type TranslationPack } from '../i18n';
 import { ScrollStripWithArrows } from './ScrollStripWithArrows';
+import { StateAssemblyMap } from './StateAssemblyMap';
+
+export type AssemblySubPane = 'stateMap' | 'grid' | 'impact' | 'disparity';
 
 interface StateAssembliesViewProps {
   lang: LangCode;
@@ -20,10 +22,11 @@ interface StateAssembliesViewProps {
   onSelectState: (id: string) => void;
   onOpenOnMap: (id: string) => void;
   onOpenCostBreakdown?: () => void;
+  initialSubPane?: AssemblySubPane;
   womenQuota: boolean;
 }
 
-type SubPane = 'grid' | 'impact' | 'disparity';
+type SubPane = AssemblySubPane;
 type AssemblyScenario = 'current' | 'women332a' | 'expand50';
 
 const REGION_DOT: Record<RegionId, string> = {
@@ -42,12 +45,17 @@ export const StateAssembliesView: React.FC<StateAssembliesViewProps> = ({
   onSelectState,
   onOpenOnMap,
   onOpenCostBreakdown,
+  initialSubPane,
   womenQuota,
 }) => {
-  const [subPane, setSubPane] = useState<SubPane>('grid');
+  const [subPane, setSubPane] = useState<SubPane>(initialSubPane ?? 'stateMap');
   const [scenario, setScenario] = useState<AssemblyScenario>(womenQuota ? 'women332a' : 'current');
   const [search, setSearch] = useState('');
   const [sortBy, setSortBy] = useState<'total' | 'density' | 'name'>('total');
+
+  useEffect(() => {
+    if (initialSubPane) setSubPane(initialSubPane);
+  }, [initialSubPane]);
 
   const assemblyStates = useMemo(() => {
     return STATES_DATA.filter((s) => ASSEMBLY_SEATS[s.id] !== null).map((s) => {
@@ -131,9 +139,10 @@ export const StateAssembliesView: React.FC<StateAssembliesViewProps> = ({
         <ScrollStripWithArrows dir={getLanguageMeta(lang).dir} ariaLabel="State assemblies views" className="min-w-0 lg:flex-1">
           {(
             [
-              ['grid', `1. All ${TOTALS.assembliesCount} State Assemblies (${nationalTotals.total} MLAs)`],
-              ['impact', '2. Impact on State Elections'],
-              ['disparity', '3. Citizens per MLA Disparity'],
+              ['stateMap', '1. State Assembly Maps'],
+              ['grid', `2. All ${TOTALS.assembliesCount} Assemblies (${nationalTotals.total} MLAs)`],
+              ['impact', '3. Impact on State Elections'],
+              ['disparity', '4. Citizens per MLA Disparity'],
             ] as [SubPane, string][]
           ).map(([id, label]) => (
             <button
@@ -190,6 +199,16 @@ export const StateAssembliesView: React.FC<StateAssembliesViewProps> = ({
 
       {/* Main Content Area */}
       <div>
+        {subPane === 'stateMap' && (
+          <StateAssemblyMap
+            lang={lang}
+            t={t}
+            selectedStateId={selectedStateId}
+            onSelectState={onSelectState}
+            womenQuota={scenarioWomenActive}
+          />
+        )}
+
         {subPane === 'grid' && (
           <div className="space-y-2.5">
             {/* Key Answer Strip + Filter */}
