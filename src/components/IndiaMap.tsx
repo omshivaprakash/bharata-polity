@@ -3,7 +3,7 @@ import { geoMercator, geoPath } from 'd3-geo';
 import { feature } from 'topojson-client';
 import type { Topology, GeometryCollection } from 'topojson-specification';
 import type { FeatureCollection, Geometry } from 'geojson';
-import { STATES_DATA, type RegionId, type StatePolityData } from '../data/indiaData';
+import { ASSEMBLY_SEATS, STATES_DATA, type RegionId, type StatePolityData } from '../data/indiaData';
 import { formatIndianNumber, getLanguageMeta, getStateName, type LangCode, type TranslationPack } from '../i18n';
 import { ScrollStripWithArrows } from './ScrollStripWithArrows';
 
@@ -11,6 +11,7 @@ export type MapMetric =
   | 'lsSeats'
   | 'seatChange'
   | 'rsSeats'
+  | 'mlaSeats'
   | 'citizensPerMp'
   | 'gsdp'
   | 'gst'
@@ -224,6 +225,8 @@ export const IndiaMap: React.FC<IndiaMapProps> = ({
         return seats === null ? null : seats - s.lsCurrent;
       case 'rsSeats':
         return rsSeatsMap[s.id] ?? s.rsCurrent;
+      case 'mlaSeats':
+        return ASSEMBLY_SEATS[s.id]?.total ?? null;
       case 'citizensPerMp': {
         if (!seats || seats <= 0) return null;
         return s.pop2026K / 100 / seats;
@@ -283,6 +286,7 @@ export const IndiaMap: React.FC<IndiaMapProps> = ({
     const maxMap: Record<Exclude<MapMetric, 'seatChange' | 'returnPerRupee'>, number> = {
       lsSeats: Math.max(...STATES_DATA.map((st) => eraSeats[st.id] ?? 0), 80),
       rsSeats: Math.max(...STATES_DATA.map((st) => rsSeatsMap[st.id] ?? st.rsCurrent), 31),
+      mlaSeats: 403,
       citizensPerMp: 35,
       gsdp: 46,
       gst: 320117,
@@ -292,17 +296,19 @@ export const IndiaMap: React.FC<IndiaMapProps> = ({
     const maxV = maxMap[metric];
     const norm = Math.min(1, Math.sqrt(Math.max(0, val) / maxV));
     if (metric === 'gsdp' || metric === 'gst') return interpolateColor(norm, INDIGO_SEQ);
-    if (metric === 'fc16Share') return interpolateColor(norm, TEAL_SEQ);
+    if (metric === 'fc16Share' || metric === 'mlaSeats') return interpolateColor(norm, TEAL_SEQ);
     return interpolateColor(norm, WARM_SEQ);
   }
 
   function formatMetricDisplay(s: StatePolityData): string {
     const val = getMetricValue(s);
-    if (val === null) return 'N/A';
+    if (val === null) return metric === 'mlaSeats' ? 'No Assembly' : 'N/A';
     switch (metric) {
       case 'lsSeats':
       case 'rsSeats':
         return `${val} ${lang === 'en' && val === 1 ? 'Seat' : t.seats}`;
+      case 'mlaSeats':
+        return `${val} MLAs`;
       case 'seatChange':
         return val > 0 ? `+${val}` : `${val}`;
       case 'citizensPerMp':
@@ -328,6 +334,7 @@ export const IndiaMap: React.FC<IndiaMapProps> = ({
     { id: 'lsSeats', label: t.metricLokSabha },
     { id: 'seatChange', label: t.metricSeatChange },
     { id: 'rsSeats', label: t.metricRajyaSabha },
+    { id: 'mlaSeats', label: 'Vidhan Sabha Seats (MLAs)' },
     { id: 'citizensPerMp', label: t.metricCitizensPerMp },
     { id: 'gsdp', label: t.metricGsdp },
     { id: 'gst', label: t.metricGst },

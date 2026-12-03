@@ -1292,6 +1292,94 @@ export const MAJOR_CSS_SCHEMES = [
   { name: 'National Health Mission (NHM)', budget2526Cr: 37227, sharing: '60:40 (90:10 NE/Hill States)' },
 ];
 
+export interface AssemblySeatInfo {
+  total: number;
+  gen: number;
+  sc: number;
+  st: number;
+  sec26Target?: number; // Statutory expansion (e.g. AP Reorg Act 2014 Sec. 26)
+  highlightNote?: string;
+}
+
+/**
+ * Current elected Vidhan Sabha (Legislative Assembly) composition across all 28 States
+ * and 3 Legislated Union Territories (ECI Table + J&K Delimitation 2022 + Assam Delimitation 2023).
+ * UTs without legislative assemblies (AN, CH, DN, LA, LD) map to null.
+ */
+export const ASSEMBLY_SEATS: Record<string, AssemblySeatInfo | null> = {
+  UP: { total: 403, gen: 317, sc: 84, st: 2, highlightNote: 'Art. 170(1) caps assemblies at 500 seats — a +50% expansion (605) would exceed the constitutional cap.' },
+  MH: { total: 288, gen: 234, sc: 29, st: 25, highlightNote: 'Mumbai MMR, Thane & Pune saw rapid population growth since 2001 vs rural Marathwada/Vidarbha.' },
+  WB: { total: 294, gen: 210, sc: 68, st: 16 },
+  BR: { total: 243, gen: 203, sc: 38, st: 2, highlightNote: '~5.49L citizens per MLA (2nd highest density after UP); expansion frozen under Art. 170(3).' },
+  TN: { total: 234, gen: 188, sc: 44, st: 2, highlightNote: 'Art. 332A (106th Amendment) reserves 78 of 234 seats for women once delimitation takes effect.' },
+  MP: { total: 230, gen: 148, sc: 35, st: 47 },
+  KA: { total: 224, gen: 173, sc: 36, st: 15, highlightNote: '2008 Delimitation shifted Bengaluru Urban from 16 → 28 seats while rural Karnataka seats fell 194 → 174.' },
+  GJ: { total: 182, gen: 142, sc: 13, st: 27 },
+  RJ: { total: 200, gen: 141, sc: 34, st: 25 },
+  AP: { total: 175, gen: 139, sc: 29, st: 7, sec26Target: 225, highlightNote: 'Section 26 of AP Reorganisation Act, 2014 provides for expansion from 175 → 225 seats post-Art. 170(3) unfreeze.' },
+  OD: { total: 147, gen: 90, sc: 24, st: 33 },
+  KL: { total: 140, gen: 124, sc: 14, st: 2 },
+  TS: { total: 119, gen: 88, sc: 19, st: 12, sec26Target: 153, highlightNote: 'Section 26 of AP Reorganisation Act, 2014 provides for expansion from 119 → 153 seats post-Art. 170(3) unfreeze.' },
+  AS: { total: 126, gen: 98, sc: 9, st: 19, highlightNote: 'ECI 2023 internal delimitation kept 126 total seats intact while increasing SC (8→9) and ST (16→19) reserved seats.' },
+  JH: { total: 81, gen: 44, sc: 9, st: 28 },
+  PB: { total: 117, gen: 83, sc: 34, st: 0 },
+  CG: { total: 90, gen: 51, sc: 10, st: 29 },
+  HR: { total: 90, gen: 73, sc: 17, st: 0 },
+  DL: { total: 70, gen: 58, sc: 12, st: 0, highlightNote: 'NCT Delhi Assembly (Art. 239AA); 106th Amendment (Art. 239AA/332A) applies 33% women’s quota (23 seats).' },
+  JK: { total: 90, gen: 74, sc: 7, st: 9, highlightNote: '2022 Delimitation Commission expanded elected seats 83 → 90 (Jammu 37→43, Kashmir 46→47) and added 9 ST seats.' },
+  UK: { total: 70, gen: 55, sc: 13, st: 2 },
+  HP: { total: 68, gen: 48, sc: 17, st: 3 },
+  AR: { total: 60, gen: 1, sc: 0, st: 59 },
+  GA: { total: 40, gen: 39, sc: 1, st: 0 },
+  MN: { total: 60, gen: 40, sc: 1, st: 19 },
+  ML: { total: 60, gen: 5, sc: 0, st: 55 },
+  TR: { total: 60, gen: 30, sc: 10, st: 20 },
+  DN: null,
+  MZ: { total: 40, gen: 1, sc: 0, st: 39 },
+  NL: { total: 60, gen: 1, sc: 0, st: 59 },
+  SK: { total: 32, gen: 18, sc: 2, st: 12, highlightNote: 'Sikkim total of 32 includes 1 Sangha (monastic) constituency alongside 12 BL/ST & 2 SC seats.' },
+  AN: null,
+  CH: null,
+  LA: null,
+  LD: null,
+  PY: { total: 30, gen: 25, sc: 5, st: 0 },
+};
+
+export const ASSEMBLY_CASE_STUDIES = [
+  {
+    id: 'art170-freeze',
+    title: 'States Do Not Lose MLAs to Other States (Art. 170)',
+    badge: 'Inter-State Freeze',
+    detail:
+      'Unlike Lok Sabha where states share a national pie, Article 170 fixes total Vidhan Sabha seats inside each state separately. Slow-growing states do NOT lose MLAs to faster-growing states — unless Article 170 itself is opened.',
+  },
+  {
+    id: 'urban-shift',
+    title: 'Within-State Rural → Urban Seat Shift (e.g. Bengaluru 16 → 28)',
+    badge: '2008 Precedent (87th Amd.)',
+    detail:
+      'In the 2008 delimitation (on the 2001 Census), Karnataka kept 224 MLAs total — yet Bengaluru Urban jumped from 16 to 28 MLAs while rural seats fell 194 to 174. The next census delimitation will trigger another wave of urban gains in Bengaluru, MMR/Thane, Pune, Hyderabad, NCR, and Chennai.',
+  },
+  {
+    id: 'sc-st-rotation',
+    title: 'SC & ST Rotation & Count Shifts (Assam 2023 & J&K 2022)',
+    badge: 'Art. 332 Reservations',
+    detail:
+      'Even when total MLAs remain frozen, ECI’s 2023 Assam delimitation kept 126 total seats while raising SC seats (8→9) and ST seats (16→19). In 2022, J&K increased elected seats from 83→90 and introduced 9 ST seats for the first time.',
+  },
+  {
+    id: 'women-quota-cap',
+    title: '33% Women MLAs (Art. 332A) & The 500-Seat Ceiling',
+    badge: '106th Amd. + Art. 170(1)',
+    detail:
+      'Once delimitation follows the next Census, Article 332A reserves 33% of every State Assembly (1,367 seats out of 4,123 MLAs across 31 assemblies). Meanwhile, Article 170(1) caps any state assembly at 500 MLAs — constraining states like UP (403) while AP (175→225) and Telangana (119→153) await Section 26 expansion.',
+  },
+] as const;
+
+const ASSEMBLY_VALUES = Object.values(ASSEMBLY_SEATS).filter(
+  (a): a is AssemblySeatInfo => a !== null
+);
+
 export const TOTALS = {
   lsCurrent: 543,
   lsGeneral: STATES_DATA.reduce((a, s) => a + s.lsGeneral, 0),
@@ -1300,6 +1388,11 @@ export const TOTALS = {
   rsElected: 233,
   rsNominated: 12,
   rsTotal: 245,
+  mlaTotal: ASSEMBLY_VALUES.reduce((a, b) => a + b.total, 0),
+  mlaGen: ASSEMBLY_VALUES.reduce((a, b) => a + b.gen, 0),
+  mlaSC: ASSEMBLY_VALUES.reduce((a, b) => a + b.sc, 0),
+  mlaST: ASSEMBLY_VALUES.reduce((a, b) => a + b.st, 0),
+  assembliesCount: ASSEMBLY_VALUES.length,
   statesCount: STATES_DATA.filter((s) => s.type === 'state').length,
   pop1971K: STATES_DATA.reduce((acc, s) => acc + s.pop1971K, 0),
   pop2011K: STATES_DATA.reduce((acc, s) => acc + s.pop2011K, 0),

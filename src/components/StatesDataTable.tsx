@@ -1,6 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import { ArrowUpDown, ArrowUp, ArrowDown } from 'lucide-react';
-import { STATES_DATA, computeWomenSeats, type RegionId } from '../data/indiaData';
+import { ASSEMBLY_SEATS, STATES_DATA, computeWomenSeats, type RegionId } from '../data/indiaData';
 import { formatIndianNumber, getStateName, type LangCode, type TranslationPack } from '../i18n';
 
 interface StatesDataTableProps {
@@ -18,6 +18,7 @@ type SortKey =
   | 'lsCurrent'
   | 'lsEra'
   | 'rsSeats'
+  | 'mlaSeats'
   | 'pop2026'
   | 'citizensPerMp'
   | 'gsdp'
@@ -78,6 +79,8 @@ export const StatesDataTable: React.FC<StatesDataTableProps> = ({
             return era;
           case 'rsSeats':
             return rsSeatsMap[s.id] ?? s.rsCurrent;
+          case 'mlaSeats':
+            return ASSEMBLY_SEATS[s.id]?.total ?? 0;
           case 'pop2026':
             return s.pop2026K;
           case 'citizensPerMp':
@@ -209,6 +212,16 @@ export const StatesDataTable: React.FC<StatesDataTableProps> = ({
                   <SortIcon k="rsSeats" />
                 </button>
               </th>
+              <th scope="col" aria-sort={sortKey === 'mlaSeats' ? sortDir : undefined}>
+                <button
+                  type="button"
+                  aria-description="Sortable"
+                  onClick={() => toggleSort('mlaSeats', 'Vidhan Sabha MLAs')}
+                >
+                  <span>MLAs</span>
+                  <SortIcon k="mlaSeats" />
+                </button>
+              </th>
               <th scope="col" aria-sort={sortKey === 'pop2026' ? sortDir : undefined}>
                 <button
                   type="button"
@@ -313,6 +326,9 @@ export const StatesDataTable: React.FC<StatesDataTableProps> = ({
                     </td>
                   )}
                   <td className="tabular-nums">{rsVal}</td>
+                  <td className="tabular-nums font-semibold">
+                    {ASSEMBLY_SEATS[s.id] ? ASSEMBLY_SEATS[s.id]!.total : '—'}
+                  </td>
                   <td className="tabular-nums">
                     {(s.pop2026K / 10000).toFixed(2)} {t.unitCrore}
                   </td>

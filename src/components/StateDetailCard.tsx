@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import {
+  ASSEMBLY_SEATS,
   GST_JOURNEY_DATA,
   STATES_DATA,
   TOTALS,
@@ -304,6 +305,47 @@ export const StateDetailCard: React.FC<StateDetailCardProps> = ({
                 </div>
                 <span className="w-12 text-right font-mono tabular-nums">{gstShare.toFixed(1)}%</span>
               </div>
+            </div>
+
+            {/* Vidhan Sabha (State Legislative Assembly) Snapshot */}
+            <div className="rounded-lg border border-[var(--border)] bg-[var(--bg-subtle)] p-2.5 text-xs">
+              {(() => {
+                const assembly = ASSEMBLY_SEATS[state.id];
+                if (!assembly) {
+                  return (
+                    <div className="flex items-center justify-between text-[var(--text-muted)]">
+                      <span className="font-semibold">Vidhan Sabha (State Assembly):</span>
+                      <span>Direct UT Administration (No MLA Assembly)</span>
+                    </div>
+                  );
+                }
+                const perMla = state.pop2026K / 100 / assembly.total;
+                return (
+                  <div className="space-y-1">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <span className="font-bold text-[var(--text)]">
+                        Vidhan Sabha: {assembly.total} MLAs (Maj: {Math.floor(assembly.total / 2) + 1})
+                      </span>
+                      <span className="font-mono text-[11px] font-semibold text-[var(--text-muted)] tabular-nums">
+                        {perMla.toFixed(1)} {t.unitLakh}/MLA
+                      </span>
+                    </div>
+                    <div className="flex flex-wrap items-center gap-1.5 text-[11px] tabular-nums text-[var(--text-muted)]">
+                      <span>Gen {assembly.gen} · SC {assembly.sc} · ST {assembly.st}</span>
+                      {womenQuota && (
+                        <span className="rounded bg-pink-500/15 px-1.5 py-0.5 font-bold text-pink-700 dark:text-pink-300">
+                          ♀ {computeWomenSeats(assembly.total)} (Art. 332A)
+                        </span>
+                      )}
+                      {assembly.sec26Target && (
+                        <span className="rounded bg-[var(--accent-bg)] px-1.5 py-0.5 font-semibold text-[var(--accent-text)]">
+                          Sec. 26: {assembly.total}→{assembly.sec26Target}
+                        </span>
+                      )}
+                    </div>
+                  </div>
+                );
+              })()}
             </div>
           </>
         ) : (

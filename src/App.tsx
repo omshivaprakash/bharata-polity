@@ -18,6 +18,7 @@ import {
   ChevronDown,
   ChevronUp,
   Info,
+  Building2,
 } from 'lucide-react';
 import {
   STATES_DATA,
@@ -38,12 +39,14 @@ import { StatesDataTable } from './components/StatesDataTable';
 import { StateComparator } from './components/StateComparator';
 import { SourcesDialog } from './components/SourcesDialog';
 import { ScrollStripWithArrows } from './components/ScrollStripWithArrows';
+import { StateAssembliesView } from './components/StateAssembliesView';
 
-type TabId = 'map' | 'parliament' | 'history' | 'compare' | 'fiscal' | 'guide' | 'table';
+type TabId = 'map' | 'parliament' | 'assemblies' | 'history' | 'compare' | 'fiscal' | 'guide' | 'table';
 
 const VALID_TABS = new Set<TabId>([
   'map',
   'parliament',
+  'assemblies',
   'history',
   'compare',
   'fiscal',
@@ -63,6 +66,7 @@ const VALID_METRICS = new Set<MapMetric>([
   'lsSeats',
   'seatChange',
   'rsSeats',
+  'mlaSeats',
   'citizensPerMp',
   'gsdp',
   'gst',
@@ -297,6 +301,7 @@ export function App() {
   const tabs: { id: TabId; label: string; icon: React.ReactNode }[] = [
     { id: 'map', label: t.tabMapPower, icon: <MapIcon className="h-4 w-4" aria-hidden="true" /> },
     { id: 'parliament', label: t.tabParliament, icon: <Landmark className="h-4 w-4" aria-hidden="true" /> },
+    { id: 'assemblies', label: 'State Assemblies (MLAs)', icon: <Building2 className="h-4 w-4" aria-hidden="true" /> },
     { id: 'history', label: t.tabHistoryCompare, icon: <History className="h-4 w-4" aria-hidden="true" /> },
     { id: 'compare', label: t.tabCompareStates, icon: <Scale className="h-4 w-4" aria-hidden="true" /> },
     { id: 'fiscal', label: t.tabFiscalEconomy, icon: <IndianRupee className="h-4 w-4" aria-hidden="true" /> },
@@ -774,6 +779,23 @@ export function App() {
               rsSeatsMap={rsSeatsMap}
               rsMode={rsMode}
               onRsModeChange={setRsMode}
+              womenQuota={womenQuota}
+            />
+          </div>
+        )}
+
+        {activeTab === 'assemblies' && (
+          <div role="tabpanel" aria-labelledby="tab-assemblies" className="flex flex-1 min-h-0 flex-col overflow-hidden">
+            <StateAssembliesView
+              lang={lang}
+              t={t}
+              selectedStateId={selectedStateId}
+              onSelectState={setSelectedStateId}
+              onOpenOnMap={(id) => {
+                setSelectedStateId(id);
+                setMapMetric('mlaSeats');
+                setActiveTab('map');
+              }}
               womenQuota={womenQuota}
             />
           </div>

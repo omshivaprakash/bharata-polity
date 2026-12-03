@@ -1,5 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import {
+  ASSEMBLY_SEATS,
   STATES_DATA,
   computeWebsterApportionment,
   computeWomenSeats,
@@ -88,6 +89,17 @@ export const StateComparator: React.FC<StateComparatorProps> = ({
         bVal: stateB.rsCurrent,
         aText: `${stateA.rsCurrent}`,
         bText: `${stateB.rsCurrent}`,
+      },
+      {
+        label: 'Vidhan Sabha (MLAs)',
+        aVal: ASSEMBLY_SEATS[stateA.id]?.total ?? 0,
+        bVal: ASSEMBLY_SEATS[stateB.id]?.total ?? 0,
+        aText: ASSEMBLY_SEATS[stateA.id]
+          ? `${ASSEMBLY_SEATS[stateA.id]!.total}${womenQuota ? ` (♀ ${computeWomenSeats(ASSEMBLY_SEATS[stateA.id]!.total)})` : ''}`
+          : 'No Assembly',
+        bText: ASSEMBLY_SEATS[stateB.id]
+          ? `${ASSEMBLY_SEATS[stateB.id]!.total}${womenQuota ? ` (♀ ${computeWomenSeats(ASSEMBLY_SEATS[stateB.id]!.total)})` : ''}`
+          : 'No Assembly',
       },
       {
         label: t.citizensPerMp,
