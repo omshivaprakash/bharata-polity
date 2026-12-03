@@ -1,0 +1,7 @@
+body { font-family: serif; line-height: 1.5; }
+h1, h2, h3 { font-family: sans-serif; line-height: 1.2; }
+h1 { page-break-before: always; }
+table { border-collapse: collapse; width: 100%; margin: 1em 0; font-size: 0.9em; }
+th, td { border-bottom: 1px solid #999; padding: 0.3em 0.4em; text-align: left; vertical-align: top; }
+blockquote { margin: 1em 1.5em; font-style: italic; }
+.takeaways { border-left: 3px solid #4a6fa5; padding-left: 0.8em; margin: 1.2em 0; }

@@ -9,7 +9,8 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "book": "bash book/build.sh"
   },
   "dependencies": {
     "d3-geo": "^3.1.1",

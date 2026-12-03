@@ -1,0 +1,21 @@
+---
+title: "Seats and Rupees"
+subtitle: "India's Delimitation and Fiscal Federalism Explained"
+author: "Omshivaprakash H L"
+lang: en-IN
+date: 2026
+rights: "© 2026 Omshivaprakash H L. All rights reserved."
+publisher: "TBD"          # Om or the organisation receiving proceeds
+identifier:
+  - scheme: ISBN-13
+    text: "TBD"           # EPUB ISBN from isbn.gov.in (print needs its own)
+subject: "Political Science / Government / Comparative; India"
+description: >
+  Why one MP in Kerala speaks for 18 lakh people while one in Bihar speaks
+  for over 30 lakh, how the 2026 delimitation debate could reshape
+  Parliament, and why a rupee of central tax paid in Maharashtra and in
+  Bihar comes back so differently. Built on the open data behind polity.page.
+# cover-image: book/cover.jpg   # add a 1600x2560 JPG before publishing
+css: book/book.css
+toc-depth: 1
+---
