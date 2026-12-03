@@ -42,6 +42,13 @@ import { ScrollStripWithArrows } from './components/ScrollStripWithArrows';
 import { StateAssembliesView } from './components/StateAssembliesView';
 
 type TabId = 'map' | 'parliament' | 'assemblies' | 'history' | 'compare' | 'fiscal' | 'guide' | 'table';
+type LightPalette = 'slate' | 'white' | 'sage';
+
+const PALETTE_OPTIONS: { id: LightPalette; label: string; swatch: string; border: string }[] = [
+  { id: 'slate', label: 'Cool Civic Slate', swatch: '#f4f6f9', border: '#1e3a5f' },
+  { id: 'white', label: 'Pure White Gallery', swatch: '#ffffff', border: '#0f172a' },
+  { id: 'sage', label: 'Parliament Mineral Sage', swatch: '#f4f7f6', border: '#115e59' },
+];
 
 const VALID_TABS = new Set<TabId>([
   'map',
@@ -114,6 +121,11 @@ export function App() {
       return 'dark';
     }
     return 'light';
+  });
+  const [palette, setPalette] = useState<LightPalette>(() => {
+    if (typeof window === 'undefined') return 'slate';
+    const saved = window.localStorage.getItem('polity-palette');
+    return saved === 'white' || saved === 'sage' || saved === 'slate' ? saved : 'slate';
   });
 
   const [activeTab, setActiveTab] = useState<TabId>(initial.tab);
@@ -194,6 +206,15 @@ export function App() {
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
   }, [theme]);
+
+  useEffect(() => {
+    document.documentElement.dataset.palette = palette;
+    try {
+      window.localStorage.setItem('polity-palette', palette);
+    } catch {
+      // ignore storage errors
+    }
+  }, [palette]);
 
   // Keep shareable URL query synced cleanly
   useEffect(() => {
@@ -394,6 +415,34 @@ export function App() {
                 {copiedShare ? t.copiedLink : t.copyShareLink}
               </span>
             </button>
+
+            {/* Light Palette Swatches (Slate / White / Sage) */}
+            <div
+              className="flex items-center gap-1 rounded-lg border border-[var(--border-strong)] bg-[var(--bg)] px-1.5 py-1"
+              role="group"
+              aria-label="Theme color palette"
+            >
+              {PALETTE_OPTIONS.map((opt) => {
+                const selected = theme === 'light' && palette === opt.id;
+                return (
+                  <button
+                    key={opt.id}
+                    type="button"
+                    aria-pressed={selected}
+                    aria-label={opt.label}
+                    title={opt.label}
+                    onClick={() => {
+                      setPalette(opt.id);
+                      if (theme === 'dark') setTheme('light');
+                    }}
+                    className={`h-4 w-4 rounded-full border-2 transition-transform cursor-pointer ${
+                      selected ? 'scale-110 ring-2 ring-[var(--accent)] ring-offset-1' : 'opacity-80 hover:opacity-100'
+                    }`}
+                    style={{ backgroundColor: opt.swatch, borderColor: opt.border }}
+                  />
+                );
+              })}
+            </div>
 
             {/* Theme Toggle */}
             <button
