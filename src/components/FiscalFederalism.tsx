@@ -139,7 +139,7 @@ export const FiscalFederalism: React.FC<FiscalFederalismProps> = ({
     : null;
 
   return (
-    <div className="flex h-full min-h-0 flex-col gap-2.5">
+    <div className="flex flex-col gap-2.5">
       {/* Compact Sub-navigation Bar */}
       <div className="flex shrink-0 items-center justify-between gap-2 rounded-xl border border-[var(--border)] bg-[var(--bg-elevated)] p-2">
         <ScrollStripWithArrows
@@ -174,9 +174,9 @@ export const FiscalFederalism: React.FC<FiscalFederalismProps> = ({
         <span className="hidden shrink-0 text-xs text-[var(--text-muted)] xl:inline">{t.fiscalTitle}</span>
       </div>
 
-      <div className="flex-1 min-h-0 overflow-y-auto pr-0.5">
+      <div>
         {subPane === 'formula' && (
-          <div className="grid h-full min-h-0 grid-cols-1 gap-3 lg:grid-cols-2">
+          <div className="grid grid-cols-1 gap-3 lg:grid-cols-2 lg:items-start">
             {/* 15th vs 16th Finance Commission Horizontal Formula */}
             <section className="flex flex-col justify-between rounded-xl border border-[var(--border)] bg-[var(--bg-elevated)] p-3.5 sm:p-4">
               <div>
@@ -249,11 +249,11 @@ export const FiscalFederalism: React.FC<FiscalFederalismProps> = ({
                 </div>
               </div>
 
-              <div className="mt-2 flex flex-1 min-h-0 items-center justify-center overflow-hidden">
+              <div className="mt-2 flex h-[270px] sm:h-[330px] items-center justify-center overflow-hidden">
                 <svg
                   viewBox="0 0 420 320"
                   preserveAspectRatio="xMidYMid meet"
-                  className="h-full w-auto max-h-[300px] max-w-full"
+                  className="h-full w-auto max-w-full"
                   role="img"
                   aria-label={t.powerVsEconomyTitle}
                 >

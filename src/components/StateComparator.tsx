@@ -170,8 +170,8 @@ export const StateComparator: React.FC<StateComparatorProps> = ({
   ];
 
   return (
-    <div className="flex h-full min-h-0 flex-col">
-      <section className="flex h-full min-h-0 flex-col rounded-xl border border-[var(--border)] bg-[var(--bg-elevated)] p-2.5 sm:p-4">
+    <div className="flex flex-col">
+      <section className="flex flex-col rounded-xl border border-[var(--border)] bg-[var(--bg-elevated)] p-2.5 sm:p-4">
         <div className="flex shrink-0 flex-col gap-1.5 lg:flex-row lg:items-start lg:justify-between">
           <div>
             <h2 className="text-sm font-bold text-[var(--text)] sm:text-lg">{t.stateCompareTitle}</h2>
@@ -234,7 +234,7 @@ export const StateComparator: React.FC<StateComparatorProps> = ({
         </div>
 
         {/* Comparison Bars in 2 Balanced Columns */}
-        <div className="mt-3 grid flex-1 min-h-0 grid-cols-1 gap-x-6 gap-y-1.5 overflow-y-auto pr-0.5 lg:grid-cols-2 lg:content-start">
+        <div className="mt-3 grid grid-cols-1 gap-x-6 gap-y-1.5 lg:grid-cols-2 lg:content-start">
           {metrics.map((m) => {
             const max = Math.max(m.aVal, m.bVal, 0.001);
             const aPct = (m.aVal / max) * 100;

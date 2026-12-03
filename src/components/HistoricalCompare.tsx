@@ -94,7 +94,7 @@ export const HistoricalCompare: React.FC<HistoricalCompareProps> = ({
   ];
 
   return (
-    <div className="flex h-full min-h-0 flex-col gap-2.5">
+    <div className="flex flex-col gap-2.5">
       {/* Sub-navigation for Non-Scroll Inspection */}
       <div className="flex shrink-0 flex-wrap items-center justify-between gap-1.5 rounded-xl border border-[var(--border)] bg-[var(--bg-elevated)] p-2">
         <ScrollStripWithArrows dir={getLanguageMeta(lang).dir} ariaLabel="Timeline and shift views" className="w-full min-w-0 lg:w-auto lg:flex-1">
@@ -149,7 +149,7 @@ export const HistoricalCompare: React.FC<HistoricalCompareProps> = ({
         )}
       </div>
 
-      <div className="flex-1 min-h-0 overflow-y-auto pr-0.5">
+      <div>
         {subPane === 'verdict' && (
           <section className="rounded-xl border border-[var(--border)] bg-[var(--bg-elevated)] p-3.5 sm:p-4">
             <div className="flex flex-wrap items-start justify-between gap-2">

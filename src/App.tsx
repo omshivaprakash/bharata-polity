@@ -140,7 +140,6 @@ export function App() {
   const [sourcesOpen, setSourcesOpen] = useState<boolean>(false);
   const [copiedShare, setCopiedShare] = useState<boolean>(false);
   const [eraNoteOpen, setEraNoteOpen] = useState<boolean>(false);
-  const [mobileMapView, setMobileMapView] = useState<'map' | 'detail'>('map');
   const [mobileScenarioOpen, setMobileScenarioOpen] = useState<boolean>(false);
   const [fiscalSubPane, setFiscalSubPane] = useState<FiscalSubPane | undefined>(undefined);
 
@@ -401,13 +400,13 @@ export function App() {
   };
 
   return (
-    <div className="h-dvh overflow-hidden flex flex-col bg-[var(--bg)] text-[var(--text)]">
+    <div className="min-h-dvh flex flex-col bg-[var(--bg)] text-[var(--text)]">
       <a href="#main-content" className="skip-link visually-hidden">
         {t.skipToContent}
       </a>
 
-      {/* Compact Non-Scroll Top Header */}
-      <header className="shrink-0 z-30 border-b border-[var(--border)] bg-[var(--bg-elevated)]/95 backdrop-blur">
+      {/* Sticky Top Header */}
+      <header className="sticky top-0 z-30 border-b border-[var(--border)] bg-[var(--bg-elevated)]/95 backdrop-blur">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-x-2 gap-y-1 px-2.5 py-1.5 sm:flex-nowrap sm:px-4">
           <div className="flex min-w-0 shrink-0 items-baseline gap-2 sm:shrink">
             <h1 className="truncate text-[15px] font-extrabold tracking-tight text-[var(--text)] sm:text-lg">
@@ -599,11 +598,11 @@ export function App() {
         </nav>
       </header>
 
-      {/* Main Content (Locked Viewport Non-Scroll Workspace) */}
+      {/* Main Content (Adaptive Scrollable Workspace for Generous Visualizations) */}
       <main
         id="main-content"
         tabIndex={-1}
-        className="mx-auto flex w-full max-w-7xl flex-1 min-h-0 flex-col gap-2.5 overflow-hidden px-3 py-2 sm:px-4"
+        className="mx-auto flex w-full max-w-7xl flex-1 flex-col gap-2.5 px-3 py-2 sm:px-4"
       >
         {/* Compact Global Delimitation Era / Scenario Control Bar */}
         {activeTab !== 'guide' && (
@@ -930,43 +929,33 @@ export function App() {
           <div
             role="tabpanel"
             aria-labelledby="tab-map"
-            className="flex flex-1 min-h-0 flex-col gap-2 overflow-hidden"
+            className="flex flex-1 flex-col gap-2.5"
           >
-            {/* Mobile-only Map vs State Details Switcher so neither card overlaps or requires window scroll */}
-            <div className="flex shrink-0 rounded-lg border border-[var(--border)] bg-[var(--bg-elevated)] p-0.5 text-xs lg:hidden">
+            {/* Mobile-only Quick Anchor Switcher (both panels visible & scrollable for full map size) */}
+            <div className="flex shrink-0 gap-1 rounded-lg border border-[var(--border)] bg-[var(--bg-elevated)] p-0.5 text-xs lg:hidden">
               <button
                 type="button"
-                aria-pressed={mobileMapView === 'map'}
-                onClick={() => setMobileMapView('map')}
-                className={`flex-1 rounded-md px-2.5 py-1 font-semibold cursor-pointer ${
-                  mobileMapView === 'map'
-                    ? 'bg-[var(--accent-bg)] text-[var(--accent-text)]'
-                    : 'text-[var(--text-muted)]'
-                }`}
+                onClick={() => document.getElementById('india-map-section')?.scrollIntoView({ behavior: 'smooth', block: 'start' })}
+                className="flex-1 rounded-md bg-[var(--accent-bg)] px-2.5 py-1 font-semibold text-[var(--accent-text)] cursor-pointer"
               >
                 {t.tabMapPower}
               </button>
               <button
                 type="button"
-                aria-pressed={mobileMapView === 'detail'}
-                onClick={() => setMobileMapView('detail')}
-                className={`flex-1 truncate rounded-md px-2.5 py-1 font-semibold cursor-pointer ${
-                  mobileMapView === 'detail'
-                    ? 'bg-[var(--accent-bg)] text-[var(--accent-text)]'
-                    : 'text-[var(--text-muted)]'
-                }`}
+                onClick={() => document.getElementById('state-detail-section')?.scrollIntoView({ behavior: 'smooth', block: 'start' })}
+                className="flex-1 truncate rounded-md px-2.5 py-1 font-semibold text-[var(--text-muted)] hover:bg-[var(--bg-subtle)] hover:text-[var(--text)] cursor-pointer"
               >
                 {getStateName(
                   selectedStateId,
                   lang,
                   STATES_DATA.find((s) => s.id === selectedStateId)?.name ?? selectedStateId
                 )}{' '}
-                ({eraSeats[selectedStateId] ?? '—'})
+                ({eraSeats[selectedStateId] ?? '—'}) ↓
               </button>
             </div>
 
-            <div className="flex-1 min-h-0 flex flex-col gap-3 overflow-hidden lg:grid lg:grid-cols-[minmax(0,1.25fr)_minmax(330px,0.9fr)]">
-              <div className={`${mobileMapView === 'map' ? 'flex' : 'hidden'} flex-1 min-h-0 flex-col overflow-hidden lg:flex`}>
+            <div className="flex flex-col gap-3 lg:grid lg:grid-cols-[minmax(0,1.25fr)_minmax(340px,0.9fr)] lg:items-start">
+              <div id="india-map-section" className="scroll-mt-28">
                 <IndiaMap
                   lang={lang}
                   t={t}
@@ -978,10 +967,12 @@ export function App() {
                   rsSeatsMap={rsSeatsMap}
                   highlightRegion={highlightRegion}
                   onHighlightRegionChange={setHighlightRegion}
-                  onOpenStateDetail={() => setMobileMapView('detail')}
+                  onOpenStateDetail={() =>
+                    document.getElementById('state-detail-section')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+                  }
                 />
               </div>
-              <div className={`${mobileMapView === 'detail' ? 'flex' : 'hidden'} flex-1 min-h-0 flex-col overflow-hidden lg:flex`}>
+              <div id="state-detail-section" className="scroll-mt-28">
                 <StateDetailCard
                   stateId={selectedStateId}
                   lang={lang}
@@ -997,7 +988,7 @@ export function App() {
         )}
 
         {activeTab === 'parliament' && (
-          <div role="tabpanel" aria-labelledby="tab-parliament" className="flex flex-1 min-h-0 flex-col overflow-hidden">
+          <div role="tabpanel" aria-labelledby="tab-parliament" className="flex flex-1 flex-col">
             <ParliamentHemicycle
               lang={lang}
               t={t}
@@ -1012,7 +1003,7 @@ export function App() {
         )}
 
         {activeTab === 'assemblies' && (
-          <div role="tabpanel" aria-labelledby="tab-assemblies" className="flex flex-1 min-h-0 flex-col overflow-hidden">
+          <div role="tabpanel" aria-labelledby="tab-assemblies" className="flex flex-1 flex-col">
             <StateAssembliesView
               lang={lang}
               t={t}
@@ -1033,7 +1024,7 @@ export function App() {
         )}
 
         {activeTab === 'history' && (
-          <div role="tabpanel" aria-labelledby="tab-history" className="flex flex-1 min-h-0 flex-col overflow-hidden">
+          <div role="tabpanel" aria-labelledby="tab-history" className="flex flex-1 flex-col">
             <HistoricalCompare
               lang={lang}
               t={t}
@@ -1046,13 +1037,13 @@ export function App() {
         )}
 
         {activeTab === 'compare' && (
-          <div role="tabpanel" aria-labelledby="tab-compare" className="flex flex-1 min-h-0 flex-col overflow-hidden">
+          <div role="tabpanel" aria-labelledby="tab-compare" className="flex flex-1 flex-col">
             <StateComparator lang={lang} t={t} womenQuota={womenQuota} />
           </div>
         )}
 
         {activeTab === 'fiscal' && (
-          <div role="tabpanel" aria-labelledby="tab-fiscal" className="flex flex-1 min-h-0 flex-col overflow-hidden">
+          <div role="tabpanel" aria-labelledby="tab-fiscal" className="flex flex-1 flex-col">
             <FiscalFederalism
               lang={lang}
               t={t}
@@ -1067,13 +1058,13 @@ export function App() {
         )}
 
         {activeTab === 'guide' && (
-          <div role="tabpanel" aria-labelledby="tab-guide" className="flex flex-1 min-h-0 flex-col overflow-hidden">
+          <div role="tabpanel" aria-labelledby="tab-guide" className="flex flex-1 flex-col">
             <CitizenGuide lang={lang} t={t} onNavigateTab={(nextTab) => setActiveTab(nextTab)} />
           </div>
         )}
 
         {activeTab === 'table' && (
-          <div role="tabpanel" aria-labelledby="tab-table" className="flex flex-1 min-h-0 flex-col overflow-hidden">
+          <div role="tabpanel" aria-labelledby="tab-table" className="flex flex-1 flex-col">
             <StatesDataTable
               lang={lang}
               t={t}

@@ -125,7 +125,7 @@ export const StateAssembliesView: React.FC<StateAssembliesViewProps> = ({
   const scenarioWomenActive = scenario === 'women332a' || scenario === 'expand50' || womenQuota;
 
   return (
-    <div className="flex h-full min-h-0 flex-col gap-2.5 overflow-hidden">
+    <div className="flex flex-col gap-2.5">
       {/* Compact Header & Sub-View Bar */}
       <div className="flex shrink-0 flex-col gap-1.5 rounded-xl border border-[var(--border)] bg-[var(--bg-elevated)] p-2 lg:flex-row lg:items-center lg:justify-between">
         <ScrollStripWithArrows dir={getLanguageMeta(lang).dir} ariaLabel="State assemblies views" className="min-w-0 lg:flex-1">
@@ -188,8 +188,8 @@ export const StateAssembliesView: React.FC<StateAssembliesViewProps> = ({
         </ScrollStripWithArrows>
       </div>
 
-      {/* Main Content Area (Contained Scroll Fallback Only) */}
-      <div className="flex-1 min-h-0 overflow-y-auto pr-0.5">
+      {/* Main Content Area */}
+      <div>
         {subPane === 'grid' && (
           <div className="space-y-2.5">
             {/* Key Answer Strip + Filter */}

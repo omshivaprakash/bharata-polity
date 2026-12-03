@@ -22,7 +22,6 @@ export const CitizenGuide: React.FC<CitizenGuideProps> = ({ lang, t, onNavigateT
   const [guideMode, setGuideMode] = useState<'theory' | 'qa'>('theory');
   const [chapterIdx, setChapterIdx] = useState<number>(0);
   const [speakingId, setSpeakingId] = useState<string | null>(null);
-  const [mobilePane, setMobilePane] = useState<'intro' | 'qa'>('qa');
   const ttsSupported = typeof window !== 'undefined' && 'speechSynthesis' in window;
 
   useEffect(() => {
@@ -76,7 +75,7 @@ export const CitizenGuide: React.FC<CitizenGuideProps> = ({ lang, t, onNavigateT
   const chapterSpeechText = `${activeChapter.title}. ${activeChapter.subtitle}. ${activeChapter.paragraphs.join(' ')}`;
 
   return (
-    <div className="flex h-full min-h-0 flex-col gap-2.5 overflow-hidden">
+    <div className="flex flex-col gap-2.5">
       {/* Top Reader Switcher & Saved Documentation Actions */}
       <div className="flex shrink-0 flex-wrap items-center justify-between gap-2 rounded-xl border border-[var(--border)] bg-[var(--bg-elevated)] p-2">
         <div className="flex flex-wrap items-center gap-1 text-xs">
@@ -129,7 +128,7 @@ export const CitizenGuide: React.FC<CitizenGuideProps> = ({ lang, t, onNavigateT
       </div>
 
       {guideMode === 'theory' ? (
-        <div className="flex-1 min-h-0 flex flex-col gap-2.5 overflow-hidden lg:grid lg:grid-cols-[290px_1fr]">
+        <div className="flex flex-col gap-2.5 lg:grid lg:grid-cols-[290px_1fr] lg:items-start">
           {/* Mobile Chapter Dropdown */}
           <div className="shrink-0 lg:hidden">
             <label htmlFor="theory-chapter-select" className="visually-hidden">
@@ -149,10 +148,10 @@ export const CitizenGuide: React.FC<CitizenGuideProps> = ({ lang, t, onNavigateT
             </select>
           </div>
 
-          {/* Desktop Chapter Navigation List */}
+          {/* Desktop Chapter Navigation List (Sticky while scrolling reading pane) */}
           <aside
             aria-label="Theory chapters"
-            className="hidden lg:flex lg:flex-col lg:min-h-0 lg:overflow-y-auto rounded-xl border border-[var(--border)] bg-[var(--bg-elevated)] p-2.5 space-y-1.5"
+            className="hidden lg:sticky lg:top-24 lg:flex lg:flex-col lg:max-h-[calc(100dvh-7.5rem)] lg:overflow-y-auto rounded-xl border border-[var(--border)] bg-[var(--bg-elevated)] p-2.5 space-y-1.5"
           >
             <div className="px-2 pb-1 text-[11px] font-bold uppercase tracking-wide text-[var(--text-muted)]">
               Sections &amp; Constitutional Theory
@@ -188,7 +187,7 @@ export const CitizenGuide: React.FC<CitizenGuideProps> = ({ lang, t, onNavigateT
           </aside>
 
           {/* Active Chapter Narrative Reader */}
-          <article className="flex flex-1 min-h-0 flex-col rounded-xl border border-[var(--border)] bg-[var(--bg-elevated)] p-4 sm:p-5 overflow-hidden">
+          <article className="flex flex-col rounded-xl border border-[var(--border)] bg-[var(--bg-elevated)] p-4 sm:p-5">
             <div className="flex shrink-0 flex-wrap items-start justify-between gap-3 border-b border-[var(--border)] pb-3">
               <div className="min-w-0 flex-1">
                 <div className="flex flex-wrap items-center gap-2 text-xs">
@@ -237,7 +236,7 @@ export const CitizenGuide: React.FC<CitizenGuideProps> = ({ lang, t, onNavigateT
               </div>
             </div>
 
-            <div className="flex-1 min-h-0 overflow-y-auto py-3 space-y-3.5 pr-1">
+            <div className="py-3 space-y-3.5">
               {activeChapter.paragraphs.map((p, idx) => (
                 <p key={idx} className="text-sm leading-relaxed text-[var(--text)]">
                   {p}
@@ -307,41 +306,9 @@ export const CitizenGuide: React.FC<CitizenGuideProps> = ({ lang, t, onNavigateT
           </article>
         </div>
       ) : (
-        <div className="flex flex-1 min-h-0 flex-col gap-2 overflow-hidden">
-          <div className="flex shrink-0 rounded-lg border border-[var(--border)] bg-[var(--bg-elevated)] p-0.5 text-xs lg:hidden">
-            <button
-              type="button"
-              aria-pressed={mobilePane === 'qa'}
-              onClick={() => setMobilePane('qa')}
-              className={`flex-1 rounded-md px-2.5 py-1 font-semibold cursor-pointer ${
-                mobilePane === 'qa'
-                  ? 'bg-[var(--accent-bg)] text-[var(--accent-text)]'
-                  : 'text-[var(--text-muted)]'
-              }`}
-            >
-              {t.tabCitizenGuide} (5 Q&amp;A)
-            </button>
-            <button
-              type="button"
-              aria-pressed={mobilePane === 'intro'}
-              onClick={() => setMobilePane('intro')}
-              className={`flex-1 rounded-md px-2.5 py-1 font-semibold cursor-pointer ${
-                mobilePane === 'intro'
-                  ? 'bg-[var(--accent-bg)] text-[var(--accent-text)]'
-                  : 'text-[var(--text-muted)]'
-              }`}
-            >
-              {t.fcFormulaTitle} &amp; {t.citizensPerMp}
-            </button>
-          </div>
-
-          <div className="flex-1 min-h-0 flex flex-col gap-3 overflow-hidden lg:grid lg:grid-cols-[0.88fr_1.12fr]">
-            {/* Hero Banner & Visual Citizen Diagrams */}
-            <section
-              className={`${
-                mobilePane === 'intro' ? 'flex' : 'hidden'
-              } flex-1 min-h-0 flex-col justify-between overflow-y-auto rounded-xl border border-[var(--border)] bg-[var(--accent-bg)] p-4 sm:p-5 lg:flex`}
-            >
+        <div className="flex flex-col gap-3 lg:grid lg:grid-cols-[0.88fr_1.12fr] lg:items-start">
+          {/* Hero Banner & Visual Citizen Diagrams */}
+          <section className="flex flex-col justify-between rounded-xl border border-[var(--border)] bg-[var(--accent-bg)] p-4 sm:p-5">
               <div>
                 <h2 className="text-lg font-extrabold text-[var(--accent-text)] sm:text-xl">
                   {t.guideHeroTitle}
@@ -414,12 +381,8 @@ export const CitizenGuide: React.FC<CitizenGuideProps> = ({ lang, t, onNavigateT
               </div>
             </section>
 
-            {/* Plain-Language Cards with Read-Aloud */}
-            <div
-              className={`${
-                mobilePane === 'qa' ? 'flex' : 'hidden'
-              } flex-1 min-h-0 flex-col gap-2.5 overflow-y-auto pr-0.5 lg:flex`}
-            >
+          {/* Plain-Language Cards with Read-Aloud */}
+          <div className="flex flex-col gap-2.5">
               {sections.map((sec, idx) => {
                 const speakKey = `qa-${idx}`;
                 const isSpeaking = speakingId === speakKey;
@@ -453,7 +416,6 @@ export const CitizenGuide: React.FC<CitizenGuideProps> = ({ lang, t, onNavigateT
                   </article>
                 );
               })}
-            </div>
           </div>
         </div>
       )}

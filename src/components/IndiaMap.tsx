@@ -355,7 +355,7 @@ export const IndiaMap: React.FC<IndiaMapProps> = ({
   const textDir = getLanguageMeta(lang).dir;
 
   return (
-    <div className="flex h-full min-h-0 flex-col gap-2 overflow-hidden">
+    <div className="flex flex-col gap-2">
       {/* Map Controls */}
       <div className="flex shrink-0 flex-col gap-1.5 rounded-xl border border-[var(--border)] bg-[var(--bg-elevated)] px-2.5 py-2">
         <div className="flex flex-wrap items-center justify-between gap-2">
@@ -429,7 +429,7 @@ export const IndiaMap: React.FC<IndiaMapProps> = ({
       </div>
 
       {/* Map Canvas */}
-      <div className="relative flex flex-1 min-h-0 flex-col overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--bg-elevated)] p-2 sm:p-2.5">
+      <div className="relative flex flex-col overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--bg-elevated)] p-2 sm:p-2.5">
         {loadError && (
           <div className="p-6 text-center text-sm text-[var(--loss)]">
             Map data failed to load ({loadError}).
@@ -437,14 +437,14 @@ export const IndiaMap: React.FC<IndiaMapProps> = ({
         )}
 
         {(!geoCollection || (mapLayer === 'pc' && !pcCollection)) && !loadError && (
-          <div className="flex flex-1 min-h-0 items-center justify-center text-sm text-[var(--text-muted)]">
+          <div className="flex h-[380px] sm:h-[460px] items-center justify-center text-sm text-[var(--text-muted)]">
             Loading India Map...
           </div>
         )}
 
         {geoCollection && (mapLayer === 'states' || pcCollection) && (
-          <div className="relative flex flex-1 min-h-0 flex-col overflow-hidden">
-            <div className="flex flex-1 min-h-0 w-full items-center justify-center overflow-hidden">
+          <div className="relative flex flex-col">
+            <div className="flex h-[390px] sm:h-[490px] lg:h-[clamp(440px,62dvh,640px)] w-full items-center justify-center overflow-hidden">
               <svg
                 viewBox="0 0 580 640"
                 preserveAspectRatio="xMidYMid meet"

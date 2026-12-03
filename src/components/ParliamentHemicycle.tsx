@@ -142,7 +142,6 @@ export const ParliamentHemicycle: React.FC<ParliamentHemicycleProps> = ({
   });
   const [hoverSeat, setHoverSeat] = useState<SeatDot | null>(null);
   const [rightPane, setRightPane] = useState<'coalition' | 'balance'>('coalition');
-  const [mobilePane, setMobilePane] = useState<'chambers' | 'simulator'>('chambers');
 
   const regionLabels: Record<RegionId, string> = {
     north: t.regionNorth,
@@ -290,41 +289,31 @@ export const ParliamentHemicycle: React.FC<ParliamentHemicycleProps> = ({
   }
 
   return (
-    <div className="flex h-full min-h-0 flex-col gap-2 overflow-hidden">
-      {/* Mobile-only pane switcher so chambers never overlap simulator */}
-      <div className="flex shrink-0 rounded-lg border border-[var(--border)] bg-[var(--bg-elevated)] p-0.5 text-xs lg:hidden">
+    <div className="flex flex-col gap-2.5">
+      {/* Mobile-only quick jump bar (both Chambers & Coalition Simulator stay visible and spacious) */}
+      <div className="flex shrink-0 gap-1 rounded-lg border border-[var(--border)] bg-[var(--bg-elevated)] p-0.5 text-xs lg:hidden">
         <button
           type="button"
-          aria-pressed={mobilePane === 'chambers'}
-          onClick={() => setMobilePane('chambers')}
-          className={`flex-1 rounded-md px-2.5 py-1 font-semibold cursor-pointer ${
-            mobilePane === 'chambers'
-              ? 'bg-[var(--accent-bg)] text-[var(--accent-text)]'
-              : 'text-[var(--text-muted)]'
-          }`}
+          onClick={() => document.getElementById('parliament-chambers-section')?.scrollIntoView({ behavior: 'smooth', block: 'start' })}
+          className="flex-1 rounded-md bg-[var(--accent-bg)] px-2.5 py-1 font-semibold text-[var(--accent-text)] cursor-pointer"
         >
           {t.lokSabha} &amp; {t.rajyaSabha}
         </button>
         <button
           type="button"
-          aria-pressed={mobilePane === 'simulator'}
-          onClick={() => setMobilePane('simulator')}
-          className={`flex-1 rounded-md px-2.5 py-1 font-semibold cursor-pointer ${
-            mobilePane === 'simulator'
-              ? 'bg-[var(--accent-bg)] text-[var(--accent-text)]'
-              : 'text-[var(--text-muted)]'
-          }`}
+          onClick={() => document.getElementById('parliament-simulator-section')?.scrollIntoView({ behavior: 'smooth', block: 'start' })}
+          className="flex-1 rounded-md px-2.5 py-1 font-semibold text-[var(--text-muted)] hover:bg-[var(--bg-subtle)] hover:text-[var(--text)] cursor-pointer"
         >
-          {t.coalitionTitle}
+          {t.coalitionTitle} ↓
         </button>
       </div>
 
-      <div className="flex-1 min-h-0 flex flex-col gap-3 overflow-hidden lg:grid lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)]">
+      <div className="flex flex-col gap-3 lg:grid lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:items-start">
         {/* Left Column: Both Chambers + Hover Strip */}
-        <div className={`${mobilePane === 'chambers' ? 'flex' : 'hidden'} flex-1 min-h-0 flex-col gap-2 overflow-hidden lg:flex`}>
-          <div className="grid flex-1 min-h-0 grid-rows-2 gap-2">
+        <div id="parliament-chambers-section" className="scroll-mt-28 flex flex-col gap-2.5">
+          <div className="grid grid-cols-1 gap-2.5">
           {/* Lok Sabha Chamber */}
-          <section className="flex min-h-0 flex-col rounded-xl border border-[var(--border)] bg-[var(--bg-elevated)] p-2.5 sm:p-3">
+          <section className="flex flex-col rounded-xl border border-[var(--border)] bg-[var(--bg-elevated)] p-2.5 sm:p-3">
             <div className="mb-1 flex shrink-0 flex-wrap items-center justify-between gap-2">
               <h2 className="text-sm font-bold text-[var(--text)] sm:text-base">
                 {t.lokSabha} ({totalLs} {t.seats})
@@ -341,7 +330,7 @@ export const ParliamentHemicycle: React.FC<ParliamentHemicycleProps> = ({
               </p>
             </div>
 
-            <div className="flex flex-1 min-h-0 items-center justify-center overflow-hidden">
+            <div className="flex h-[200px] sm:h-[240px] lg:h-[235px] items-center justify-center overflow-hidden">
               <svg
                 viewBox="0 0 440 212"
                 preserveAspectRatio="xMidYMid meet"
@@ -419,7 +408,7 @@ export const ParliamentHemicycle: React.FC<ParliamentHemicycleProps> = ({
               </div>
             </div>
 
-            <div className="flex flex-1 min-h-0 items-center justify-center overflow-hidden">
+            <div className="flex h-[200px] sm:h-[240px] lg:h-[235px] items-center justify-center overflow-hidden">
               <svg
                 viewBox="0 0 440 212"
                 preserveAspectRatio="xMidYMid meet"
@@ -469,7 +458,7 @@ export const ParliamentHemicycle: React.FC<ParliamentHemicycleProps> = ({
       </div>
 
       {/* Right Column: Coalition Simulator & North-South Comparison */}
-      <div className={`${mobilePane === 'simulator' ? 'flex' : 'hidden'} flex-1 min-h-0 flex-col gap-2 rounded-xl border border-[var(--border)] bg-[var(--bg-elevated)] p-3 sm:p-4 lg:flex`}>
+      <div id="parliament-simulator-section" className="scroll-mt-28 flex flex-col gap-2 rounded-xl border border-[var(--border)] bg-[var(--bg-elevated)] p-3 sm:p-4">
         <div className="flex shrink-0 rounded-lg border border-[var(--border)] bg-[var(--bg)] p-0.5 text-xs">
           <button
             type="button"
@@ -497,7 +486,7 @@ export const ParliamentHemicycle: React.FC<ParliamentHemicycleProps> = ({
           </button>
         </div>
 
-        <div className="flex-1 min-h-0 overflow-y-auto pr-0.5">
+        <div>
           {rightPane === 'coalition' ? (
             <div className="space-y-3">
               <div className="flex flex-wrap items-start justify-between gap-2">
