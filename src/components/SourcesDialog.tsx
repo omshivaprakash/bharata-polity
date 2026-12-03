@@ -10,6 +10,39 @@ interface SourcesDialogProps {
 
 const SOURCE_GROUPS = [
   {
+    category: 'Official Gazette Notifications, Bills & ECI Orders',
+    items: [
+      {
+        title: 'e-Gazette: Constitution (106th Amendment) Act, 2023 — 33% Women’s Reservation PDF',
+        url: 'https://egazette.gov.in/WriteReadData/2023/249053.pdf',
+      },
+      {
+        title: 'e-Gazette: MP Allowances Revision (G.S.R. 204(E), Mar 27, 2025 PDF)',
+        url: 'https://egazette.gov.in/WriteReadData/2025/262026.pdf',
+      },
+      {
+        title: 'Digital Sansad — Official Member Salary, Allowances & Facilities (G.S.R. 188(E) eff. Apr 1, 2023)',
+        url: 'https://sansad.in/rs/members/for-members?2',
+      },
+      {
+        title: 'PIB Press Release — ECI Assam Final Delimitation Order (Aug 11, 2023)',
+        url: 'https://www.pib.gov.in/PressReleaseIframePage.aspx?PRID=1947865',
+      },
+      {
+        title: 'ECI — Jammu & Kashmir Delimitation Commission Final Order (May 2022)',
+        url: 'https://hindi.eci.gov.in/files/file/11284-delimitation-commission-finalises-the-delimitation-order-today/',
+      },
+      {
+        title: 'PRS Legislative Research — Delimitation (Second) Bill, 2026 & 84th Amendment Summary',
+        url: 'https://prsindia.org/billtrack/the-delimitation-second-bill-2026',
+      },
+      {
+        title: 'Union Budget India — Demand No. 82 (Rajya Sabha Secretariat & MPs PDF)',
+        url: 'https://www.indiabudget.gov.in/doc/eb/sbe82.pdf',
+      },
+    ],
+  },
+  {
     category: 'Lok Sabha, Rajya Sabha & Delimitation History (1952–2026)',
     items: [
       {

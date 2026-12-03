@@ -1381,7 +1381,7 @@ const ASSEMBLY_VALUES = Object.values(ASSEMBLY_SEATS).filter(
 );
 
 export const MP_PAY_2025 = {
-  // Ministry of Parliamentary Affairs Gazette Notification (effective Apr 1, 2025; +24% CII-linked revision)
+  // Ministry of Parliamentary Affairs Gazette G.S.R. 188(E) & 204(E) (notified Mar 2025; +24% CII-linked revision eff. Apr 1, 2023)
   basicMonthlyRs: 124000,
   constituencyMonthlyRs: 87000,
   officeMonthlyRs: 75000,

@@ -620,10 +620,18 @@ export const FiscalFederalism: React.FC<FiscalFederalismProps> = ({
             <section className="rounded-xl border border-[var(--border)] bg-[var(--bg-elevated)] p-3.5 sm:p-4 space-y-3">
               <div>
                 <h3 className="text-base font-bold text-[var(--text)]">
-                  How Citizen Tax Pays for Parliament &amp; MPs (Apr 2025 Revision)
+                  How Citizen Tax Pays for Parliament &amp; MPs (Mar 2025 Gazette Revision)
                 </h3>
                 <p className="mt-0.5 text-xs text-[var(--text-muted)]">
-                  Notified Mar 2025 (+24% CII-linked hike effective Apr 1, 2025). Expanding Parliament under delimitation adds recurring salaries &amp; MPLADS commitments.
+                  G.S.R. 188(E) &amp; 204(E) (+24% CII-linked hike, eff. Apr 1, 2023). Expanding Parliament under delimitation adds recurring salaries &amp; MPLADS commitments.{' '}
+                  <a
+                    href="https://egazette.gov.in/WriteReadData/2025/262026.pdf"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="font-semibold text-[var(--primary)] underline"
+                  >
+                    e-Gazette PDF ↗
+                  </a>
                 </p>
               </div>
 

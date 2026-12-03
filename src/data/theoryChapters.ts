@@ -8,6 +8,11 @@ export type TheorySectionTab =
   | 'guide'
   | 'table';
 
+export interface OfficialLink {
+  label: string;
+  url: string;
+}
+
 export interface TheoryChapter {
   id: string;
   number: string;
@@ -18,154 +23,191 @@ export interface TheoryChapter {
   targetLabel: string;
   paragraphs: string[];
   keyTakeaways: string[];
+  officialSources: OfficialLink[];
 }
 
 export const THEORY_CHAPTERS: TheoryChapter[] = [
   {
     id: 'foundations',
     number: '01',
-    title: 'Equal Citizens vs. Federal States',
-    subtitle: 'Why representation in a heterogeneous union creates a constitutional dilemma',
+    title: 'One Citizen vs. One State: Why India Froze Its Seats',
+    subtitle: 'How diverging fertility rates turned a 1976 temporary pause into a fifty-year dilemma',
     articles: 'Articles 81, 82 & 330',
     targetTab: 'compare',
     targetLabel: 'Open State Comparator',
     paragraphs: [
-      'Every large democracy faces a core institutional trade-off between two competing ideals: equal weight for every individual vote ("One Person, One Vote, One Value" under Article 81(2)(a)) and fair protection for states in a federation. When all regions grow at similar demographic speeds, periodic census reapportionment satisfies both.',
-      'In India, however, fertility rates diverged sharply after 1971. Southern and coastal states invested heavily in primary healthcare, women’s education, and family planning, bringing their Total Fertility Rate (TFR) down to 1.6–1.8. Meanwhile, several North and Central Indian states retained higher growth trajectories longer. Reapportioning Parliament strictly on current headcounts shifts seats rapidly away from low-fertility states.',
-      'To protect family-planning incentives without breaking federalism, the 42nd Constitutional Amendment (1976) suspended decennial inter-state reallocation under Article 82 and locked Lok Sabha totals to the 1971 Census—creating today’s gap where one MP represents ~18–20 lakh people in Kerala or Tamil Nadu versus ~30–33+ lakh in Bihar, Uttar Pradesh, or Rajasthan.',
+      'How do you divide seats in Parliament when one half of the country slows its population growth decades before the other? India’s Constitution makes two promises that pull in opposite directions: Article 81(2)(a) asks for roughly equal voters behind every MP, while Article 82 expects seats to be updated after every ten-year census.',
+      'That worked smoothly until the 1970s. Once southern and coastal states brought fertility down toward replacement levels (1.6–1.8 children per woman) far ahead of northern and central states (2.4+ for much longer), regular census updates would have rewarded slower family-planning progress with extra MPs and penalized states that controlled population early.',
+      'In 1976, the 42nd Constitutional Amendment suspended inter-state seat changes and locked Lok Sabha allocations to the 1971 Census. Fifty years later, one MP in Kerala or Tamil Nadu speaks for about 18–20 lakh residents, whereas one MP in Bihar, Uttar Pradesh, or Rajasthan speaks for 30–33 lakh or more.',
     ],
     keyTakeaways: [
-      'Art. 81(2)(a) seeks uniform population-to-seat ratios across states; Art. 82 mandates post-Census readjustment.',
-      'Diverging TFRs since 1971 make fixed-seat apportionment a trade-off between voter parity and federal stability.',
-      'High-GSDP industrial states subsidize national taxes while carrying smaller per-capita demographic representation.',
+      'Article 81(2)(a) seeks equal voter weight; Article 82 mandates census-based readjustment.',
+      'The 1976 freeze avoided punishing early population stabilization, at the cost of growing per-MP inequality.',
+      'Use the State Comparator to weigh each state’s voter count against its GSDP and GST contribution.',
+    ],
+    officialSources: [
+      { label: 'Election Commission — Delimitation Overview', url: 'https://www.eci.gov.in/' },
+      { label: 'Carnegie: India’s Representation Crisis (2019)', url: 'https://carnegieendowment.org/research/2019/03/indias-emerging-crisis-of-representation' },
     ],
   },
   {
     id: 'lok-sabha-map',
     number: '02',
-    title: 'Lok Sabha Apportionment & 543 Constituencies',
-    subtitle: 'How India maps 1952 → 1967 → 1971 Freeze → Post-2026 & 132nd Bill models',
+    title: 'Mapping Lok Sabha: 1952 to 2026',
+    subtitle: 'Inside the 36-state map, 543 constituencies, and four future seat formulas',
     articles: '84th & 87th Amendments · Art. 330A',
     targetTab: 'map',
     targetLabel: 'Explore India Map',
     paragraphs: [
-      'The India Map & State Power explorer tracks both all 36 States/Union Territories and the 543 individual Parliamentary Constituencies across historical eras and modern reform models: 1952 (489 seats prior to the 1956 States Reorganisation), 1967 (520 seats), the Current 543-seat freeze (412 General, 84 SC, 47 ST), and four prospective formulas.',
-      'Under the 84th Amendment (2001) and 87th Amendment (2003), total Lok Sabha seats per state stay locked to 1971 levels until post-2026, yet internal constituency borders were freshly redrawn in 2008 using the 2001 Census. By contrast, a pure Fixed-543 population reapportionment via Webster / Sainte-Laguë (Q = Pop / (2s + 1)) strips ~24–26 raw seats from South India and shifts them to the Hindi Heartland.',
-      'Two alternative compromises avoid raw seat losses: (a) No-Loss Expansion to ~848 seats raises fast-growing states while keeping every state’s 1971 count as a floor (though Southern vote-share still falls from 23.8% toward ~19%); or (b) the Constitution (132nd Amendment) Bill, 2026 (passed Lok Sabha 363–166 on Dec 1, 2026), which enlarges every state proportionally by +50% (~815–850 ceiling) and freezes inter-state shares until 2051 while enabling 33% Women’s Reservation (Article 330A / 106th Amendment).',
+      'The India Map lets you inspect all 36 States/UTs alongside all 543 Parliamentary Constituencies across seven benchmarks: 1952 (489 seats prior to the States Reorganisation Act), 1967 (520 seats), today’s 543-seat freeze (412 General, 84 SC, 47 ST), and four prospective formulas.',
+      'Under the 84th Amendment (2001), state seat totals remain frozen at 1971 numbers until the first census after 2026. Wait for the distinction in the 87th Amendment (2003): internal constituency borders were freshly redrawn in 2008 using the 2001 Census, even though state totals stayed untouched.',
+      'Looking ahead, a Fixed-543 reapportionment using 2026 population projections shifts ~24–26 raw seats out of South India. A No-Loss Expansion (~848 seats) keeps every state’s current floor yet still shrinks southern share from 23.8% toward ~19%. By contrast, the 132nd Amendment Bill (passed Lok Sabha 363–166 on Dec 1, 2026) expands every state uniformly by +50% and freezes inter-state shares until 2051 while enabling 33% Women’s Reservation (Art. 330A).',
     ],
     keyTakeaways: [
-      'Current 543 split: 412 General, 84 SC (15.5%), 47 ST (8.7%).',
-      'Webster/Sainte-Laguë Q = P/(2s+1) avoids large-state bias when apportioning whole-number seats.',
-      'Women’s 33% reservation (Art. 330A) activates only after the post-2026 Census and Delimitation.',
+      'Today’s 543 seats break down into 412 General, 84 SC, and 47 ST constituencies.',
+      'Webster / Sainte-Laguë apportionment assigns seats iteratively using Q = Pop / (2s + 1).',
+      'Article 330A (106th Amendment, 2023) reserves one-third of Lok Sabha seats for women once Census and delimitation finish.',
+    ],
+    officialSources: [
+      { label: '106th Amendment Act 2023 (e-Gazette PDF)', url: 'https://egazette.gov.in/WriteReadData/2023/249053.pdf' },
+      { label: 'PRS: Delimitation (Second) Bill, 2026', url: 'https://prsindia.org/billtrack/the-delimitation-second-bill-2026' },
+      { label: 'PRS: 84th Amendment Summary', url: 'https://prsindia.org/billtrack/prs-products/prs-bill-summary-1776322465' },
     ],
   },
   {
     id: 'parliament-veto',
     number: '03',
-    title: 'Bicameral Chambers & Article 368 Federal Veto',
-    subtitle: 'Why government formation and constitutional amendments follow very different rules',
+    title: 'Lok Sabha, Rajya Sabha & the Article 368 Lock',
+    subtitle: 'Why winning a national majority is not enough to rewrite India’s federal rules',
     articles: 'Article 79, Fourth Schedule & Article 368',
     targetTab: 'parliament',
     targetLabel: 'Open Parliament Hemicycles',
     paragraphs: [
-      'Indian national legislation runs through two unequal but interdependent chambers. Forming or unseating the Union Council of Ministers depends solely on securing a simple majority (>50%) in the Lok Sabha (272 of 543 currently; 425 of 848 if expanded). Under unadjusted 2026 population weights, North and Central Indian states alone approach single-region Lok Sabha governing dominance.',
-      'The Rajya Sabha (245 seats: 233 indirectly elected by State MLAs under the Fourth Schedule + 12 Presidential nominees; 123 simple majority, 164 two-thirds) acts as the Council of States. Switching the chamber view to "2026 Prop." shows how re-weighting Rajya Sabha strictly by 2026 populations would further diminish smaller/Southern state insulation.',
-      'Crucially, amending federal clauses—including Parliament apportionment (Articles 81–82), State Assembly rules (Article 170), GST structures, or Finance Commission authority—triggers the triple lock of Article 368: at least two-thirds present and voting in BOTH Lok Sabha and Rajya Sabha, PLUS ratification by at least half of all State Legislative Assemblies (≥14 of 28 States).',
+      'A Union government survives on a simple majority (>50%) in the Lok Sabha alone (272 seats out of 543 today, or 425 out of 848). If seats are redistributed purely by 2026 populations, North and Central India together come close to forming a governing majority on their own.',
+      'The Rajya Sabha (245 seats: 233 elected by state MLAs under the Fourth Schedule plus 12 Presidential nominees; 123 simple majority, 164 two-thirds) represents the states rather than single constituencies. Switching the simulator to 2026 Prop. shows how re-weighting upper-house seats by population would further erode smaller states’ leverage.',
+      'Amending federal provisions of the Constitution is deliberately difficult. Under Article 368, changing parliamentary representation, State Assembly limits, GST powers, or Finance Commission rules requires three approvals at once: a 2/3rds special majority in Lok Sabha, a 2/3rds special majority in Rajya Sabha, and ratification by at least half of all State Assemblies (14 or more of 28 states).',
     ],
     keyTakeaways: [
-      'Lok Sabha governs executive survival (>50%); Art. 368 protects federalism via 2/3 LS + 2/3 RS + ≥14 States.',
-      'No single region can rewrite India’s federal compact without broad cross-regional legislative ratification.',
+      'Lok Sabha simple majority decides who governs; Article 368 guards the federal compact.',
+      'Triple-lock amendments require 2/3rds LS + 2/3rds RS + at least 14 State Legislatures.',
+    ],
+    officialSources: [
+      { label: 'Digital Sansad (Parliament of India)', url: 'https://sansad.in/' },
+      { label: 'ECI Constitutional & Legal Frame', url: 'https://www.eci.gov.in/' },
     ],
   },
   {
     id: 'state-assemblies',
     number: '04',
-    title: 'State Assemblies (Vidhan Sabhas) & Local Elections',
-    subtitle: 'Why states don’t lose MLAs to other states—but face huge rural-to-urban shifts inside',
+    title: 'What Happens to State Assemblies & State Elections?',
+    subtitle: 'States do not lose MLAs to other states, but boundaries shift sharply from villages to cities',
     articles: 'Articles 170, 332 & 332A · AP Reorg Act Sec. 26',
     targetTab: 'assemblies',
     targetLabel: 'Open State Assemblies',
     paragraphs: [
-      'Delimitation affects State Legislative Assemblies (4,123 elected MLAs across 28 States + Delhi, Puducherry, and J&K: 2,941 General, 614 SC, 568 ST) very differently from Parliament. Because Article 170 freezes total assembly seats within each state independently, a slow-growing state like Tamil Nadu (234 MLAs) or Kerala (140 MLAs) does NOT surrender MLA seats to Uttar Pradesh (403 MLAs) or Bihar (243 MLAs).',
-      'What DOES transform state politics is within-state boundary redrawing (enabled by the 87th Amendment). In Karnataka’s 2008 delimitation on the 2001 Census, total MLAs stayed 224—yet Bengaluru Urban surged from 16 to 28 MLAs while rural districts dropped from 194 to 174. Post-2026 delimitation will drive similar urban gains across Bengaluru, Mumbai MMR, Thane, Pune, Hyderabad, Chennai, and NCR.',
-      'Reservation lines shift too: ECI’s August 2023 Assam delimitation kept 126 total seats while increasing SC (8→9) and ST (16→19), and J&K’s 2022 Commission expanded seats 83→90 adding its first 9 ST seats. Post-Census delimitation also triggers Article 332A (reserving 1,367 women MLAs—33% of every assembly), puts UP’s 403 seats up against Article 170(1)’s 500-MLA ceiling if expanded +50% (605), and awaits AP Reorganisation Act Section 26 expansion for Andhra Pradesh (175→225) and Telangana (119→153).',
+      'A common worry is that slow-growing states will lose seats in their own State Legislative Assemblies (Vidhan Sabhas). That does not happen. Across 4,123 elected MLAs in 31 legislated assemblies (28 states plus Delhi, Puducherry, and J&K: 2,941 General, 614 SC, 568 ST), Article 170 fixes total assembly sizes per state independently between 60 and 500 seats (with special lower numbers for small states like Goa 40, Mizoram 40, and Sikkim 32).',
+      'What does change state politics is boundary movement inside each state. In 2008, Karnataka kept 224 MLAs total, yet Bengaluru Urban jumped from 16 to 28 seats while rural Karnataka shrank from 194 to 174. The next delimitation will shift MLA seats similarly inside Maharashtra (Mumbai MMR, Thane, Pune), Telangana (Hyderabad), Tamil Nadu (Chennai), and NCR.',
+      'SC/ST reservations also update inside frozen totals: in Assam’s August 2023 ECI order, total MLAs stayed 126 while SC seats rose (8→9) and ST seats rose (16→19); in May 2022, J&K’s Commission raised elected seats 83→90 with 7 SC and its first 9 ST seats. Post-Census delimitation will also activate Article 332A (33% Women’s Reservation: 1,367 seats), bump UP’s 403 seats against Article 170(1)’s 500-MLA ceiling if expanded +50%, and unlock AP (175→225) and Telangana (119→153) under Section 26 of the AP Reorganisation Act, 2014.',
     ],
     keyTakeaways: [
-      'Inter-state freeze protects state assembly totals, but internal urban growth reshapes rural vs. metro MLA coalitions.',
-      'Article 170(1) caps any State Assembly at 500 seats (constraining a +50% UP expansion unless amended).',
-      'Article 332A reserves 1/3rd of every Vidhan Sabha (1,367 seats nationwide) upon delimitation.',
+      'Article 170 protects each state’s total MLA count from cross-state shifts, while urbanization redraws seats within states.',
+      'UP (403 MLAs) hits the 500-seat constitutional ceiling under any +50% assembly expansion unless Article 170 is amended.',
+      'Article 332A reserves 1,367 women MLAs (33%) once Census + Delimitation takes effect.',
+    ],
+    officialSources: [
+      { label: 'PIB: ECI Final Order for Assam (Aug 11, 2023)', url: 'https://www.pib.gov.in/PressReleaseIframePage.aspx?PRID=1947865' },
+      { label: 'ECI: J&K Delimitation Commission Final Order (May 2022)', url: 'https://hindi.eci.gov.in/files/file/11284-delimitation-commission-finalises-the-delimitation-order-today/' },
+      { label: '106th Amendment Act 2023 (e-Gazette PDF)', url: 'https://egazette.gov.in/WriteReadData/2023/249053.pdf' },
     ],
   },
   {
     id: 'losers-and-votes',
     number: '05',
-    title: 'Power Loss Analysis & Party Voting Record (1976–2026)',
-    subtitle: 'Distinguishing raw MP cuts from percentage dilution alongside parliamentary vote tallies',
+    title: 'Who Loses Power & How Parties Actually Voted (1976–2026)',
+    subtitle: 'Checking both raw seat cuts and percentage dilution alongside Parliament’s recorded division tallies',
     articles: '42nd, 84th, 106th, 131st & 132nd Bills',
     targetTab: 'history',
     targetLabel: 'View Voting History',
     paragraphs: [
-      'Evaluating whether a state "loses power" requires measuring two metrics together: (1) Raw Seat Change under a Fixed 543 cap (direct loss of MPs from slower-growing states), and (2) Relative Percentage Share Change under an 848-seat no-loss expansion (percentage power dilution from -15% to -22% even when zero raw seats are cut).',
-      'Recorded parliamentary votes show striking historical shifts in party coalitions across five landmarks: the 1976 42nd Amendment passed 366–4 under Emergency rule (INC & CPI for; 4 dissenting MPs against); the 2001–03 84th/87th Amendments commanded near-unanimous bipartisan consensus extending the freeze post-2026; and the Sep 2023 106th Women’s Reservation Act passed 454–2 (only AIMIM opposed over OBC/Muslim sub-quotas).',
-      'In April 2026, the Constitution (131st Amendment) Bill proposing 2011-census reapportionment was defeated in Lok Sabha 298–230 (short of the 352 special majority). Seven months later on December 1, 2026, the 132nd Amendment Bill switched to a uniform +50% expansion across every State/UT with a 2051 inter-state freeze—passing Lok Sabha 363–166 (1 abstention) as DMK (22) and NCP(SP) (7) crossed into support while INC, SP, RJD, Left, BRS, BJD, and allies opposed.',
+      'To see whether a state loses power after delimitation, check two numbers side by side: raw seats gained or lost if Parliament stays fixed at 543, and percentage share dilution if Parliament grows to 848 with current seats protected. Under an 848-seat expansion, slower-growing states keep every seat yet still lose 15%–22% of their relative voting weight.',
+      'Parliament’s voting record shows shifting coalitions across five decades. In November 1976, the 42nd Amendment passed 366–4 (INC and CPI supporting during the Emergency). In 2001–03, the 84th and 87th Amendments passed with broad multi-party agreement across NDA, INC, and the Left. In September 2023, the 106th Women’s Reservation Act passed Lok Sabha 454–2 (only AIMIM opposed, asking for OBC and Muslim sub-quotas).',
+      'In April 2026, the Constitution (131st Amendment) Bill proposing 2011-census reapportionment was defeated in Lok Sabha 298–230 (short of the 352 special majority required). On December 1, 2026, the revised 132nd Amendment Bill (+50% uniform expansion across every unit + 2051 freeze) cleared Lok Sabha 363–166 (1 abstention), with DMK (22 MPs) and NCP(SP) (7 MPs) voting in favor alongside NDA while INC, SP, RJD, Left, BRS, BJD, and allies opposed.',
     ],
     keyTakeaways: [
-      'Power loss occurs both via raw seat reductions (at 543) and vote-share dilution (at 848).',
-      '131st Bill (Apr 2026) failed 298–230; 132nd Bill (+50% + 2051 Freeze) cleared Lok Sabha 363–166 in Dec 2026.',
+      'Share dilution (-15% to -22%) happens even under "no-loss" seat floors unless expansion is uniform.',
+      '131st Bill fell 54 votes short in April 2026; the +50% / 2051 freeze formula passed Lok Sabha in December 2026.',
+    ],
+    officialSources: [
+      { label: 'PRS: Delimitation (Second) Bill, 2026', url: 'https://prsindia.org/billtrack/the-delimitation-second-bill-2026' },
+      { label: 'PRS: 84th Constitutional Amendment (2001)', url: 'https://prsindia.org/billtrack/prs-products/prs-bill-summary-1776322465' },
+      { label: 'Digital Sansad — Parliamentary Debates', url: 'https://sansad.in/' },
     ],
   },
   {
     id: 'fiscal-federalism',
     number: '06',
-    title: 'Fiscal Federalism: 15th vs. 16th FC & Cesses',
-    subtitle: 'How India collects central taxes and redistributes the divisible pool',
+    title: 'How Central Taxes Are Split (15th vs. 16th FC)',
+    subtitle: 'Why states see ~₹32 out of ₹100 in gross taxes despite a headline 41% devolution formula',
     articles: 'Articles 270, 271 & 280 · Finance Commissions',
     targetTab: 'fiscal',
     targetLabel: 'Open Fiscal Federalism',
     paragraphs: [
-      'Vertical devolution transfers 41% of the Union’s Divisible Pool to the 28 States (down 1 point from 14th FC’s 42% solely to account for J&K and Ladakh UTs). Horizontal shares then distribute that pool across states using weighted equity criteria.',
-      'Between the 15th Finance Commission and 16th Finance Commission framework, Income Distance shifted from 45.0% to 42.5%, Area narrowed from 15.0% to 10.0%, Population (2011) edged up 15.0% to 17.5%, Demographic Performance adjusted 12.5% to 10.0%, Tax Effort moved 2.5% to 0.0%, and a new 10.0% weight for GDP / Economic Contribution was introduced.',
-      'Equally important is the non-divisible wedge: Cesses and Surcharges levied under Articles 270–271 (~16% of Union Gross Tax Revenue) plus UT/collection costs (~6%) are retained 100% by the Union before the 41% split. Consequently, States effectively receive ~32% of Gross Tax Revenue rather than 41%. Net contributors like Maharashtra (~₹0.12 returned per ₹1), Karnataka (~₹0.15), Haryana (~₹0.18), Gujarat (~₹0.31), and Tamil Nadu (~₹0.29) underwrite larger per-rupee equalizing transfers to Bihar (~₹7.06) and UP (~₹2.73).',
+      'Every five years, the Finance Commission recommends how central tax revenue is shared. Both the 15th (2021–26) and 16th (2026–31) Finance Commissions fixed vertical devolution at 41% of the Divisible Pool (down 1% from 14th FC’s 42% solely to fund Jammu & Kashmir and Ladakh as Union Territories).',
+      'Between the 15th and 16th Commissions, the horizontal criteria that split that pool among states shifted meaningfully: Income Distance moved from 45.0% to 42.5%, Area dropped from 15.0% to 10.0%, 2011 Population increased from 15.0% to 17.5%, Demographic Performance moved 12.5% to 10.0%, Tax Effort went 2.5% to 0.0%, and a new 10.0% weight for GDP Contribution was introduced.',
+      'Cesses and surcharges sit outside that shared pool. Because the Union collects roughly 16% of gross taxes through cesses and surcharges (Articles 270–271) and retains ~6% for UT expenses and collection costs, states effectively receive around ₹32 out of every ₹100 in Gross Tax Revenue via devolution—while industrialized states (Maharashtra ~₹0.12, Karnataka ~₹0.15, Haryana ~₹0.18, Tamil Nadu ~₹0.29, Gujarat ~₹0.31 returned per ₹1 contributed) subsidize equalizing transfers to poorer, populous states.',
     ],
     keyTakeaways: [
-      'Non-shareable cesses/surcharges compress states’ effective GTR share from 41% nominal to ~32%.',
-      '16th FC introduces a 10% GDP Contribution weight alongside 42.5% Income Distance.',
+      'Cesses and surcharges keep ~16% of gross Union taxes outside the divisible pool.',
+      '16th FC adds a 10% GDP Contribution criterion alongside 42.5% Income Distance.',
+    ],
+    officialSources: [
+      { label: 'Finance Commission of India — Official Portal', url: 'https://fincomindia.nic.in/' },
+      { label: 'PRS Legislative Research — FC Reports', url: 'https://prsindia.org/' },
     ],
   },
   {
     id: 'gst-destination',
     number: '07',
-    title: 'Destination GST & The 2022 Compensation Cliff',
-    subtitle: 'Why GST generated inside industrial states settles to consuming states via IGST',
+    title: 'Destination GST: Producing Hubs vs. Consuming States',
+    subtitle: 'Why GST collected at factories settles elsewhere via IGST—and what ended in June 2022',
     articles: '101st Amendment Act (Art. 246A & 279A)',
     targetTab: 'fiscal',
     targetLabel: 'Inspect GST Gains & Losses',
     paragraphs: [
-      'Because GST replaced origin-based sales taxes with a destination-based consumption tax, looking only at gross GST collected inside a state misstates who actually retains the revenue. Intra-state commerce splits 50:50 between Central GST (CGST) and State GST (SGST), while inter-state trade pays Integrated GST (IGST) cleared dynamically to the final consuming state.',
-      'In FY24, manufacturing and corporate-headquarters hubs (Maharashtra, Karnataka, Gujarat, Tamil Nadu, Haryana, Delhi) exported vast net IGST balances—meaning post-settlement SGST retained inside these states was well below gross domestic collection. Conversely, net consuming states (Bihar, Rajasthan, Uttar Pradesh, Kerala, Madhya Pradesh, Odisha, Assam) received net IGST inflows exceeding 100%–200%+ of locally collected GST.',
-      'During the initial 5-year transition (July 2017–June 2022), states were guaranteed 14% compounded annual GST revenue growth via the Compensation Cess. VAT-rich industrial states (MH, KA, GJ, TN, PB) depended most heavily on those compensation releases (2017–23), creating a steep revenue adjustment cliff once the 14% guarantee expired in June 2022.',
+      'Because GST is a destination tax, revenue follows the buyer rather than the factory. Within a state, sales split evenly into Central GST (CGST) and State GST (SGST). Across state lines, trade collects Integrated GST (IGST), which the Union clears onward to whichever state consumes the goods or services.',
+      'In FY24, major manufacturing and corporate hubs—Maharashtra, Karnataka, Gujarat, Tamil Nadu, Haryana, and Delhi—exported huge net IGST balances outward. Meanwhile, net consuming states such as Bihar, Rajasthan, Uttar Pradesh, Kerala, Madhya Pradesh, Odisha, and Assam ended up retaining more post-settlement SGST than the gross GST collected inside their own borders (often 100% to 200%+).',
+      'To cushion industrial states during the rollout, Parliament guaranteed 14% annual GST revenue growth for five years (July 2017–June 2022) funded by the Compensation Cess. VAT-heavy producing states drew tens of thousands of crores in compensation across 2017–23, then faced a sharp fiscal cliff once that 14% guarantee expired in June 2022.',
     ],
     keyTakeaways: [
-      'IGST clearing transfers tax revenue from producing hubs toward final consumption states.',
-      'Ending the 14% compensation guarantee in June 2022 disproportionately squeezed industrial states.',
+      'IGST clearing moves tax revenue from producing centers to final consumption states.',
+      'The June 2022 end of the 14% compensation guarantee hit industrial states hardest.',
+    ],
+    officialSources: [
+      { label: 'GST Council — Official Portal', url: 'https://gstcouncil.gov.in/' },
+      { label: 'MoSPI — State GSDP & Fiscal Statistics', url: 'https://mospi.gov.in/' },
     ],
   },
   {
     id: 'taxpayer-cost',
     number: '08',
-    title: 'Citizen Money in Politics: Salaries, MPLADS & Elections',
-    subtitle: 'Separating personal MP/MLA pay from district civic funds and total election outlays',
-    articles: '1954 MP Salary Act (2025 Rev.) · Art. 194',
+    title: 'Citizen Money in Politics: MP/MLA Salaries, MPLADS & Elections',
+    subtitle: 'What taxpayers pay elected representatives versus development funds and campaign costs',
+    articles: '1954 MP Salary Act (G.S.R. 188/204E) · Art. 194',
     targetTab: 'fiscal',
-    targetLabel: 'Inspect MP & MLA Cost',
+    targetLabel: 'Inspect MP & MLA Pay',
     paragraphs: [
-      'Effective April 1, 2025 (+24% CII-linked Gazette notification), each Indian MP draws ₹2,86,000/month in fixed pay & regular allowances (₹1.24L Basic Salary + ₹0.87L Constituency + ₹0.75L Office = ₹34.32L/year), plus ₹2,500/day session DA, Delhi accommodation, travel perks, and ₹31,000+/month minimum ex-MP pension. Across all 788 current MPs (543 LS + 245 RS), direct fixed MP pay is ~₹270.4 Cr/year; expanding Lok Sabha to 848 seats adds ~₹104.7 Cr/year in direct pay.',
-      'Crucially, citizens often conflate personal salaries with MPLADS (₹5 Crore/MP/year = ₹3,940 Cr/year currently, rising to ₹5,465 Cr/year at 1,093 MPs) and State MLALADS (₹0.7–5 Cr/MLA/year). Those development funds are NOT personal income—they are disbursed directly to District Collectors for public infrastructure works. Combined Union Budget allocations for operating both Houses of Parliament (₹1,316 Cr in FY25–26; ₹1,492 Cr in FY26–27) represent roughly 0.03% of the Union Budget.',
-      'At the state level (Article 194), each Assembly sets its own MLA package—ranging from ~₹3.45L/month in Odisha and ~₹2.50L/month in Maharashtra/Telangana down to ~₹0.98L in Kerala and ~₹0.95L in Assam. Meanwhile, CMS/ADR estimates place total economic expenditure across India’s 2024 General Election (parties, candidates, and logistics) at ~₹1.35 Lakh Crore—hundreds of times larger than annual MP salaries.',
+      'Through Gazette notifications G.S.R. 188(E) (March 21, 2025) and G.S.R. 204(E)/205(E) (March 27, 2025), Union MP compensation was indexed by +24% retrospectively from April 1, 2023. Each MP draws ₹2,86,000/month in fixed pay and regular allowances (₹1.24L Basic Salary + ₹87k Constituency + ₹75k Office = ₹34.32L/year), plus ₹2,500/day session allowance, Delhi accommodation, travel perks, and ₹31,000+/month minimum ex-MP pension.',
+      'Across all 788 current MPs (543 LS + 245 RS), direct fixed pay comes to ~₹270.4 Cr/year; expanding Lok Sabha to 848 adds ~₹104.7 Cr/year. Total Union Budget spending to run Parliament—Lok Sabha ₹903 Cr plus Rajya Sabha Demand No. 82 at ₹413 Cr (₹1,316 Cr in FY25–26; ₹1,492 Cr in FY26–27)—is about 0.03% of the Union Budget. By contrast, MPLADS (₹5 Cr/MP/year = ₹3,940 Cr/year today) goes straight to District Authorities for local civic projects, not MP pockets.',
+      'State MLA packages vary sharply under Article 194: Odisha (~₹3.45L/mo), Maharashtra (~₹2.50L/mo), Telangana (~₹2.50L+/mo), and Jharkhand (~₹2.20L/mo) sit near the top; UP (₹1.87L across 403 MLAs) and Karnataka (~₹1.75L) sit in the middle; Kerala (₹0.98L) and Assam (~₹0.95L) stay much lower. Putting all of that in perspective, CMS and ADR estimate total 2024 General Election spending across parties, candidates, and logistics reached ~₹1.35 Lakh Crore, with over ₹10,000 Cr seized by the ECI.',
     ],
     keyTakeaways: [
-      'Direct MP fixed pay (~₹270 Cr/yr) and full Parliament running cost (~0.03% of Union Budget) are tiny relative to MPLADS & election spend.',
-      'MPLADS (₹5 Cr/MP) and MLALADS are district civic-work funds, not legislator take-home pay.',
+      'Gazette G.S.R. 188(E) & 204(E) (Mar 2025, eff. Apr 1, 2023) set MP fixed monthly draw at ₹2.86L.',
+      'Running Parliament costs ~0.03% of the Union Budget; MPLADS & election spending dwarf direct salaries.',
+    ],
+    officialSources: [
+      { label: 'e-Gazette: MP Allowance Revision (G.S.R. 204E PDF)', url: 'https://egazette.gov.in/WriteReadData/2025/262026.pdf' },
+      { label: 'Digital Sansad — MP Pay, Allowances & Perks', url: 'https://sansad.in/rs/members/for-members?2' },
+      { label: 'Union Budget — Demand No. 82 (Rajya Sabha PDF)', url: 'https://www.indiabudget.gov.in/doc/eb/sbe82.pdf' },
     ],
   },
 ];

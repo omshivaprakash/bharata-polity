@@ -254,6 +254,28 @@ export const CitizenGuide: React.FC<CitizenGuideProps> = ({ lang, t, onNavigateT
                   ))}
                 </ul>
               </div>
+
+              {activeChapter.officialSources.length > 0 && (
+                <div className="rounded-xl border border-[var(--border)] bg-[var(--bg)] p-3">
+                  <div className="mb-2 text-[11px] font-bold uppercase tracking-wide text-[var(--text-muted)]">
+                    Official Gazettes, Bills &amp; Primary Sources
+                  </div>
+                  <div className="flex flex-wrap gap-1.5">
+                    {activeChapter.officialSources.map((src) => (
+                      <a
+                        key={src.label}
+                        href={src.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1 rounded-lg border border-[var(--border)] bg-[var(--bg-elevated)] px-2.5 py-1 text-xs font-medium text-[var(--text)] hover:border-[var(--primary)] hover:text-[var(--primary)]"
+                      >
+                        <span>{src.label}</span>
+                        <ExternalLink className="h-3 w-3 shrink-0 opacity-75" aria-hidden="true" />
+                      </a>
+                    ))}
+                  </div>
+                </div>
+              )}
             </div>
 
             {/* Chapter Pagination Footer */}
