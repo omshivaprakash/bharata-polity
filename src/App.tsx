@@ -200,8 +200,57 @@ export function App() {
   useEffect(() => {
     document.documentElement.lang = lang;
     document.documentElement.dir = langMeta.dir;
-    document.title = `${t.appTitle} — ${t.appSubtitle}`;
-  }, [lang, langMeta.dir, t.appTitle, t.appSubtitle]);
+
+    const tabSeoMeta: Record<TabId, { title: string; desc: string }> = {
+      map: {
+        title: `${t.appTitle} — ${t.appSubtitle}`,
+        desc: 'Interactive map of all 36 Indian States & UTs and 543 Lok Sabha constituencies comparing delimitation seat shifts, MLA seats, GST contributions, and Finance Commission tax returns.',
+      },
+      parliament: {
+        title: `${t.tabParliament} | ${t.appTitle}`,
+        desc: 'Simulate Lok Sabha (543 vs 848 vs +50%) and Rajya Sabha chambers, constitutional amendment thresholds, 33% Women’s Reservation, and regional coalitions.',
+      },
+      assemblies: {
+        title: `State Assemblies & 4,123 MLAs | ${t.appTitle}`,
+        desc: 'Explore Vidhan Sabha seat counts across 31 Indian state and UT assemblies, Article 170 freeze impacts, Assam/J&K delimitation orders, and Article 332A women quotas.',
+      },
+      history: {
+        title: `${t.tabHistoryCompare} | ${t.appTitle}`,
+        desc: 'Track Parliamentary seat reallocations from 1952 and 1967 to 2026+ projections, constitutional amendment votes, and voters-per-MP fairness across Indian states.',
+      },
+      compare: {
+        title: `${t.tabCompareStates} | ${t.appTitle}`,
+        desc: 'Side-by-side comparison of any two Indian states across Lok Sabha seats, MLAs, population growth, fertility rates, GSDP, GST collections, and tax returns per rupee.',
+      },
+      fiscal: {
+        title: `${t.tabFiscalEconomy} & MP/MLA Pay | ${t.appTitle}`,
+        desc: 'Analyze India’s 15th vs 16th Finance Commission 41% devolution formula, GST collections vs Union return per rupee, and official 2025 e-Gazette MP & MLA taxpayer costs.',
+      },
+      guide: {
+        title: `Theory & Constitutional Guide | ${t.appTitle}`,
+        desc: 'Detailed, citizen-friendly guide to Indian delimitation, federalism formulas, Articles 81, 82, 170, 279A & 332A, with direct links to Gazette PDFs, ECI orders, and Union Budget data.',
+      },
+      table: {
+        title: `${t.tabAllStatesTable} | ${t.appTitle}`,
+        desc: 'Sortable full-data matrix of all 36 Indian states and union territories covering Lok Sabha, Rajya Sabha, MLA totals, population, GSDP, GST, and Finance Commission shares.',
+      },
+    };
+
+    const meta = tabSeoMeta[activeTab];
+    document.title = meta.title;
+
+    const descEl = document.querySelector('meta[name="description"]');
+    if (descEl) descEl.setAttribute('content', meta.desc);
+
+    const canonicalEl = document.querySelector('link[rel="canonical"]');
+    if (canonicalEl && typeof window !== 'undefined') {
+      const canonicalHref =
+        activeTab === 'map'
+          ? 'https://polity.page/'
+          : `https://polity.page/?tab=${activeTab}`;
+      canonicalEl.setAttribute('href', canonicalHref);
+    }
+  }, [lang, langMeta.dir, activeTab, t.appTitle, t.appSubtitle, t.tabParliament, t.tabHistoryCompare, t.tabCompareStates, t.tabFiscalEconomy, t.tabAllStatesTable]);
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme;

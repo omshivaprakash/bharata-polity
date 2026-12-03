@@ -4,11 +4,156 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#1e3a5f" />
+
+    <title>Bharata (India) Polity — Lok Sabha Delimitation, Vidhan Sabha, Parliament &amp; Tax Sharing Explorer</title>
+    <meta
+      name="description"
+      content="Explore India's post-2026 Lok Sabha &amp; Rajya Sabha delimitation (543 vs 848 vs 132nd Bill), all 4,123 State Assembly (MLA) seats, Women's Reservation (106th Amendment), 16th Finance Commission &amp; GST tax returns per rupee, and MP/MLA taxpayer costs across all 36 states &amp; UTs in 23 languages."
+    />
+    <meta
+      name="keywords"
+      content="India delimitation 2026, Lok Sabha seats by state, 848 Lok Sabha projection, 132nd Constitutional Amendment Bill, 106th Amendment Women Reservation, Vidhan Sabha MLA seats by state, 16th Finance Commission tax devolution, GST return per rupee by state, MP salary 2025 gazette GSR 188E, MLA salary by state India, Indian Parliament coalition simulator, Bharata Polity"
+    />
+    <meta name="author" content="Bharata Polity" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    <link rel="canonical" href="https://polity.page/" />
+
+    <!-- Icons & PWA -->
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
-    <title>Bharata (India) Polity — Delimitation, Parliament Power &amp; Fiscal Federalism</title>
+    <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
+    <link rel="manifest" href="./site.webmanifest" />
+
+    <!-- Open Graph / WhatsApp / LinkedIn / Facebook / Discord / Slack -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Bharata (India) Polity" />
+    <meta property="og:locale" content="en_IN" />
+    <meta property="og:url" content="https://polity.page/" />
+    <meta property="og:title" content="Bharata (India) Polity — Delimitation, Parliament Power &amp; Fiscal Federalism" />
+    <meta
+      property="og:description"
+      content="Interactive civic atlas in 23 Indian languages: simulate Lok Sabha (543 vs 848 vs +50%), Vidhan Sabha (4,123 MLAs), Women's Reservation, 16th FC vs GST tax returns, and MP/MLA pay using official e-Gazette &amp; ECI data."
+    />
+    <meta property="og:image" content="https://polity.page/og-preview.png" />
+    <meta property="og:image:secure_url" content="https://polity.page/og-preview.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Bharata (India) Polity preview showing 1971 freeze 543 vs 2026+ 848 Lok Sabha regional seat shifts, 4,123 state MLAs, and 16th Finance Commission 41% tax devolution split"
+    />
+
+    <!-- X / Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:url" content="https://polity.page/" />
+    <meta name="twitter:title" content="Bharata (India) Polity — Delimitation, Parliament Power &amp; Fiscal Federalism" />
+    <meta
+      name="twitter:description"
+      content="Explore India's 2026+ delimitation scenarios, 543 constituencies, 4,123 state MLAs, 16th FC vs GST tax returns per ₹1, and MP/MLA taxpayer costs in 23 Indian languages."
+    />
+    <meta name="twitter:image" content="https://polity.page/og-preview.png" />
+    <meta
+      name="twitter:image:alt"
+      content="Bharata (India) Polity preview showing Lok Sabha seat projections, State Assembly impacts, and Finance Commission tax sharing"
+    />
+
+    <!-- Structured Data (JSON-LD) for Search Engines -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebApplication",
+            "@id": "https://polity.page/#app",
+            "name": "Bharata (India) Polity",
+            "url": "https://polity.page/",
+            "description": "Interactive public explorer for Indian Parliamentary delimitation (1952–2026+), State Legislative Assemblies (4,123 MLAs), Women's Reservation, 15th & 16th Finance Commission horizontal tax devolution, GST collections, and MP/MLA taxpayer compensation across 36 States and Union Territories in 23 Indian languages.",
+            "applicationCategory": "ReferenceApplication",
+            "operatingSystem": "Any",
+            "isAccessibleForFree": true,
+            "inLanguage": [
+              "en", "hi", "bn", "mr", "te", "ta", "gu", "ur", "kn", "or", "ml", "pa",
+              "as", "mai", "sa", "ks", "ne", "sd", "kok", "doi", "mni", "brx", "sat"
+            ],
+            "about": [
+              { "@type": "Thing", "name": "Delimitation Commission of India" },
+              { "@type": "Thing", "name": "Lok Sabha" },
+              { "@type": "Thing", "name": "Rajya Sabha" },
+              { "@type": "Thing", "name": "State Legislative Assemblies of India" },
+              { "@type": "Thing", "name": "Finance Commission of India" },
+              { "@type": "Thing", "name": "Goods and Services Tax (India)" }
+            ],
+            "citation": [
+              "https://www.eci.gov.in/",
+              "https://egazette.gov.in/WriteReadData/2023/249053.pdf",
+              "https://egazette.gov.in/WriteReadData/2025/262026.pdf",
+              "https://sansad.in/rs/members/for-members?2",
+              "https://fincomindia.nic.in/",
+              "https://gstcouncil.gov.in/",
+              "https://www.indiabudget.gov.in/doc/eb/sbe82.pdf"
+            ]
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "How could post-2026 delimitation change Lok Sabha seats across Indian states?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "India's 543 Lok Sabha seats have remained frozen on 1971 Census totals since 1976. Reallocating 543 seats strictly on 2026 projected population raises Hindi Heartland states from 225 (41.4%) to ~263 seats while Southern states drop from 130 (23.9%) to ~105. Expanding the house to 848 seats protects states from nominal cuts, while the 132nd Amendment Bill (+50% to ~815 seats) preserves current state percentage shares until 2051."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How does delimitation affect State Assembly (Vidhan Sabha) seats and elections?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Under Article 170, each state's total Vidhan Sabha seats (4,123 elected MLAs across 28 states and 3 UTs) remain frozen based on the 1971 Census while boundaries were last redrawn on 2001 Census counts. Assam completed intra-state delimitation in 2023 and Jammu & Kashmir in 2022, while the 106th Amendment reserves 33% of Lok Sabha and Assembly seats for women after the next delimitation."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How is central tax revenue divided between the Union government and Indian states?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Both the 15th and 16th Finance Commissions allocate 41% of the divisible central tax pool to states horizontally using income distance, population, area, forest/ecology, and demographic performance weights. High-GST manufacturing states such as Maharashtra, Karnataka, Gujarat, and Tamil Nadu receive less than ₹1 per rupee of direct central taxes paid, while higher-population lower-per-capita states receive larger per-rupee devolution transfers."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How much do Indian MPs and MLAs cost taxpayers under the March 2025 e-Gazette revision?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Under G.S.R. 188(E) and G.S.R. 204(E) notified in March 2025 (effective April 1, 2023), an MP receives ₹1,24,000 basic monthly pay plus ₹87,000 constituency allowance and ₹75,000 office expense allowance (₹2,86,000/month direct fixed draw), alongside daily session allowances and ₹5 Crore/year MPLADS project funds. Total annual Parliament budget allocation is approximately 0.03% of the Union Budget."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
   </head>
   <body>
     <div id="root"></div>
+    <noscript>
+      <main style="max-width:860px;margin:2rem auto;padding:1rem;font-family:system-ui,sans-serif;line-height:1.6;">
+        <h1>Bharata (India) Polity — Delimitation, Parliament Power &amp; Fiscal Federalism Explorer</h1>
+        <p>
+          Explore how India's post-2026 delimitation affects Lok Sabha seats (543 frozen vs 848 projected vs 132nd Amendment +50%),
+          Rajya Sabha seats, all 4,123 Vidhan Sabha MLA seats across 31 assemblies, Women's Reservation (106th Amendment),
+          15th &amp; 16th Finance Commission devolution (41% states pool), GST return per rupee contributed, and MP/MLA taxpayer costs across 36 States &amp; Union Territories in 23 Indian languages.
+        </p>
+        <ul>
+          <li><a href="https://polity.page/?tab=map">India Map &amp; 543 Constituency Explorer</a></li>
+          <li><a href="https://polity.page/?tab=parliament">Lok Sabha &amp; Rajya Sabha Hemicycle + Coalition Simulator</a></li>
+          <li><a href="https://polity.page/?tab=assemblies">State Assemblies (4,123 MLAs) &amp; Article 170 / 332A Impact</a></li>
+          <li><a href="https://polity.page/?tab=fiscal">16th Finance Commission, GST Return per ₹1 &amp; MP/MLA Taxpayer Cost</a></li>
+          <li><a href="https://polity.page/?tab=guide">Full Constitutional Theory &amp; Official e-Gazette Links</a></li>
+        </ul>
+      </main>
+    </noscript>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
