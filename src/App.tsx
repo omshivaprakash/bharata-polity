@@ -40,6 +40,7 @@ import { StateComparator } from './components/StateComparator';
 import { SourcesDialog } from './components/SourcesDialog';
 import { ScrollStripWithArrows } from './components/ScrollStripWithArrows';
 import { StateAssembliesView } from './components/StateAssembliesView';
+import { PolityLogo } from './components/PolityLogo';
 
 type TabId = 'map' | 'parliament' | 'assemblies' | 'history' | 'compare' | 'fiscal' | 'guide' | 'table';
 type LightPalette = 'slate' | 'white' | 'sage';
@@ -408,11 +409,14 @@ export function App() {
       {/* Sticky Top Header */}
       <header className="sticky top-0 z-30 border-b border-[var(--border)] bg-[var(--bg-elevated)]/95 backdrop-blur">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-x-2 gap-y-1 px-2.5 py-1.5 sm:flex-nowrap sm:px-4">
-          <div className="flex min-w-0 shrink-0 items-baseline gap-2 sm:shrink">
-            <h1 className="truncate text-[15px] font-extrabold tracking-tight text-[var(--text)] sm:text-lg">
-              {t.appTitle}
-            </h1>
-            <p className="hidden truncate text-xs text-[var(--text-muted)] md:inline">{t.appSubtitle}</p>
+          <div className="flex min-w-0 shrink-0 items-center gap-2 sm:shrink">
+            <PolityLogo />
+            <div className="flex min-w-0 items-baseline gap-2">
+              <h1 className="truncate text-[15px] font-extrabold tracking-tight text-[var(--text)] sm:text-lg">
+                {t.appTitle}
+              </h1>
+              <p className="hidden truncate text-xs text-[var(--text-muted)] md:inline">{t.appSubtitle}</p>
+            </div>
           </div>
 
           <div className="flex w-full items-center justify-between gap-1.5 sm:w-auto sm:shrink-0 sm:justify-end">
