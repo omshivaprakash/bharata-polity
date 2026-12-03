@@ -5,7 +5,8 @@ import {
   computeProjectedRajyaSabha,
   computeWebsterApportionment,
 } from '../data/indiaData';
-import { getStateName, type LangCode, type TranslationPack } from '../i18n';
+import { getLanguageMeta, getStateName, type LangCode, type TranslationPack } from '../i18n';
+import { ScrollStripWithArrows } from './ScrollStripWithArrows';
 
 interface HistoricalCompareProps {
   lang: LangCode;
@@ -95,8 +96,8 @@ export const HistoricalCompare: React.FC<HistoricalCompareProps> = ({
   return (
     <div className="flex h-full min-h-0 flex-col gap-2.5">
       {/* Sub-navigation for Non-Scroll Inspection */}
-      <div className="flex shrink-0 flex-wrap items-center justify-between gap-2 rounded-xl border border-[var(--border)] bg-[var(--bg-elevated)] p-2">
-        <div className="flex flex-wrap gap-1 text-xs">
+      <div className="flex shrink-0 flex-wrap items-center justify-between gap-1.5 rounded-xl border border-[var(--border)] bg-[var(--bg-elevated)] p-2">
+        <ScrollStripWithArrows dir={getLanguageMeta(lang).dir} ariaLabel="Timeline and shift views" className="w-full min-w-0 lg:w-auto lg:flex-1">
           {(
             [
               ['verdict', '1. Power Gain / Loss Verdict'],
@@ -110,7 +111,7 @@ export const HistoricalCompare: React.FC<HistoricalCompareProps> = ({
               type="button"
               aria-pressed={subPane === id}
               onClick={() => setSubPane(id)}
-              className={`rounded-lg px-2.5 py-1.5 font-semibold cursor-pointer transition-colors ${
+              className={`shrink-0 whitespace-nowrap rounded-lg px-2.5 py-1 text-xs font-semibold cursor-pointer transition-colors ${
                 subPane === id
                   ? 'bg-[var(--accent-bg)] text-[var(--accent-text)]'
                   : 'text-[var(--text-muted)] hover:bg-[var(--bg-subtle)] hover:text-[var(--text)]'
@@ -119,7 +120,7 @@ export const HistoricalCompare: React.FC<HistoricalCompareProps> = ({
               {label}
             </button>
           ))}
-        </div>
+        </ScrollStripWithArrows>
 
         {subPane === 'verdict' && (
           <div className="flex flex-wrap gap-1 text-xs">
@@ -417,7 +418,7 @@ export const HistoricalCompare: React.FC<HistoricalCompareProps> = ({
                       key={r.state.id}
                       type="button"
                       onClick={() => onSelectState(r.state.id)}
-                      className="grid w-full grid-cols-[115px_1fr_64px_76px] items-center gap-2 rounded-lg px-2 py-1 text-left text-xs hover:bg-[var(--bg-subtle)] cursor-pointer"
+                      className="grid w-full grid-cols-[90px_1fr_56px_64px] sm:grid-cols-[115px_1fr_64px_76px] items-center gap-1.5 sm:gap-2 rounded-lg px-1.5 sm:px-2 py-1 text-left text-[11px] sm:text-xs hover:bg-[var(--bg-subtle)] cursor-pointer"
                     >
                       <span className="truncate font-semibold text-[var(--text)]">
                         {getStateName(r.state.id, lang, r.state.name)}
@@ -486,7 +487,7 @@ export const HistoricalCompare: React.FC<HistoricalCompareProps> = ({
                 return (
                   <div
                     key={r.state.id}
-                    className="grid grid-cols-[125px_1fr_68px] items-center gap-2 text-xs"
+                    className="grid grid-cols-[96px_1fr_56px] sm:grid-cols-[125px_1fr_68px] items-center gap-2 text-xs"
                   >
                     <span className="truncate font-medium text-[var(--text)]">
                       {getStateName(r.state.id, lang, r.state.name)}

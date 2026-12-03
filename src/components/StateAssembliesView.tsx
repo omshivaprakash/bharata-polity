@@ -10,6 +10,8 @@ import {
   type RegionId,
 } from '../data/indiaData';
 import { getStateName, type LangCode, type TranslationPack } from '../i18n';
+import { getLanguageMeta } from '../i18n';
+import { ScrollStripWithArrows } from './ScrollStripWithArrows';
 
 interface StateAssembliesViewProps {
   lang: LangCode;
@@ -125,12 +127,12 @@ export const StateAssembliesView: React.FC<StateAssembliesViewProps> = ({
   return (
     <div className="flex h-full min-h-0 flex-col gap-2.5 overflow-hidden">
       {/* Compact Header & Sub-View Bar */}
-      <div className="flex shrink-0 flex-col gap-2 rounded-xl border border-[var(--border)] bg-[var(--bg-elevated)] p-2.5 lg:flex-row lg:items-center lg:justify-between">
-        <div className="flex flex-wrap items-center gap-1 text-xs">
+      <div className="flex shrink-0 flex-col gap-1.5 rounded-xl border border-[var(--border)] bg-[var(--bg-elevated)] p-2 lg:flex-row lg:items-center lg:justify-between">
+        <ScrollStripWithArrows dir={getLanguageMeta(lang).dir} ariaLabel="State assemblies views" className="min-w-0 lg:flex-1">
           {(
             [
               ['grid', `1. All ${TOTALS.assembliesCount} State Assemblies (${nationalTotals.total} MLAs)`],
-              ['impact', '2. How Delimitation Impacts State Elections'],
+              ['impact', '2. Impact on State Elections'],
               ['disparity', '3. Citizens per MLA Disparity'],
             ] as [SubPane, string][]
           ).map(([id, label]) => (
@@ -139,7 +141,7 @@ export const StateAssembliesView: React.FC<StateAssembliesViewProps> = ({
               type="button"
               aria-pressed={subPane === id}
               onClick={() => setSubPane(id)}
-              className={`rounded-lg px-2.5 py-1.5 font-semibold cursor-pointer transition-colors ${
+              className={`shrink-0 whitespace-nowrap rounded-lg px-2.5 py-1 text-xs font-semibold cursor-pointer transition-colors ${
                 subPane === id
                   ? 'bg-[var(--accent-bg)] text-[var(--accent-text)]'
                   : 'text-[var(--text-muted)] hover:bg-[var(--bg-subtle)] hover:text-[var(--text)]'
@@ -148,10 +150,10 @@ export const StateAssembliesView: React.FC<StateAssembliesViewProps> = ({
               {label}
             </button>
           ))}
-        </div>
+        </ScrollStripWithArrows>
 
         {/* Assembly Scenario Switch */}
-        <div className="flex flex-wrap items-center gap-1 text-[11px]">
+        <ScrollStripWithArrows dir={getLanguageMeta(lang).dir} ariaLabel="Assembly seat scenarios" className="min-w-0 shrink-0 text-[11px]">
           {(
             [
               ['current', 'Current Frozen Totals'],
@@ -164,7 +166,7 @@ export const StateAssembliesView: React.FC<StateAssembliesViewProps> = ({
               type="button"
               aria-pressed={scenario === id}
               onClick={() => setScenario(id)}
-              className={`rounded-md border px-2 py-1 font-semibold cursor-pointer transition-colors ${
+              className={`shrink-0 whitespace-nowrap rounded-md border px-2 py-1 font-semibold cursor-pointer transition-colors ${
                 scenario === id
                   ? 'border-[var(--accent)] bg-[var(--accent-bg)] text-[var(--accent-text)]'
                   : 'border-[var(--border)] bg-[var(--bg)] text-[var(--text-muted)] hover:text-[var(--text)]'
@@ -177,13 +179,13 @@ export const StateAssembliesView: React.FC<StateAssembliesViewProps> = ({
             <button
               type="button"
               onClick={onOpenCostBreakdown}
-              className="inline-flex items-center gap-1 rounded-md border border-[var(--border-strong)] bg-[var(--bg)] px-2 py-1 font-semibold text-[var(--text)] hover:border-[var(--primary)] cursor-pointer"
+              className="inline-flex shrink-0 whitespace-nowrap items-center gap-1 rounded-md border border-[var(--border-strong)] bg-[var(--bg)] px-2 py-1 font-semibold text-[var(--text)] hover:border-[var(--primary)] cursor-pointer"
             >
               <IndianRupee className="h-3 w-3 text-[var(--accent)]" aria-hidden="true" />
               <span>MP/MLA Pay →</span>
             </button>
           )}
-        </div>
+        </ScrollStripWithArrows>
       </div>
 
       {/* Main Content Area (Contained Scroll Fallback Only) */}
@@ -506,7 +508,7 @@ export const StateAssembliesView: React.FC<StateAssembliesViewProps> = ({
                       onSelectState(item.state.id);
                       setSubPane('impact');
                     }}
-                    className="grid w-full grid-cols-[135px_1fr_82px] items-center gap-2 rounded px-1.5 py-0.5 text-left text-xs hover:bg-[var(--bg-subtle)] cursor-pointer"
+                    className="grid w-full grid-cols-[100px_1fr_68px] sm:grid-cols-[135px_1fr_82px] items-center gap-2 rounded px-1.5 py-0.5 text-left text-xs hover:bg-[var(--bg-subtle)] cursor-pointer"
                   >
                     <span className="truncate font-semibold text-[var(--text)]">
                       {getStateName(item.state.id, lang, item.state.name)} ({item.modeledTotal})

@@ -5,7 +5,8 @@ import {
   computeWebsterApportionment,
   computeWomenSeats,
 } from '../data/indiaData';
-import { formatIndianNumber, getStateName, type LangCode, type TranslationPack } from '../i18n';
+import { formatIndianNumber, getLanguageMeta, getStateName, type LangCode, type TranslationPack } from '../i18n';
+import { ScrollStripWithArrows } from './ScrollStripWithArrows';
 
 interface StateComparatorProps {
   lang: LangCode;
@@ -170,13 +171,13 @@ export const StateComparator: React.FC<StateComparatorProps> = ({
 
   return (
     <div className="flex h-full min-h-0 flex-col">
-      <section className="flex h-full min-h-0 flex-col rounded-xl border border-[var(--border)] bg-[var(--bg-elevated)] p-3 sm:p-4">
-        <div className="flex shrink-0 flex-wrap items-start justify-between gap-2">
+      <section className="flex h-full min-h-0 flex-col rounded-xl border border-[var(--border)] bg-[var(--bg-elevated)] p-2.5 sm:p-4">
+        <div className="flex shrink-0 flex-col gap-1.5 lg:flex-row lg:items-start lg:justify-between">
           <div>
-            <h2 className="text-base font-bold text-[var(--text)] sm:text-lg">{t.stateCompareTitle}</h2>
-            <p className="mt-0.5 text-xs text-[var(--text-muted)]">{t.stateCompareDesc}</p>
+            <h2 className="text-sm font-bold text-[var(--text)] sm:text-lg">{t.stateCompareTitle}</h2>
+            <p className="hidden mt-0.5 text-xs text-[var(--text-muted)] sm:block">{t.stateCompareDesc}</p>
           </div>
-          <div className="flex flex-wrap gap-1">
+          <ScrollStripWithArrows dir={getLanguageMeta(lang).dir} ariaLabel="State comparison presets" className="min-w-0 lg:max-w-[54%]">
             {presets.map(([a, b, label]) => (
               <button
                 key={label}
@@ -185,12 +186,12 @@ export const StateComparator: React.FC<StateComparatorProps> = ({
                   setStateAId(a);
                   setStateBId(b);
                 }}
-                className="rounded-lg border border-[var(--border)] bg-[var(--bg)] px-2 py-1 text-[11px] font-medium text-[var(--text-muted)] hover:border-[var(--accent)] hover:text-[var(--text)] cursor-pointer"
+                className="shrink-0 whitespace-nowrap rounded-lg border border-[var(--border)] bg-[var(--bg)] px-2 py-1 text-[11px] font-medium text-[var(--text-muted)] hover:border-[var(--accent)] hover:text-[var(--text)] cursor-pointer"
               >
                 {label}
               </button>
             ))}
-          </div>
+          </ScrollStripWithArrows>
         </div>
 
         {/* Selectors */}

@@ -415,7 +415,7 @@ export const FiscalFederalism: React.FC<FiscalFederalismProps> = ({
                       key={r.state.id}
                       type="button"
                       onClick={() => onSelectState(r.state.id)}
-                      className="grid w-full grid-cols-[130px_1fr_80px] items-center gap-2 rounded px-1.5 py-1 text-left text-xs hover:bg-[var(--bg-subtle)] cursor-pointer"
+                      className="grid w-full grid-cols-[96px_1fr_68px] sm:grid-cols-[130px_1fr_80px] items-center gap-2 rounded px-1.5 py-1 text-left text-xs hover:bg-[var(--bg-subtle)] cursor-pointer"
                     >
                       <span className="truncate font-semibold text-[var(--text)]">
                         {getStateName(r.state.id, lang, r.state.name)}
@@ -456,7 +456,7 @@ export const FiscalFederalism: React.FC<FiscalFederalismProps> = ({
                       key={s.id}
                       type="button"
                       onClick={() => onSelectState(s.id)}
-                      className="grid w-full grid-cols-[130px_1fr_65px] items-center gap-2 rounded px-1.5 py-0.5 text-left text-xs hover:bg-[var(--bg-subtle)] cursor-pointer"
+                      className="grid w-full grid-cols-[96px_1fr_56px] sm:grid-cols-[130px_1fr_65px] items-center gap-2 rounded px-1.5 py-0.5 text-left text-xs hover:bg-[var(--bg-subtle)] cursor-pointer"
                     >
                       <span className="truncate font-semibold text-[var(--text)]">
                         {getStateName(s.id, lang, s.name)}
@@ -754,7 +754,7 @@ export const FiscalFederalism: React.FC<FiscalFederalismProps> = ({
                       type="button"
                       onClick={() => onSelectState(r.stateId)}
                       title={r.note}
-                      className="grid w-full grid-cols-[125px_1fr_140px] items-center gap-2 rounded px-1.5 py-1 text-left text-xs hover:bg-[var(--bg-subtle)] cursor-pointer"
+                      className="grid w-full grid-cols-[90px_1fr_108px] sm:grid-cols-[125px_1fr_140px] items-center gap-1.5 sm:gap-2 rounded px-1.5 py-1 text-left text-[11px] sm:text-xs hover:bg-[var(--bg-subtle)] cursor-pointer"
                     >
                       <span className="truncate font-semibold text-[var(--text)]">
                         {r.state ? getStateName(r.state.id, lang, r.state.name) : r.stateId} ({r.mlaCount})

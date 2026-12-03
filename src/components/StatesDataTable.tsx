@@ -118,8 +118,8 @@ export const StatesDataTable: React.FC<StatesDataTableProps> = ({
 
   return (
     <section className="flex h-full min-h-0 flex-col gap-2.5">
-      <div className="flex shrink-0 flex-wrap items-center justify-between gap-2 rounded-xl border border-[var(--border)] bg-[var(--bg-elevated)] px-3 py-2">
-        <div className="flex flex-1 flex-wrap items-center gap-2 min-w-[200px]">
+      <div className="flex shrink-0 flex-wrap items-center justify-between gap-2 rounded-xl border border-[var(--border)] bg-[var(--bg-elevated)] px-2.5 py-2 sm:px-3">
+        <div className="flex flex-1 items-center gap-2 min-w-[140px]">
           <label htmlFor="state-table-search" className="visually-hidden">
             {t.searchStatePlaceholder}
           </label>
@@ -129,19 +129,20 @@ export const StatesDataTable: React.FC<StatesDataTableProps> = ({
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder={t.searchStatePlaceholder}
-            className="w-full max-w-xs rounded-lg border border-[var(--border-strong)] bg-[var(--bg)] px-3 py-1.5 text-sm text-[var(--text)]"
+            className="w-full max-w-xs rounded-lg border border-[var(--border-strong)] bg-[var(--bg)] px-2.5 py-1.5 text-xs sm:text-sm text-[var(--text)]"
           />
         </div>
 
-        <div className="flex items-center gap-2">
-          <label htmlFor="table-region-filter" className="text-xs font-semibold text-[var(--text-muted)]">
+        <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
+          <label htmlFor="table-region-filter" className="hidden text-xs font-semibold text-[var(--text-muted)] sm:inline">
             {t.filterRegionLabel}:
           </label>
           <select
             id="table-region-filter"
             value={regionFilter}
             onChange={(e) => setRegionFilter(e.target.value as RegionId | 'all')}
-            className="rounded-lg border border-[var(--border-strong)] bg-[var(--bg)] px-2.5 py-1.5 text-sm text-[var(--text)]"
+            aria-label={t.filterRegionLabel}
+            className="max-w-[130px] sm:max-w-none rounded-lg border border-[var(--border-strong)] bg-[var(--bg)] px-2 py-1.5 text-xs sm:text-sm text-[var(--text)]"
           >
             <option value="all">{t.allRegions}</option>
             {(['north', 'south', 'west', 'east', 'northeast', 'islands'] as RegionId[]).map((r) => (

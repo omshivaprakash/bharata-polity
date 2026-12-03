@@ -15,10 +15,10 @@ import {
   Check,
   ChevronLeft,
   ChevronRight,
-  ChevronDown,
-  ChevronUp,
   Info,
   Building2,
+  SlidersHorizontal,
+  X,
 } from 'lucide-react';
 import {
   STATES_DATA,
@@ -320,6 +320,44 @@ export function App() {
     custom: t.eraNoteCustom,
   };
 
+  const eraOptions: { id: DelimitationEra; label: string; shortSeats: string }[] = [
+    { id: 'era1952', label: t.era1952, shortSeats: '489' },
+    { id: 'era1967', label: t.era1967, shortSeats: '522' },
+    { id: 'current', label: t.eraCurrent, shortSeats: '543' },
+    { id: 'proj543', label: t.eraProj543, shortSeats: '543*' },
+    { id: 'proj848', label: t.eraProj848, shortSeats: '848' },
+    { id: 'era132', label: '132nd Bill (+50% · 2051 Freeze)', shortSeats: '815' },
+    { id: 'custom', label: t.eraCustom, shortSeats: `${customSeats}` },
+  ];
+
+  const handleSelectEra = useCallback(
+    (nextEra: DelimitationEra) => {
+      setEra(nextEra);
+      if (nextEra === 'proj543' && mapMetric === 'lsSeats') {
+        setMapMetric('seatChange');
+      }
+    },
+    [mapMetric]
+  );
+
+  useEffect(() => {
+    if (!mobileScenarioOpen) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setMobileScenarioOpen(false);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [mobileScenarioOpen]);
+
+  const majorityMark = Math.floor(totalEraSeats / 2) + 1;
+
+  const blocRows = [
+    { label: t.hindiBeltLabel, seats: regionSummary.hindi, pct: regionSummary.hindiPct, color: 'var(--bloc-north)' },
+    { label: t.regionSouth, seats: regionSummary.south, pct: regionSummary.southPct, color: 'var(--bloc-south)' },
+    { label: t.regionWest, seats: regionSummary.west, pct: regionSummary.westPct, color: 'var(--bloc-west)' },
+    { label: `${t.regionEast}/${t.regionNortheast}`, seats: regionSummary.eastNe, pct: regionSummary.eastNePct, color: 'var(--bloc-east)' },
+  ];
+
   const tabs: { id: TabId; label: string; icon: React.ReactNode }[] = [
     { id: 'map', label: t.tabMapPower, icon: <MapIcon className="h-4 w-4" aria-hidden="true" /> },
     { id: 'parliament', label: t.tabParliament, icon: <Landmark className="h-4 w-4" aria-hidden="true" /> },
@@ -571,81 +609,75 @@ export function App() {
         {activeTab !== 'guide' && (
           <section
             aria-label={t.scenarioLabel}
-            className="shrink-0 rounded-xl border border-[var(--border)] bg-[var(--bg-elevated)] px-2.5 py-1.5 sm:px-3"
+            className="shrink-0 rounded-xl border border-[var(--border)] bg-[var(--bg-elevated)] px-2 py-1.5 sm:px-3"
           >
-            {/* Mobile Compact 1-Line Summary Header (prevents horizontal clipping & keeps screen roomy) */}
-            <div className="flex items-center justify-between gap-2 md:hidden">
-              <div className="flex min-w-0 items-center gap-1.5 text-[11px]">
-                <span className="truncate rounded-md border border-[var(--accent)] bg-[var(--accent-bg)] px-2 py-0.5 font-bold text-[var(--accent-text)]">
-                  {
-                    (
-                      {
-                        era1952: t.era1952,
-                        era1967: t.era1967,
-                        current: t.eraCurrent,
-                        proj543: t.eraProj543,
-                        proj848: t.eraProj848,
-                        era132: '132nd Bill (+50%)',
-                        custom: `${t.eraCustom} (${customSeats})`,
-                      } as Record<DelimitationEra, string>
-                    )[era]
-                  }
-                </span>
-                <span className="shrink-0 font-mono font-bold text-[var(--text)] tabular-nums">
-                  {totalEraSeats} · Maj {Math.floor(totalEraSeats / 2) + 1}
-                </span>
-                {womenQuota && (
-                  <span className="shrink-0 rounded bg-pink-500/15 px-1.5 py-0.5 font-bold text-pink-700 dark:text-pink-300">
-                    ♀
-                  </span>
-                )}
-              </div>
+            {/* Mobile Compact 1-Line Bar (native Era picker + Women toggle + Blocs drawer trigger — never crushes map/tabs) */}
+            <div className="flex items-center gap-1.5 md:hidden">
+              <label htmlFor="mobile-era-select" className="visually-hidden">
+                {t.scenarioLabel}
+              </label>
+              <select
+                id="mobile-era-select"
+                value={era}
+                onChange={(e) => handleSelectEra(e.target.value as DelimitationEra)}
+                className="min-w-0 flex-1 truncate rounded-lg border border-[var(--accent)] bg-[var(--accent-bg)] px-2 py-1.5 text-xs font-bold text-[var(--accent-text)] outline-none cursor-pointer"
+              >
+                {eraOptions.map((opt) => (
+                  <option key={opt.id} value={opt.id} className="bg-[var(--bg-elevated)] text-[var(--text)]">
+                    {opt.label} ({opt.shortSeats})
+                  </option>
+                ))}
+              </select>
+
+              <button
+                type="button"
+                aria-pressed={womenQuota}
+                aria-label={t.womenQuotaLabel}
+                title={t.womenQuotaLabel}
+                onClick={() => setWomenQuota((w) => !w)}
+                className={`shrink-0 rounded-lg border px-2 py-1.5 text-xs font-bold cursor-pointer transition-colors ${
+                  womenQuota
+                    ? 'border-pink-500 bg-pink-500/15 text-pink-700 dark:text-pink-300'
+                    : 'border-[var(--border-strong)] bg-[var(--bg)] text-[var(--text-muted)]'
+                }`}
+              >
+                ♀ 33%
+              </button>
 
               <button
                 type="button"
                 aria-expanded={mobileScenarioOpen}
-                onClick={() => setMobileScenarioOpen((v) => !v)}
-                className="inline-flex shrink-0 items-center gap-1 rounded-md border border-[var(--border-strong)] bg-[var(--bg)] px-2 py-1 text-[11px] font-semibold text-[var(--text)] cursor-pointer"
+                onClick={() => setMobileScenarioOpen(true)}
+                className="inline-flex shrink-0 flex-col items-stretch gap-0.5 rounded-lg border border-[var(--border-strong)] bg-[var(--bg)] px-2 py-1 text-[11px] font-semibold text-[var(--text)] cursor-pointer"
               >
-                <span>Eras &amp; Blocs</span>
-                {mobileScenarioOpen ? (
-                  <ChevronUp className="h-3.5 w-3.5" aria-hidden="true" />
-                ) : (
-                  <ChevronDown className="h-3.5 w-3.5" aria-hidden="true" />
-                )}
+                <span className="inline-flex items-center gap-1 leading-tight">
+                  <SlidersHorizontal className="h-3 w-3 text-[var(--accent)]" aria-hidden="true" />
+                  <span>Blocs · Maj {majorityMark}</span>
+                </span>
+                <span aria-hidden="true" className="flex h-1 w-full overflow-hidden rounded-full bg-[var(--bg-muted)]">
+                  {blocRows.map((b) => (
+                    <span key={b.label} style={{ width: `${b.pct}%`, backgroundColor: b.color }} />
+                  ))}
+                </span>
               </button>
             </div>
 
-            <div className={`${mobileScenarioOpen ? 'mt-2 flex flex-col gap-2 border-t border-[var(--border)] pt-2' : 'hidden'} md:mt-0 md:flex md:flex-col md:gap-1 md:border-t-0 md:pt-0`}>
+            {/* Desktop / Tablet Inline Era & Blocs Controls */}
+            <div className="hidden md:flex md:flex-col md:gap-1">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <div className="flex w-full min-w-0 items-center gap-1.5 md:w-auto md:flex-1">
+                <div className="flex min-w-0 flex-1 items-center gap-1.5">
                   <span className="hidden shrink-0 text-[11px] font-bold uppercase tracking-wide text-[var(--text-muted)] sm:inline">
                     {t.scenarioLabel}:
                   </span>
                   <ScrollStripWithArrows dir={langMeta.dir} ariaLabel={t.scenarioLabel} className="min-w-0 flex-1">
-                    {(
-                      [
-                        ['era1952', t.era1952],
-                        ['era1967', t.era1967],
-                        ['current', t.eraCurrent],
-                        ['proj543', t.eraProj543],
-                        ['proj848', t.eraProj848],
-                        ['era132', '132nd Bill (+50% · 2051 Freeze)'],
-                        ['custom', t.eraCustom],
-                      ] as [DelimitationEra, string][]
-                    ).map(([id, label]) => {
+                    {eraOptions.map(({ id, label }) => {
                       const active = era === id;
                       return (
                         <button
                           key={id}
                           type="button"
                           aria-pressed={active}
-                          onClick={() => {
-                            setEra(id);
-                            if (id === 'proj543' && mapMetric === 'lsSeats') {
-                              setMapMetric('seatChange');
-                            }
-                          }}
+                          onClick={() => handleSelectEra(id)}
                           className={`shrink-0 rounded-md border px-2 py-1 text-[11px] font-semibold transition-colors cursor-pointer whitespace-nowrap ${
                             active
                               ? 'border-[var(--accent)] bg-[var(--accent-bg)] text-[var(--accent-text)]'
@@ -674,8 +706,8 @@ export function App() {
                     ♀ {t.womenQuotaLabel}
                   </button>
 
-                  <span className="hidden rounded-md bg-[var(--bg-subtle)] px-2 py-1 font-mono font-bold tabular-nums md:inline">
-                    {t.lokSabha}: {totalEraSeats} ({t.majorityMark}: {Math.floor(totalEraSeats / 2) + 1})
+                  <span className="rounded-md bg-[var(--bg-subtle)] px-2 py-1 font-mono font-bold tabular-nums">
+                    {t.lokSabha}: {totalEraSeats} ({t.majorityMark}: {majorityMark})
                   </span>
 
                   <button
@@ -726,22 +758,11 @@ export function App() {
 
               <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[var(--border)] pt-1 text-[11px]">
                 <div className="flex flex-wrap items-center gap-x-2.5 gap-y-0.5 font-mono tabular-nums">
-                  <span>
-                    <strong style={{ color: 'var(--bloc-north)' }}>{t.hindiBeltLabel}:</strong>{' '}
-                    {regionSummary.hindi} ({regionSummary.hindiPct}%)
-                  </span>
-                  <span>
-                    <strong style={{ color: 'var(--bloc-south)' }}>{t.regionSouth}:</strong>{' '}
-                    {regionSummary.south} ({regionSummary.southPct}%)
-                  </span>
-                  <span>
-                    <strong style={{ color: 'var(--bloc-west)' }}>{t.regionWest}:</strong>{' '}
-                    {regionSummary.west} ({regionSummary.westPct}%)
-                  </span>
-                  <span>
-                    <strong style={{ color: 'var(--bloc-east)' }}>{t.regionEast}/{t.regionNortheast}:</strong>{' '}
-                    {regionSummary.eastNe} ({regionSummary.eastNePct}%)
-                  </span>
+                  {blocRows.map((b) => (
+                    <span key={b.label}>
+                      <strong style={{ color: b.color }}>{b.label}:</strong> {b.seats} ({b.pct}%)
+                    </span>
+                  ))}
                 </div>
                 {eraNoteOpen && (
                   <p className="w-full text-[11px] text-[var(--text-muted)]">{eraNoteMap[era]}</p>
@@ -749,6 +770,159 @@ export function App() {
               </div>
             </div>
           </section>
+        )}
+
+        {/* Mobile Overlay Bottom Sheet for Delimitation Eras, Custom Size & Regional Blocs */}
+        {mobileScenarioOpen && activeTab !== 'guide' && (
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-label="Delimitation Eras and Regional Blocs"
+            className="fixed inset-0 z-50 flex items-end bg-black/50 backdrop-blur-[1px] md:hidden"
+            onClick={(e) => {
+              if (e.target === e.currentTarget) setMobileScenarioOpen(false);
+            }}
+          >
+            <div className="flex max-h-[84dvh] w-full flex-col rounded-t-2xl border-t border-[var(--border-strong)] bg-[var(--bg-elevated)] shadow-2xl">
+              <div className="flex items-center justify-between border-b border-[var(--border)] px-4 py-3">
+                <div>
+                  <h2 className="text-sm font-bold text-[var(--text)]">Delimitation Eras &amp; Regional Blocs</h2>
+                  <p className="font-mono text-[11px] text-[var(--text-muted)] tabular-nums">
+                    {t.lokSabha}: {totalEraSeats} · {t.majorityMark}: {majorityMark}
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setMobileScenarioOpen(false)}
+                  aria-label="Close"
+                  className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[var(--border-strong)] bg-[var(--bg)] text-[var(--text)] cursor-pointer"
+                >
+                  <X className="h-4 w-4" aria-hidden="true" />
+                </button>
+              </div>
+
+              <div className="flex-1 overflow-y-auto px-4 py-3 space-y-4">
+                {/* Era Cards Grid */}
+                <div>
+                  <div className="mb-1.5 text-[11px] font-bold uppercase tracking-wide text-[var(--text-muted)]">
+                    {t.scenarioLabel}
+                  </div>
+                  <div className="grid grid-cols-1 gap-1.5">
+                    {eraOptions.map(({ id, label, shortSeats }) => {
+                      const active = era === id;
+                      return (
+                        <button
+                          key={id}
+                          type="button"
+                          aria-pressed={active}
+                          onClick={() => handleSelectEra(id)}
+                          className={`flex items-center justify-between rounded-xl border px-3 py-2 text-left text-xs font-semibold transition-colors cursor-pointer ${
+                            active
+                              ? 'border-[var(--accent)] bg-[var(--accent-bg)] text-[var(--accent-text)]'
+                              : 'border-[var(--border)] bg-[var(--bg-subtle)] text-[var(--text)]'
+                          }`}
+                        >
+                          <span className="pr-2">{label}</span>
+                          <span className="shrink-0 rounded-md bg-[var(--bg-elevated)] px-2 py-0.5 font-mono text-[11px] font-bold tabular-nums">
+                            {shortSeats} seats
+                          </span>
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+
+                {/* Custom House Size Controls (always reachable inside sheet) */}
+                {era === 'custom' && (
+                  <div className="rounded-xl border border-[var(--accent)]/40 bg-[var(--accent-bg)]/40 p-3 space-y-2.5 text-xs">
+                    <div className="flex items-center justify-between font-bold">
+                      <span>{t.customSeatsLabel}</span>
+                      <span className="font-mono text-sm text-[var(--accent-text)] tabular-nums">
+                        {customSeats} MPs
+                      </span>
+                    </div>
+                    <input
+                      type="range"
+                      min={543}
+                      max={888}
+                      value={customSeats}
+                      onChange={(e) => setCustomSeats(Number(e.target.value))}
+                      className="w-full"
+                    />
+                    <label className="flex items-center gap-2 cursor-pointer font-medium">
+                      <input
+                        type="checkbox"
+                        checked={protectFloor}
+                        onChange={(e) => setProtectFloor(e.target.checked)}
+                        className="h-4 w-4"
+                      />
+                      <span>{t.protectFloorLabel}</span>
+                    </label>
+                  </div>
+                )}
+
+                {/* Women's Reservation Toggle */}
+                <button
+                  type="button"
+                  aria-pressed={womenQuota}
+                  onClick={() => setWomenQuota((w) => !w)}
+                  className={`flex w-full items-center justify-between rounded-xl border px-3 py-2.5 text-xs font-semibold cursor-pointer ${
+                    womenQuota
+                      ? 'border-pink-500 bg-pink-500/15 text-pink-700 dark:text-pink-300'
+                      : 'border-[var(--border)] bg-[var(--bg-subtle)] text-[var(--text)]'
+                  }`}
+                >
+                  <span>♀ {t.womenQuotaLabel} (106th Amendment)</span>
+                  <span className="font-mono font-bold">{womenQuota ? 'ON' : 'OFF'}</span>
+                </button>
+
+                {/* Regional Blocs Breakdown */}
+                <div className="rounded-xl border border-[var(--border)] bg-[var(--bg-subtle)] p-3 space-y-2.5">
+                  <div className="flex items-center justify-between text-xs font-bold">
+                    <span>Regional Power Balance</span>
+                    <span className="font-mono text-[11px] text-[var(--text-muted)] tabular-nums">
+                      Majority: {majorityMark}
+                    </span>
+                  </div>
+                  <div className="space-y-2">
+                    {blocRows.map((b) => (
+                      <div key={b.label} className="space-y-1 text-xs">
+                        <div className="flex items-center justify-between">
+                          <span className="font-semibold" style={{ color: b.color }}>
+                            {b.label}
+                          </span>
+                          <span className="font-mono font-bold tabular-nums">
+                            {b.seats} ({b.pct}%)
+                          </span>
+                        </div>
+                        <div className="relative h-2 w-full overflow-hidden rounded-full bg-[var(--bg-muted)]">
+                          <div
+                            className="h-full rounded-full transition-all"
+                            style={{ width: `${b.pct}%`, backgroundColor: b.color }}
+                          />
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                {/* Historical / Legal Era Note */}
+                <p className="rounded-xl border border-[var(--border)] bg-[var(--bg)] p-3 text-xs leading-relaxed text-[var(--text-muted)]">
+                  {eraNoteMap[era]}
+                </p>
+              </div>
+
+              <div className="border-t border-[var(--border)] px-4 py-2.5">
+                <button
+                  type="button"
+                  onClick={() => setMobileScenarioOpen(false)}
+                  className="w-full rounded-xl bg-[var(--primary)] px-4 py-2 text-xs font-bold text-[var(--primary-fg)] cursor-pointer"
+                >
+                  Apply &amp; View Dashboard
+                </button>
+              </div>
+            </div>
+          </div>
         )}
 
         {/* Tab Panels */}
