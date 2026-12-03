@@ -9,6 +9,7 @@ interface CitizenGuideProps {
 
 export const CitizenGuide: React.FC<CitizenGuideProps> = ({ lang, t }) => {
   const [speakingIdx, setSpeakingIdx] = useState<number | null>(null);
+  const [mobilePane, setMobilePane] = useState<'intro' | 'qa'>('qa');
   const ttsSupported = typeof window !== 'undefined' && 'speechSynthesis' in window;
 
   useEffect(() => {
@@ -43,9 +44,37 @@ export const CitizenGuide: React.FC<CitizenGuideProps> = ({ lang, t }) => {
   ];
 
   return (
-    <div className="grid h-full min-h-0 grid-cols-1 gap-3 overflow-y-auto lg:grid-cols-[0.88fr_1.12fr] lg:overflow-hidden">
-      {/* Hero Banner & Visual Citizen Diagrams */}
-      <section className="flex flex-col justify-between rounded-xl border border-[var(--border)] bg-[var(--accent-bg)] p-4 sm:p-5">
+    <div className="flex h-full min-h-0 flex-col gap-2 overflow-hidden">
+      <div className="flex shrink-0 rounded-lg border border-[var(--border)] bg-[var(--bg-elevated)] p-0.5 text-xs lg:hidden">
+        <button
+          type="button"
+          aria-pressed={mobilePane === 'qa'}
+          onClick={() => setMobilePane('qa')}
+          className={`flex-1 rounded-md px-2.5 py-1 font-semibold cursor-pointer ${
+            mobilePane === 'qa'
+              ? 'bg-[var(--accent-bg)] text-[var(--accent-text)]'
+              : 'text-[var(--text-muted)]'
+          }`}
+        >
+          {t.tabCitizenGuide} (5 Q&amp;A)
+        </button>
+        <button
+          type="button"
+          aria-pressed={mobilePane === 'intro'}
+          onClick={() => setMobilePane('intro')}
+          className={`flex-1 rounded-md px-2.5 py-1 font-semibold cursor-pointer ${
+            mobilePane === 'intro'
+              ? 'bg-[var(--accent-bg)] text-[var(--accent-text)]'
+              : 'text-[var(--text-muted)]'
+          }`}
+        >
+          {t.fcFormulaTitle} &amp; {t.citizensPerMp}
+        </button>
+      </div>
+
+      <div className="flex-1 min-h-0 flex flex-col gap-3 overflow-hidden lg:grid lg:grid-cols-[0.88fr_1.12fr]">
+        {/* Hero Banner & Visual Citizen Diagrams */}
+        <section className={`${mobilePane === 'intro' ? 'flex' : 'hidden'} flex-1 min-h-0 flex-col justify-between overflow-y-auto rounded-xl border border-[var(--border)] bg-[var(--accent-bg)] p-4 sm:p-5 lg:flex`}>
         <div>
           <h2 className="text-lg font-extrabold text-[var(--accent-text)] sm:text-xl">
             {t.guideHeroTitle}
@@ -119,7 +148,7 @@ export const CitizenGuide: React.FC<CitizenGuideProps> = ({ lang, t }) => {
       </section>
 
       {/* Plain-Language Cards with Read-Aloud */}
-      <div className="flex flex-1 min-h-0 flex-col gap-2.5 overflow-y-auto pr-0.5">
+      <div className={`${mobilePane === 'qa' ? 'flex' : 'hidden'} flex-1 min-h-0 flex-col gap-2.5 overflow-y-auto pr-0.5 lg:flex`}>
         {sections.map((sec, idx) => {
           const isSpeaking = speakingIdx === idx;
           return (
@@ -152,6 +181,7 @@ export const CitizenGuide: React.FC<CitizenGuideProps> = ({ lang, t }) => {
             </article>
           );
         })}
+      </div>
       </div>
     </div>
   );

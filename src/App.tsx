@@ -15,6 +15,8 @@ import {
   Check,
   ChevronLeft,
   ChevronRight,
+  ChevronDown,
+  ChevronUp,
   Info,
 } from 'lucide-react';
 import {
@@ -25,7 +27,7 @@ import {
   type DelimitationEra,
   type RegionId,
 } from './data/indiaData';
-import { LANGUAGES, TRANSLATIONS, getLanguageMeta, type LangCode } from './i18n';
+import { LANGUAGES, TRANSLATIONS, getLanguageMeta, getStateName, type LangCode } from './i18n';
 import { IndiaMap, type MapMetric } from './components/IndiaMap';
 import { StateDetailCard } from './components/StateDetailCard';
 import { ParliamentHemicycle } from './components/ParliamentHemicycle';
@@ -121,6 +123,8 @@ export function App() {
   const [sourcesOpen, setSourcesOpen] = useState<boolean>(false);
   const [copiedShare, setCopiedShare] = useState<boolean>(false);
   const [eraNoteOpen, setEraNoteOpen] = useState<boolean>(false);
+  const [mobileMapView, setMobileMapView] = useState<'map' | 'detail'>('map');
+  const [mobileScenarioOpen, setMobileScenarioOpen] = useState<boolean>(false);
 
   const tablistRef = useRef<HTMLDivElement | null>(null);
   const tabRefs = useRef<Partial<Record<TabId, HTMLButtonElement | null>>>({});
@@ -510,135 +514,180 @@ export function App() {
             aria-label={t.scenarioLabel}
             className="shrink-0 rounded-xl border border-[var(--border)] bg-[var(--bg-elevated)] px-2.5 py-1.5 sm:px-3"
           >
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <div className="flex min-w-0 flex-1 items-center gap-1.5 overflow-x-auto no-scrollbar">
-                <span className="shrink-0 text-[11px] font-bold uppercase tracking-wide text-[var(--text-muted)]">
-                  {t.scenarioLabel}:
+            {/* Mobile Compact 1-Line Summary Header (prevents horizontal clipping & keeps screen roomy) */}
+            <div className="flex items-center justify-between gap-2 md:hidden">
+              <div className="flex min-w-0 items-center gap-1.5 text-[11px]">
+                <span className="truncate rounded-md border border-[var(--accent)] bg-[var(--accent-bg)] px-2 py-0.5 font-bold text-[var(--accent-text)]">
+                  {
+                    (
+                      {
+                        era1952: t.era1952,
+                        era1967: t.era1967,
+                        current: t.eraCurrent,
+                        proj543: t.eraProj543,
+                        proj848: t.eraProj848,
+                        era132: '132nd Bill (+50%)',
+                        custom: `${t.eraCustom} (${customSeats})`,
+                      } as Record<DelimitationEra, string>
+                    )[era]
+                  }
                 </span>
-                <div className="flex shrink-0 items-center gap-1" role="group" aria-label={t.scenarioLabel}>
-                  {(
-                    [
-                      ['era1952', t.era1952],
-                      ['era1967', t.era1967],
-                      ['current', t.eraCurrent],
-                      ['proj543', t.eraProj543],
-                      ['proj848', t.eraProj848],
-                      ['era132', '132nd Bill (+50% · 2051 Freeze)'],
-                      ['custom', t.eraCustom],
-                    ] as [DelimitationEra, string][]
-                  ).map(([id, label]) => {
-                    const active = era === id;
-                    return (
-                      <button
-                        key={id}
-                        type="button"
-                        aria-pressed={active}
-                        onClick={() => {
-                          setEra(id);
-                          if (id === 'proj543' && mapMetric === 'lsSeats') {
-                            setMapMetric('seatChange');
-                          }
-                        }}
-                        className={`shrink-0 rounded-md border px-2 py-1 text-[11px] font-semibold transition-colors cursor-pointer whitespace-nowrap ${
-                          active
-                            ? 'border-[var(--accent)] bg-[var(--accent-bg)] text-[var(--accent-text)]'
-                            : 'border-[var(--border)] bg-[var(--bg)] text-[var(--text-muted)] hover:text-[var(--text)]'
-                        }`}
-                      >
-                        {label}
-                      </button>
-                    );
-                  })}
+                <span className="shrink-0 font-mono font-bold text-[var(--text)] tabular-nums">
+                  {totalEraSeats} · Maj {Math.floor(totalEraSeats / 2) + 1}
+                </span>
+                {womenQuota && (
+                  <span className="shrink-0 rounded bg-pink-500/15 px-1.5 py-0.5 font-bold text-pink-700 dark:text-pink-300">
+                    ♀
+                  </span>
+                )}
+              </div>
+
+              <button
+                type="button"
+                aria-expanded={mobileScenarioOpen}
+                onClick={() => setMobileScenarioOpen((v) => !v)}
+                className="inline-flex shrink-0 items-center gap-1 rounded-md border border-[var(--border-strong)] bg-[var(--bg)] px-2 py-1 text-[11px] font-semibold text-[var(--text)] cursor-pointer"
+              >
+                <span>Eras &amp; Blocs</span>
+                {mobileScenarioOpen ? (
+                  <ChevronUp className="h-3.5 w-3.5" aria-hidden="true" />
+                ) : (
+                  <ChevronDown className="h-3.5 w-3.5" aria-hidden="true" />
+                )}
+              </button>
+            </div>
+
+            <div className={`${mobileScenarioOpen ? 'mt-2 flex flex-col gap-2 border-t border-[var(--border)] pt-2' : 'hidden'} md:mt-0 md:flex md:flex-col md:gap-1 md:border-t-0 md:pt-0`}>
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div className="flex min-w-0 flex-1 items-center gap-1.5 overflow-x-auto no-scrollbar">
+                  <span className="hidden shrink-0 text-[11px] font-bold uppercase tracking-wide text-[var(--text-muted)] sm:inline">
+                    {t.scenarioLabel}:
+                  </span>
+                  <div className="flex shrink-0 items-center gap-1" role="group" aria-label={t.scenarioLabel}>
+                    {(
+                      [
+                        ['era1952', t.era1952],
+                        ['era1967', t.era1967],
+                        ['current', t.eraCurrent],
+                        ['proj543', t.eraProj543],
+                        ['proj848', t.eraProj848],
+                        ['era132', '132nd Bill (+50% · 2051 Freeze)'],
+                        ['custom', t.eraCustom],
+                      ] as [DelimitationEra, string][]
+                    ).map(([id, label]) => {
+                      const active = era === id;
+                      return (
+                        <button
+                          key={id}
+                          type="button"
+                          aria-pressed={active}
+                          onClick={() => {
+                            setEra(id);
+                            if (id === 'proj543' && mapMetric === 'lsSeats') {
+                              setMapMetric('seatChange');
+                            }
+                          }}
+                          className={`shrink-0 rounded-md border px-2 py-1 text-[11px] font-semibold transition-colors cursor-pointer whitespace-nowrap ${
+                            active
+                              ? 'border-[var(--accent)] bg-[var(--accent-bg)] text-[var(--accent-text)]'
+                              : 'border-[var(--border)] bg-[var(--bg)] text-[var(--text-muted)] hover:text-[var(--text)]'
+                          }`}
+                        >
+                          {label}
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+
+                <div className="flex shrink-0 flex-wrap items-center gap-1.5 text-[11px]">
+                  {/* 33% Women's Reservation Toggle */}
+                  <button
+                    type="button"
+                    aria-pressed={womenQuota}
+                    onClick={() => setWomenQuota((w) => !w)}
+                    className={`rounded-md border px-2 py-1 font-semibold cursor-pointer transition-colors ${
+                      womenQuota
+                        ? 'border-pink-500 bg-pink-500/15 text-pink-700 dark:text-pink-300'
+                        : 'border-[var(--border)] bg-[var(--bg)] text-[var(--text-muted)] hover:text-[var(--text)]'
+                    }`}
+                  >
+                    ♀ {t.womenQuotaLabel}
+                  </button>
+
+                  <span className="hidden rounded-md bg-[var(--bg-subtle)] px-2 py-1 font-mono font-bold tabular-nums md:inline">
+                    {t.lokSabha}: {totalEraSeats} ({t.majorityMark}: {Math.floor(totalEraSeats / 2) + 1})
+                  </span>
+
+                  <button
+                    type="button"
+                    aria-expanded={eraNoteOpen}
+                    onClick={() => setEraNoteOpen((v) => !v)}
+                    title="Scenario details"
+                    className={`inline-flex items-center gap-1 rounded-md border px-2 py-1 font-semibold cursor-pointer ${
+                      eraNoteOpen
+                        ? 'border-[var(--accent)] bg-[var(--accent-bg)] text-[var(--accent-text)]'
+                        : 'border-[var(--border)] bg-[var(--bg)] text-[var(--text-muted)] hover:text-[var(--text)]'
+                    }`}
+                  >
+                    <Info className="h-3.5 w-3.5" aria-hidden="true" />
+                    <span className="hidden xl:inline">Note</span>
+                  </button>
                 </div>
               </div>
 
-              <div className="flex shrink-0 items-center gap-1.5 text-[11px]">
-                {/* 33% Women's Reservation Toggle */}
-                <button
-                  type="button"
-                  aria-pressed={womenQuota}
-                  onClick={() => setWomenQuota((w) => !w)}
-                  className={`rounded-md border px-2 py-1 font-semibold cursor-pointer transition-colors ${
-                    womenQuota
-                      ? 'border-pink-500 bg-pink-500/15 text-pink-700 dark:text-pink-300'
-                      : 'border-[var(--border)] bg-[var(--bg)] text-[var(--text-muted)] hover:text-[var(--text)]'
-                  }`}
-                >
-                  ♀ {t.womenQuotaLabel}
-                </button>
+              {era === 'custom' && (
+                <div className="flex flex-wrap items-center gap-4 border-t border-[var(--border)] pt-1.5 text-xs">
+                  <label className="flex items-center gap-2 font-semibold">
+                    <span>{t.customSeatsLabel}:</span>
+                    <input
+                      type="range"
+                      min={543}
+                      max={888}
+                      value={customSeats}
+                      onChange={(e) => setCustomSeats(Number(e.target.value))}
+                      className="w-36 sm:w-56"
+                    />
+                    <span className="font-mono text-xs font-bold text-[var(--accent-text)] tabular-nums">
+                      {customSeats}
+                    </span>
+                  </label>
 
-                <span className="rounded-md bg-[var(--bg-subtle)] px-2 py-1 font-mono font-bold tabular-nums">
-                  {t.lokSabha}: {totalEraSeats} ({t.majorityMark}: {Math.floor(totalEraSeats / 2) + 1})
-                </span>
-
-                <button
-                  type="button"
-                  aria-expanded={eraNoteOpen}
-                  onClick={() => setEraNoteOpen((v) => !v)}
-                  title="Scenario details"
-                  className={`inline-flex items-center gap-1 rounded-md border px-2 py-1 font-semibold cursor-pointer ${
-                    eraNoteOpen
-                      ? 'border-[var(--accent)] bg-[var(--accent-bg)] text-[var(--accent-text)]'
-                      : 'border-[var(--border)] bg-[var(--bg)] text-[var(--text-muted)] hover:text-[var(--text)]'
-                  }`}
-                >
-                  <Info className="h-3.5 w-3.5" aria-hidden="true" />
-                  <span className="hidden xl:inline">Note</span>
-                </button>
-              </div>
-            </div>
-
-            {era === 'custom' && (
-              <div className="mt-1.5 flex flex-wrap items-center gap-4 border-t border-[var(--border)] pt-1.5 text-xs">
-                <label className="flex items-center gap-2 font-semibold">
-                  <span>{t.customSeatsLabel}:</span>
-                  <input
-                    type="range"
-                    min={543}
-                    max={888}
-                    value={customSeats}
-                    onChange={(e) => setCustomSeats(Number(e.target.value))}
-                    className="w-36 sm:w-56"
-                  />
-                  <span className="font-mono text-xs font-bold text-[var(--accent-text)] tabular-nums">
-                    {customSeats}
-                  </span>
-                </label>
-
-                <label className="flex items-center gap-1.5 cursor-pointer font-medium">
-                  <input
-                    type="checkbox"
-                    checked={protectFloor}
-                    onChange={(e) => setProtectFloor(e.target.checked)}
-                    className="h-3.5 w-3.5"
-                  />
-                  <span>{t.protectFloorLabel}</span>
-                </label>
-              </div>
-            )}
-
-            <div className="mt-1 flex flex-wrap items-center justify-between gap-2 border-t border-[var(--border)] pt-1 text-[11px]">
-              <div className="flex flex-wrap items-center gap-2.5 font-mono tabular-nums">
-                <span>
-                  <strong style={{ color: 'var(--bloc-north)' }}>{t.hindiBeltLabel}:</strong>{' '}
-                  {regionSummary.hindi} ({regionSummary.hindiPct}%)
-                </span>
-                <span>
-                  <strong style={{ color: 'var(--bloc-south)' }}>{t.regionSouth}:</strong>{' '}
-                  {regionSummary.south} ({regionSummary.southPct}%)
-                </span>
-                <span>
-                  <strong style={{ color: 'var(--bloc-west)' }}>{t.regionWest}:</strong>{' '}
-                  {regionSummary.west} ({regionSummary.westPct}%)
-                </span>
-                <span>
-                  <strong style={{ color: 'var(--bloc-east)' }}>{t.regionEast}/{t.regionNortheast}:</strong>{' '}
-                  {regionSummary.eastNe} ({regionSummary.eastNePct}%)
-                </span>
-              </div>
-              {eraNoteOpen && (
-                <p className="w-full text-[11px] text-[var(--text-muted)]">{eraNoteMap[era]}</p>
+                  <label className="flex items-center gap-1.5 cursor-pointer font-medium">
+                    <input
+                      type="checkbox"
+                      checked={protectFloor}
+                      onChange={(e) => setProtectFloor(e.target.checked)}
+                      className="h-3.5 w-3.5"
+                    />
+                    <span>{t.protectFloorLabel}</span>
+                  </label>
+                </div>
               )}
+
+              <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[var(--border)] pt-1 text-[11px]">
+                <div className="flex flex-wrap items-center gap-x-2.5 gap-y-0.5 font-mono tabular-nums">
+                  <span>
+                    <strong style={{ color: 'var(--bloc-north)' }}>{t.hindiBeltLabel}:</strong>{' '}
+                    {regionSummary.hindi} ({regionSummary.hindiPct}%)
+                  </span>
+                  <span>
+                    <strong style={{ color: 'var(--bloc-south)' }}>{t.regionSouth}:</strong>{' '}
+                    {regionSummary.south} ({regionSummary.southPct}%)
+                  </span>
+                  <span>
+                    <strong style={{ color: 'var(--bloc-west)' }}>{t.regionWest}:</strong>{' '}
+                    {regionSummary.west} ({regionSummary.westPct}%)
+                  </span>
+                  <span>
+                    <strong style={{ color: 'var(--bloc-east)' }}>{t.regionEast}/{t.regionNortheast}:</strong>{' '}
+                    {regionSummary.eastNe} ({regionSummary.eastNePct}%)
+                  </span>
+                </div>
+                {eraNoteOpen && (
+                  <p className="w-full text-[11px] text-[var(--text-muted)]">{eraNoteMap[era]}</p>
+                )}
+              </div>
             </div>
           </section>
         )}
@@ -648,29 +697,69 @@ export function App() {
           <div
             role="tabpanel"
             aria-labelledby="tab-map"
-            className="grid flex-1 min-h-0 grid-cols-1 gap-3 overflow-y-auto lg:grid-cols-[minmax(0,1.25fr)_minmax(330px,0.9fr)] lg:overflow-hidden"
+            className="flex flex-1 min-h-0 flex-col gap-2 overflow-hidden"
           >
-            <IndiaMap
-              lang={lang}
-              t={t}
-              metric={mapMetric}
-              onMetricChange={setMapMetric}
-              selectedId={selectedStateId}
-              onSelectState={setSelectedStateId}
-              eraSeats={eraSeats}
-              rsSeatsMap={rsSeatsMap}
-              highlightRegion={highlightRegion}
-              onHighlightRegionChange={setHighlightRegion}
-            />
-            <StateDetailCard
-              stateId={selectedStateId}
-              lang={lang}
-              t={t}
-              era={era}
-              eraSeats={eraSeats}
-              rsSeatsMap={rsSeatsMap}
-              womenQuota={womenQuota}
-            />
+            {/* Mobile-only Map vs State Details Switcher so neither card overlaps or requires window scroll */}
+            <div className="flex shrink-0 rounded-lg border border-[var(--border)] bg-[var(--bg-elevated)] p-0.5 text-xs lg:hidden">
+              <button
+                type="button"
+                aria-pressed={mobileMapView === 'map'}
+                onClick={() => setMobileMapView('map')}
+                className={`flex-1 rounded-md px-2.5 py-1 font-semibold cursor-pointer ${
+                  mobileMapView === 'map'
+                    ? 'bg-[var(--accent-bg)] text-[var(--accent-text)]'
+                    : 'text-[var(--text-muted)]'
+                }`}
+              >
+                {t.tabMapPower}
+              </button>
+              <button
+                type="button"
+                aria-pressed={mobileMapView === 'detail'}
+                onClick={() => setMobileMapView('detail')}
+                className={`flex-1 truncate rounded-md px-2.5 py-1 font-semibold cursor-pointer ${
+                  mobileMapView === 'detail'
+                    ? 'bg-[var(--accent-bg)] text-[var(--accent-text)]'
+                    : 'text-[var(--text-muted)]'
+                }`}
+              >
+                {getStateName(
+                  selectedStateId,
+                  lang,
+                  STATES_DATA.find((s) => s.id === selectedStateId)?.name ?? selectedStateId
+                )}{' '}
+                ({eraSeats[selectedStateId] ?? '—'})
+              </button>
+            </div>
+
+            <div className="flex-1 min-h-0 flex flex-col gap-3 overflow-hidden lg:grid lg:grid-cols-[minmax(0,1.25fr)_minmax(330px,0.9fr)]">
+              <div className={`${mobileMapView === 'map' ? 'flex' : 'hidden'} flex-1 min-h-0 flex-col overflow-hidden lg:flex`}>
+                <IndiaMap
+                  lang={lang}
+                  t={t}
+                  metric={mapMetric}
+                  onMetricChange={setMapMetric}
+                  selectedId={selectedStateId}
+                  onSelectState={setSelectedStateId}
+                  eraSeats={eraSeats}
+                  rsSeatsMap={rsSeatsMap}
+                  highlightRegion={highlightRegion}
+                  onHighlightRegionChange={setHighlightRegion}
+                  onOpenStateDetail={() => setMobileMapView('detail')}
+                />
+              </div>
+              <div className={`${mobileMapView === 'detail' ? 'flex' : 'hidden'} flex-1 min-h-0 flex-col overflow-hidden lg:flex`}>
+                <StateDetailCard
+                  stateId={selectedStateId}
+                  lang={lang}
+                  t={t}
+                  era={era}
+                  eraSeats={eraSeats}
+                  rsSeatsMap={rsSeatsMap}
+                  womenQuota={womenQuota}
+                />
+              </div>
+            </div>
           </div>
         )}
 

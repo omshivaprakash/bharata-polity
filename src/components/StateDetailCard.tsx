@@ -66,7 +66,7 @@ export const StateDetailCard: React.FC<StateDetailCardProps> = ({
   return (
     <aside
       aria-label={getStateName(state.id, lang, state.name)}
-      className="flex min-h-0 flex-col gap-2.5 rounded-xl border border-[var(--border)] bg-[var(--bg-elevated)] p-3 sm:p-4 lg:h-full"
+      className="flex h-full min-h-0 flex-col gap-2.5 rounded-xl border border-[var(--border)] bg-[var(--bg-elevated)] p-3 sm:p-4"
     >
       {/* Header */}
       <div className="flex shrink-0 flex-wrap items-start justify-between gap-2 border-b border-[var(--border)] pb-2.5">
