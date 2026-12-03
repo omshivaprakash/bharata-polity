@@ -343,9 +343,9 @@ export const IndiaMap: React.FC<IndiaMapProps> = ({
   const quickMicroStates = ['DL', 'CH', 'GA', 'SK', 'PY', 'DN', 'AN', 'LD', 'LA'];
 
   return (
-    <div className="flex flex-col gap-3">
+    <div className="flex min-h-[360px] flex-col gap-2 lg:h-full lg:min-h-0">
       {/* Map Controls */}
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[var(--border)] bg-[var(--bg-elevated)] p-3">
+      <div className="flex shrink-0 flex-wrap items-center justify-between gap-2 rounded-xl border border-[var(--border)] bg-[var(--bg-elevated)] px-2.5 py-2">
         <div className="flex flex-wrap items-center gap-2">
           {/* Layer Switch: 36 States vs 543 Constituencies */}
           <div className="flex rounded-lg border border-[var(--border-strong)] bg-[var(--bg)] p-0.5 text-xs">
@@ -353,7 +353,7 @@ export const IndiaMap: React.FC<IndiaMapProps> = ({
               type="button"
               aria-pressed={mapLayer === 'states'}
               onClick={() => setMapLayer('states')}
-              className={`rounded-md px-2.5 py-1 font-semibold cursor-pointer ${
+              className={`rounded-md px-2 py-1 font-semibold cursor-pointer ${
                 mapLayer === 'states'
                   ? 'bg-[var(--accent-bg)] text-[var(--accent-text)]'
                   : 'text-[var(--text-muted)]'
@@ -365,7 +365,7 @@ export const IndiaMap: React.FC<IndiaMapProps> = ({
               type="button"
               aria-pressed={mapLayer === 'pc'}
               onClick={() => setMapLayer('pc')}
-              className={`rounded-md px-2.5 py-1 font-semibold cursor-pointer ${
+              className={`rounded-md px-2 py-1 font-semibold cursor-pointer ${
                 mapLayer === 'pc'
                   ? 'bg-[var(--accent-bg)] text-[var(--accent-text)]'
                   : 'text-[var(--text-muted)]'
@@ -382,7 +382,7 @@ export const IndiaMap: React.FC<IndiaMapProps> = ({
             id="map-metric-select"
             value={metric}
             onChange={(e) => onMetricChange(e.target.value as MapMetric)}
-            className="rounded-lg border border-[var(--border-strong)] bg-[var(--bg)] px-2.5 py-1 text-sm font-medium text-[var(--text)]"
+            className="rounded-lg border border-[var(--border-strong)] bg-[var(--bg)] px-2 py-1 text-xs font-medium text-[var(--text)] sm:text-sm"
           >
             {metricOptions.map((opt) => (
               <option key={opt.id} value={opt.id}>
@@ -392,7 +392,7 @@ export const IndiaMap: React.FC<IndiaMapProps> = ({
           </select>
         </div>
 
-        <div className="flex flex-wrap items-center gap-1.5" role="group" aria-label={t.filterRegionLabel}>
+        <div className="flex flex-wrap items-center gap-1" role="group" aria-label={t.filterRegionLabel}>
           {regionPills.map((rp) => {
             const active = highlightRegion === rp.id;
             return (
@@ -401,7 +401,7 @@ export const IndiaMap: React.FC<IndiaMapProps> = ({
                 type="button"
                 aria-pressed={active}
                 onClick={() => onHighlightRegionChange(rp.id)}
-                className={`rounded-full px-2.5 py-1 text-xs font-medium transition-colors cursor-pointer border ${
+                className={`rounded-full px-2 py-0.5 text-[11px] font-medium transition-colors cursor-pointer border ${
                   active
                     ? 'border-[var(--accent)] bg-[var(--accent-bg)] text-[var(--accent-text)] font-semibold'
                     : 'border-[var(--border)] bg-[var(--bg)] text-[var(--text-muted)] hover:text-[var(--text)]'
@@ -415,7 +415,7 @@ export const IndiaMap: React.FC<IndiaMapProps> = ({
       </div>
 
       {/* Map Canvas */}
-      <div className="relative rounded-xl border border-[var(--border)] bg-[var(--bg-elevated)] p-2 sm:p-4">
+      <div className="relative flex flex-1 min-h-0 flex-col rounded-xl border border-[var(--border)] bg-[var(--bg-elevated)] p-2 sm:p-2.5">
         {loadError && (
           <div className="p-6 text-center text-sm text-[var(--loss)]">
             Map data failed to load ({loadError}).
@@ -423,19 +423,21 @@ export const IndiaMap: React.FC<IndiaMapProps> = ({
         )}
 
         {(!geoCollection || (mapLayer === 'pc' && !pcCollection)) && !loadError && (
-          <div className="flex h-[420px] items-center justify-center text-sm text-[var(--text-muted)]">
+          <div className="flex flex-1 min-h-[220px] items-center justify-center text-sm text-[var(--text-muted)]">
             Loading India Map...
           </div>
         )}
 
         {geoCollection && (mapLayer === 'states' || pcCollection) && (
-          <div className="relative mx-auto max-w-[580px]">
-            <svg
-              viewBox="0 0 580 640"
-              className="h-auto w-full select-none"
-              role="img"
-              aria-label={t.appTitle}
-            >
+          <div className="relative flex flex-1 min-h-[300px] flex-col overflow-hidden lg:min-h-0">
+            <div className="flex flex-1 min-h-0 w-full items-center justify-center overflow-hidden">
+              <svg
+                viewBox="0 0 580 640"
+                preserveAspectRatio="xMidYMid meet"
+                className="h-auto w-full max-w-[440px] select-none lg:h-full lg:w-auto lg:max-h-full lg:max-w-full"
+                role="img"
+                aria-label={t.appTitle}
+              >
               {mapLayer === 'states' ? (
                 <>
                   <g>
@@ -576,46 +578,47 @@ export const IndiaMap: React.FC<IndiaMapProps> = ({
                 </>
               )}
             </svg>
+            </div>
 
             {/* Hover readout bar */}
             <div
-              className="mt-2 flex min-h-10 items-center justify-between rounded-lg border border-[var(--border)] bg-[var(--bg-subtle)] px-3 py-1.5 text-sm"
+              className="mt-1.5 flex w-full shrink-0 min-h-8 items-center justify-between rounded-lg border border-[var(--border)] bg-[var(--bg-subtle)] px-2.5 py-1 text-xs"
               aria-live="polite"
             >
               {mapLayer === 'pc' && hoveredPc && hoveredPcState ? (
                 <>
-                  <div className="flex items-center gap-2 font-semibold">
+                  <div className="flex items-center gap-2 font-semibold truncate">
                     <span
-                      className="inline-block h-2.5 w-2.5 rounded-full"
+                      className="inline-block h-2.5 w-2.5 shrink-0 rounded-full"
                       style={{ backgroundColor: REGION_DOT_COLOR[hoveredPcState.region] }}
                     />
-                    <span>{hoveredPc.seat}</span>
-                    <span className="text-xs font-normal text-[var(--text-muted)]">
+                    <span className="truncate">{hoveredPc.seat}</span>
+                    <span className="text-[11px] font-normal text-[var(--text-muted)] shrink-0">
                       ({getStateName(hoveredPcState.id, lang, hoveredPcState.name)})
                     </span>
                   </div>
-                  <div className="font-mono text-xs font-bold text-[var(--accent-text)] tabular-nums">
+                  <div className="font-mono text-xs font-bold text-[var(--accent-text)] tabular-nums shrink-0">
                     {formatMetricDisplay(hoveredPcState)}
                   </div>
                 </>
               ) : hoveredState ? (
                 <>
-                  <div className="flex items-center gap-2 font-semibold">
+                  <div className="flex items-center gap-2 font-semibold truncate">
                     <span
-                      className="inline-block h-2.5 w-2.5 rounded-full"
+                      className="inline-block h-2.5 w-2.5 shrink-0 rounded-full"
                       style={{ backgroundColor: REGION_DOT_COLOR[hoveredState.region] }}
                     />
-                    <span>{getStateName(hoveredState.id, lang, hoveredState.name)}</span>
-                    <span className="text-xs font-normal text-[var(--text-muted)]">
+                    <span className="truncate">{getStateName(hoveredState.id, lang, hoveredState.name)}</span>
+                    <span className="text-[11px] font-normal text-[var(--text-muted)] shrink-0">
                       ({hoveredState.type === 'ut' ? t.stateTypeUt : t.stateTypeState})
                     </span>
                   </div>
-                  <div className="font-mono text-sm font-bold text-[var(--accent-text)] tabular-nums">
+                  <div className="font-mono text-xs font-bold text-[var(--accent-text)] tabular-nums shrink-0">
                     {formatMetricDisplay(hoveredState)}
                   </div>
                 </>
               ) : (
-                <span className="text-xs text-[var(--text-muted)]">
+                <span className="text-xs text-[var(--text-muted)] truncate">
                   {mapLayer === 'pc'
                     ? `${t.pcCountLabel}: 543 — ${t.selectStatePrompt}`
                     : t.selectStatePrompt}
@@ -626,8 +629,8 @@ export const IndiaMap: React.FC<IndiaMapProps> = ({
         )}
 
         {/* Quick click pills for smaller states & UTs */}
-        <div className="mt-3 border-t border-[var(--border)] pt-2.5">
-          <div className="flex flex-wrap items-center gap-1.5">
+        <div className="mt-1.5 shrink-0 border-t border-[var(--border)] pt-1.5">
+          <div className="flex items-center gap-1 overflow-x-auto no-scrollbar whitespace-nowrap">
             {quickMicroStates.map((id) => {
               const st = STATES_DATA.find((s) => s.id === id);
               if (!st) return null;
@@ -637,7 +640,7 @@ export const IndiaMap: React.FC<IndiaMapProps> = ({
                   key={id}
                   type="button"
                   onClick={() => onSelectState(id)}
-                  className={`rounded-md border px-2 py-1 text-xs font-medium cursor-pointer transition-colors ${
+                  className={`shrink-0 rounded-md border px-2 py-0.5 text-[11px] font-medium cursor-pointer transition-colors ${
                     isSelected
                       ? 'border-[var(--primary)] bg-[var(--accent-bg)] text-[var(--accent-text)] font-semibold'
                       : 'border-[var(--border)] bg-[var(--bg)] text-[var(--text-muted)] hover:text-[var(--text)]'

@@ -157,14 +157,14 @@ export const StateComparator: React.FC<StateComparatorProps> = ({
   ];
 
   return (
-    <div className="space-y-5">
-      <section className="rounded-xl border border-[var(--border)] bg-[var(--bg-elevated)] p-4 sm:p-5">
-        <div className="flex flex-wrap items-start justify-between gap-3">
+    <div className="flex h-full min-h-0 flex-col">
+      <section className="flex h-full min-h-0 flex-col rounded-xl border border-[var(--border)] bg-[var(--bg-elevated)] p-3 sm:p-4">
+        <div className="flex shrink-0 flex-wrap items-start justify-between gap-2">
           <div>
-            <h2 className="text-lg font-bold text-[var(--text)]">{t.stateCompareTitle}</h2>
-            <p className="mt-1 text-xs text-[var(--text-muted)]">{t.stateCompareDesc}</p>
+            <h2 className="text-base font-bold text-[var(--text)] sm:text-lg">{t.stateCompareTitle}</h2>
+            <p className="mt-0.5 text-xs text-[var(--text-muted)]">{t.stateCompareDesc}</p>
           </div>
-          <div className="flex flex-wrap gap-1.5">
+          <div className="flex flex-wrap gap-1">
             {presets.map(([a, b, label]) => (
               <button
                 key={label}
@@ -173,7 +173,7 @@ export const StateComparator: React.FC<StateComparatorProps> = ({
                   setStateAId(a);
                   setStateBId(b);
                 }}
-                className="rounded-lg border border-[var(--border)] bg-[var(--bg)] px-2.5 py-1 text-xs font-medium text-[var(--text-muted)] hover:border-[var(--accent)] hover:text-[var(--text)] cursor-pointer"
+                className="rounded-lg border border-[var(--border)] bg-[var(--bg)] px-2 py-1 text-[11px] font-medium text-[var(--text-muted)] hover:border-[var(--accent)] hover:text-[var(--text)] cursor-pointer"
               >
                 {label}
               </button>
@@ -182,16 +182,16 @@ export const StateComparator: React.FC<StateComparatorProps> = ({
         </div>
 
         {/* Selectors */}
-        <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
-          <div className="rounded-lg border border-[var(--border)] bg-[var(--bg-subtle)] p-3">
-            <label htmlFor="compare-state-a" className="block text-xs font-bold uppercase text-[var(--bloc-south)]">
+        <div className="mt-2.5 grid shrink-0 grid-cols-1 gap-2.5 sm:grid-cols-2">
+          <div className="flex items-center justify-between gap-3 rounded-lg border border-[var(--border)] bg-[var(--bg-subtle)] px-3 py-2">
+            <label htmlFor="compare-state-a" className="shrink-0 text-xs font-bold uppercase text-[var(--bloc-south)]">
               {t.stateALabel}
             </label>
             <select
               id="compare-state-a"
               value={stateAId}
               onChange={(e) => setStateAId(e.target.value)}
-              className="mt-1.5 w-full rounded-lg border border-[var(--border-strong)] bg-[var(--bg)] px-3 py-2 text-sm font-semibold text-[var(--text)]"
+              className="min-w-0 flex-1 rounded-lg border border-[var(--border-strong)] bg-[var(--bg)] px-2.5 py-1 text-sm font-semibold text-[var(--text)]"
             >
               {sortedOptions.map((s) => (
                 <option key={s.id} value={s.id}>
@@ -201,15 +201,15 @@ export const StateComparator: React.FC<StateComparatorProps> = ({
             </select>
           </div>
 
-          <div className="rounded-lg border border-[var(--border)] bg-[var(--bg-subtle)] p-3">
-            <label htmlFor="compare-state-b" className="block text-xs font-bold uppercase text-[var(--bloc-north)]">
+          <div className="flex items-center justify-between gap-3 rounded-lg border border-[var(--border)] bg-[var(--bg-subtle)] px-3 py-2">
+            <label htmlFor="compare-state-b" className="shrink-0 text-xs font-bold uppercase text-[var(--bloc-north)]">
               {t.stateBLabel}
             </label>
             <select
               id="compare-state-b"
               value={stateBId}
               onChange={(e) => setStateBId(e.target.value)}
-              className="mt-1.5 w-full rounded-lg border border-[var(--border-strong)] bg-[var(--bg)] px-3 py-2 text-sm font-semibold text-[var(--text)]"
+              className="min-w-0 flex-1 rounded-lg border border-[var(--border-strong)] bg-[var(--bg)] px-2.5 py-1 text-sm font-semibold text-[var(--text)]"
             >
               {sortedOptions.map((s) => (
                 <option key={s.id} value={s.id}>
@@ -220,35 +220,34 @@ export const StateComparator: React.FC<StateComparatorProps> = ({
           </div>
         </div>
 
-        {/* Comparison Bars */}
-        <div className="mt-5 divide-y divide-[var(--border)]">
+        {/* Comparison Bars in 2 Balanced Columns */}
+        <div className="mt-3 grid flex-1 min-h-0 grid-cols-1 gap-x-6 gap-y-1.5 overflow-y-auto pr-0.5 lg:grid-cols-2 lg:content-start">
           {metrics.map((m) => {
             const max = Math.max(m.aVal, m.bVal, 0.001);
             const aPct = (m.aVal / max) * 100;
             const bPct = (m.bVal / max) * 100;
             return (
-              <div key={m.label} className="grid grid-cols-1 gap-2 py-3 sm:grid-cols-[1fr_200px_1fr] sm:items-center">
-                <div className="flex items-center justify-between gap-2 sm:flex-row-reverse">
-                  <span className="font-mono text-xs font-bold tabular-nums text-[var(--text)]">
+              <div
+                key={m.label}
+                className="rounded-lg border border-[var(--border)] bg-[var(--bg-subtle)]/60 px-3 py-2"
+              >
+                <div className="mb-1 flex items-center justify-between gap-2 text-[11px] font-semibold text-[var(--text-muted)]">
+                  <span className="font-mono font-bold tabular-nums text-[var(--bloc-south)]">
                     {m.aText}
                   </span>
-                  <div className="h-3 flex-1 overflow-hidden rounded-full bg-[var(--bg-muted)] sm:max-w-[180px]">
+                  <span className="text-center text-[var(--text)]">{m.label}</span>
+                  <span className="font-mono font-bold tabular-nums text-[var(--bloc-north)]">
+                    {m.bText}
+                  </span>
+                </div>
+                <div className="grid grid-cols-2 gap-1.5">
+                  <div className="flex justify-end h-2.5 overflow-hidden rounded-full bg-[var(--bg-muted)]">
                     <div
                       className="h-full rounded-full"
                       style={{ width: `${Math.max(4, aPct)}%`, backgroundColor: 'var(--bloc-south)' }}
                     />
                   </div>
-                </div>
-
-                <div className="text-center text-xs font-semibold text-[var(--text-muted)]">
-                  {m.label}
-                </div>
-
-                <div className="flex items-center justify-between gap-2">
-                  <span className="font-mono text-xs font-bold tabular-nums text-[var(--text)]">
-                    {m.bText}
-                  </span>
-                  <div className="h-3 flex-1 overflow-hidden rounded-full bg-[var(--bg-muted)] sm:max-w-[180px]">
+                  <div className="h-2.5 overflow-hidden rounded-full bg-[var(--bg-muted)]">
                     <div
                       className="h-full rounded-full"
                       style={{ width: `${Math.max(4, bPct)}%`, backgroundColor: 'var(--bloc-north)' }}

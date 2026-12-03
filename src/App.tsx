@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   Map as MapIcon,
   Landmark,
@@ -13,6 +13,9 @@ import {
   Scale,
   Share2,
   Check,
+  ChevronLeft,
+  ChevronRight,
+  Info,
 } from 'lucide-react';
 import {
   STATES_DATA,
@@ -117,9 +120,60 @@ export function App() {
   const [highlightRegion, setHighlightRegion] = useState<RegionId | 'all'>('all');
   const [sourcesOpen, setSourcesOpen] = useState<boolean>(false);
   const [copiedShare, setCopiedShare] = useState<boolean>(false);
+  const [eraNoteOpen, setEraNoteOpen] = useState<boolean>(false);
+
+  const tablistRef = useRef<HTMLDivElement | null>(null);
+  const tabRefs = useRef<Partial<Record<TabId, HTMLButtonElement | null>>>({});
+  const [navScroll, setNavScroll] = useState({
+    hasOverflow: false,
+    canScrollStart: false,
+    canScrollEnd: false,
+  });
 
   const t = TRANSLATIONS[lang];
   const langMeta = getLanguageMeta(lang);
+
+  const updateNavScrollState = useCallback(() => {
+    const el = tablistRef.current;
+    if (!el) return;
+    const maxScroll = el.scrollWidth - el.clientWidth;
+    if (maxScroll <= 2) {
+      setNavScroll((prev) =>
+        prev.hasOverflow || prev.canScrollStart || prev.canScrollEnd
+          ? { hasOverflow: false, canScrollStart: false, canScrollEnd: false }
+          : prev
+      );
+      return;
+    }
+    const scrolled = Math.abs(el.scrollLeft);
+    const canStart = scrolled > 2;
+    const canEnd = scrolled < maxScroll - 2;
+    setNavScroll((prev) =>
+      prev.hasOverflow === true && prev.canScrollStart === canStart && prev.canScrollEnd === canEnd
+        ? prev
+        : { hasOverflow: true, canScrollStart: canStart, canScrollEnd: canEnd }
+    );
+  }, []);
+
+  useEffect(() => {
+    const el = tablistRef.current;
+    if (!el) return;
+    updateNavScrollState();
+    const ro = new ResizeObserver(() => updateNavScrollState());
+    ro.observe(el);
+    window.addEventListener('resize', updateNavScrollState);
+    return () => {
+      ro.disconnect();
+      window.removeEventListener('resize', updateNavScrollState);
+    };
+  }, [lang, updateNavScrollState]);
+
+  useEffect(() => {
+    const activeBtn = tabRefs.current[activeTab];
+    if (activeBtn && typeof activeBtn.scrollIntoView === 'function') {
+      activeBtn.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' });
+    }
+  }, [activeTab]);
 
   useEffect(() => {
     document.documentElement.lang = lang;
@@ -245,36 +299,57 @@ export function App() {
     { id: 'table', label: t.tabAllStatesTable, icon: <Table2 className="h-4 w-4" aria-hidden="true" /> },
   ];
 
+  const scrollTabMenu = (direction: 'start' | 'end') => {
+    const el = tablistRef.current;
+    const isRtl = langMeta.dir === 'rtl';
+    if (!navScroll.hasOverflow || !el) {
+      const idx = tabs.findIndex((tb) => tb.id === activeTab);
+      const nextIdx =
+        direction === 'end'
+          ? (idx + 1) % tabs.length
+          : (idx - 1 + tabs.length) % tabs.length;
+      const nextId = tabs[nextIdx].id;
+      setActiveTab(nextId);
+      tabRefs.current[nextId]?.focus();
+      return;
+    }
+    const delta = Math.max(180, Math.round(el.clientWidth * 0.6));
+    const signed =
+      direction === 'end' ? (isRtl ? -delta : delta) : isRtl ? delta : -delta;
+    el.scrollBy({ left: signed, behavior: 'smooth' });
+  };
+
   const handleTabKeyDown = (e: React.KeyboardEvent, idx: number) => {
-    if (e.key === 'ArrowRight') {
+    const isRtl = langMeta.dir === 'rtl';
+    const nextDelta = e.key === 'ArrowRight' ? (isRtl ? -1 : 1) : e.key === 'ArrowLeft' ? (isRtl ? 1 : -1) : 0;
+    if (nextDelta !== 0) {
       e.preventDefault();
-      setActiveTab(tabs[(idx + 1) % tabs.length].id);
-    } else if (e.key === 'ArrowLeft') {
-      e.preventDefault();
-      setActiveTab(tabs[(idx - 1 + tabs.length) % tabs.length].id);
+      const nextId = tabs[(idx + nextDelta + tabs.length) % tabs.length].id;
+      setActiveTab(nextId);
+      requestAnimationFrame(() => tabRefs.current[nextId]?.focus());
     }
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-[var(--bg)] text-[var(--text)]">
+    <div className="h-dvh overflow-hidden flex flex-col bg-[var(--bg)] text-[var(--text)]">
       <a href="#main-content" className="skip-link visually-hidden">
         {t.skipToContent}
       </a>
 
-      {/* Top Header */}
-      <header className="sticky top-0 z-30 border-b border-[var(--border)] bg-[var(--bg-elevated)]/95 backdrop-blur">
-        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-3">
-          <div className="min-w-0">
-            <h1 className="text-lg font-extrabold tracking-tight text-[var(--text)] sm:text-xl">
+      {/* Compact Non-Scroll Top Header */}
+      <header className="shrink-0 z-30 border-b border-[var(--border)] bg-[var(--bg-elevated)]/95 backdrop-blur">
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 px-3 py-1.5 sm:px-4">
+          <div className="flex min-w-0 items-baseline gap-2">
+            <h1 className="truncate text-base font-extrabold tracking-tight text-[var(--text)] sm:text-lg">
               {t.appTitle}
             </h1>
-            <p className="truncate text-xs text-[var(--text-muted)]">{t.appSubtitle}</p>
+            <p className="hidden truncate text-xs text-[var(--text-muted)] md:inline">{t.appSubtitle}</p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2">
+          <div className="flex shrink-0 items-center gap-1.5">
             {/* 23-Language Selector */}
-            <div className="flex items-center gap-1.5 rounded-lg border border-[var(--border-strong)] bg-[var(--bg)] px-2.5 py-1">
-              <Languages className="h-4 w-4 text-[var(--accent)]" aria-hidden="true" />
+            <div className="flex items-center gap-1 rounded-lg border border-[var(--border-strong)] bg-[var(--bg)] px-2 py-1">
+              <Languages className="h-3.5 w-3.5 text-[var(--accent)]" aria-hidden="true" />
               <label htmlFor="language-select" className="visually-hidden">
                 {t.languageLabel}
               </label>
@@ -282,7 +357,7 @@ export function App() {
                 id="language-select"
                 value={lang}
                 onChange={(e) => setLang(e.target.value as LangCode)}
-                className="bg-transparent text-sm font-semibold text-[var(--text)] outline-none cursor-pointer"
+                className="max-w-[130px] sm:max-w-none bg-transparent text-xs font-semibold text-[var(--text)] outline-none cursor-pointer"
               >
                 {LANGUAGES.map((l) => (
                   <option key={l.code} value={l.code} className="bg-[var(--bg-elevated)] text-[var(--text)]">
@@ -296,12 +371,13 @@ export function App() {
             <button
               type="button"
               onClick={handleCopyShareLink}
-              className="flex items-center gap-1.5 rounded-lg border border-[var(--border-strong)] bg-[var(--bg)] px-2.5 py-1.5 text-xs font-semibold text-[var(--text)] hover:bg-[var(--bg-muted)] cursor-pointer"
+              aria-label={copiedShare ? t.copiedLink : t.copyShareLink}
+              className="flex items-center gap-1 rounded-lg border border-[var(--border-strong)] bg-[var(--bg)] px-2 py-1 text-xs font-semibold text-[var(--text)] hover:bg-[var(--bg-muted)] cursor-pointer"
             >
               {copiedShare ? (
-                <Check className="h-4 w-4 text-[var(--gain)]" aria-hidden="true" />
+                <Check className="h-3.5 w-3.5 text-[var(--gain)]" aria-hidden="true" />
               ) : (
-                <Share2 className="h-4 w-4" aria-hidden="true" />
+                <Share2 className="h-3.5 w-3.5" aria-hidden="true" />
               )}
               <span className="hidden sm:inline">
                 {copiedShare ? t.copiedLink : t.copyShareLink}
@@ -313,12 +389,12 @@ export function App() {
               type="button"
               onClick={() => setTheme((prev) => (prev === 'light' ? 'dark' : 'light'))}
               aria-label={theme === 'light' ? t.themeToggleDark : t.themeToggleLight}
-              className="flex items-center gap-1.5 rounded-lg border border-[var(--border-strong)] bg-[var(--bg)] px-2.5 py-1.5 text-xs font-semibold text-[var(--text)] hover:bg-[var(--bg-muted)] cursor-pointer"
+              className="flex items-center gap-1 rounded-lg border border-[var(--border-strong)] bg-[var(--bg)] px-2 py-1 text-xs font-semibold text-[var(--text)] hover:bg-[var(--bg-muted)] cursor-pointer"
             >
               {theme === 'light' ? (
-                <Moon className="h-4 w-4" aria-hidden="true" />
+                <Moon className="h-3.5 w-3.5" aria-hidden="true" />
               ) : (
-                <Sun className="h-4 w-4" aria-hidden="true" />
+                <Sun className="h-3.5 w-3.5" aria-hidden="true" />
               )}
               <span className="hidden sm:inline">
                 {theme === 'light' ? t.themeToggleDark : t.themeToggleLight}
@@ -327,50 +403,119 @@ export function App() {
           </div>
         </div>
 
-        {/* Navigation Tabs */}
-        <nav aria-label="Primary sections" className="mx-auto max-w-7xl px-4">
-          <div
-            role="tablist"
-            aria-label="Views"
-            className="flex items-center gap-1 overflow-x-auto whitespace-nowrap border-t border-[var(--border)] pt-1"
-          >
-            {tabs.map((tab, idx) => {
-              const selected = activeTab === tab.id;
-              return (
-                <button
-                  key={tab.id}
-                  id={`tab-${tab.id}`}
-                  role="tab"
-                  type="button"
-                  aria-selected={selected}
-                  tabIndex={selected ? 0 : -1}
-                  onClick={() => setActiveTab(tab.id)}
-                  onKeyDown={(e) => handleTabKeyDown(e, idx)}
-                  className="flex shrink-0 items-center gap-1.5 rounded-t-lg px-2.5 py-2 text-xs font-semibold text-[var(--text-muted)] hover:text-[var(--text)] cursor-pointer"
-                >
-                  {tab.icon}
-                  <span>{tab.label}</span>
-                </button>
-              );
-            })}
+        {/* Navigation Tabs with Directional Arrows on Both Sides */}
+        <nav aria-label="Primary sections" className="mx-auto max-w-7xl px-2 sm:px-4">
+          <div className="flex items-center gap-1 border-t border-[var(--border)] py-0.5">
+            {/* Start Arrow */}
+            <button
+              type="button"
+              onClick={() => scrollTabMenu('start')}
+              disabled={navScroll.hasOverflow && !navScroll.canScrollStart}
+              aria-label={navScroll.hasOverflow ? 'Scroll top menu toward start' : 'Previous section'}
+              title={navScroll.hasOverflow ? 'More menu items' : 'Previous section'}
+              className={`relative flex h-7 w-7 shrink-0 items-center justify-center rounded-md border transition-colors ${
+                navScroll.hasOverflow && !navScroll.canScrollStart
+                  ? 'border-transparent text-[var(--text-subtle)] opacity-35 cursor-default'
+                  : navScroll.canScrollStart
+                  ? 'border-[var(--accent)] bg-[var(--accent-bg)] text-[var(--accent-text)] shadow-xs cursor-pointer hover:brightness-95'
+                  : 'border-[var(--border)] bg-[var(--bg)] text-[var(--text-muted)] cursor-pointer hover:border-[var(--border-strong)] hover:text-[var(--text)]'
+              }`}
+            >
+              {langMeta.dir === 'rtl' ? (
+                <ChevronRight className="h-4 w-4" aria-hidden="true" />
+              ) : (
+                <ChevronLeft className="h-4 w-4" aria-hidden="true" />
+              )}
+              {navScroll.canScrollStart && (
+                <span
+                  aria-hidden="true"
+                  className="absolute top-0.5 right-0.5 h-1.5 w-1.5 rounded-full bg-[var(--accent)]"
+                />
+              )}
+            </button>
+
+            <div
+              ref={tablistRef}
+              role="tablist"
+              aria-label="Views"
+              onScroll={updateNavScrollState}
+              className={`tab-scroller flex min-w-0 flex-1 items-center gap-1 overflow-x-auto whitespace-nowrap ${
+                navScroll.canScrollStart ? 'more-start' : ''
+              } ${navScroll.canScrollEnd ? 'more-end' : ''}`}
+            >
+              {tabs.map((tab, idx) => {
+                const selected = activeTab === tab.id;
+                return (
+                  <button
+                    key={tab.id}
+                    ref={(el) => {
+                      tabRefs.current[tab.id] = el;
+                    }}
+                    id={`tab-${tab.id}`}
+                    role="tab"
+                    type="button"
+                    aria-selected={selected}
+                    tabIndex={selected ? 0 : -1}
+                    onClick={() => setActiveTab(tab.id)}
+                    onKeyDown={(e) => handleTabKeyDown(e, idx)}
+                    className="flex shrink-0 items-center gap-1.5 rounded-t-lg px-2.5 py-1.5 text-xs font-semibold text-[var(--text-muted)] hover:text-[var(--text)] cursor-pointer"
+                  >
+                    {tab.icon}
+                    <span>{tab.label}</span>
+                  </button>
+                );
+              })}
+            </div>
+
+            {/* End Arrow */}
+            <button
+              type="button"
+              onClick={() => scrollTabMenu('end')}
+              disabled={navScroll.hasOverflow && !navScroll.canScrollEnd}
+              aria-label={navScroll.hasOverflow ? 'Scroll top menu toward end' : 'Next section'}
+              title={navScroll.hasOverflow ? 'More menu items' : 'Next section'}
+              className={`relative flex h-7 w-7 shrink-0 items-center justify-center rounded-md border transition-colors ${
+                navScroll.hasOverflow && !navScroll.canScrollEnd
+                  ? 'border-transparent text-[var(--text-subtle)] opacity-35 cursor-default'
+                  : navScroll.canScrollEnd
+                  ? 'border-[var(--accent)] bg-[var(--accent-bg)] text-[var(--accent-text)] shadow-xs cursor-pointer hover:brightness-95'
+                  : 'border-[var(--border)] bg-[var(--bg)] text-[var(--text-muted)] cursor-pointer hover:border-[var(--border-strong)] hover:text-[var(--text)]'
+              }`}
+            >
+              {langMeta.dir === 'rtl' ? (
+                <ChevronLeft className="h-4 w-4" aria-hidden="true" />
+              ) : (
+                <ChevronRight className="h-4 w-4" aria-hidden="true" />
+              )}
+              {navScroll.canScrollEnd && (
+                <span
+                  aria-hidden="true"
+                  className="absolute top-0.5 right-0.5 h-1.5 w-1.5 rounded-full bg-[var(--accent)]"
+                />
+              )}
+            </button>
           </div>
         </nav>
       </header>
 
-      {/* Main Content */}
-      <main id="main-content" tabIndex={-1} className="mx-auto w-full max-w-7xl flex-1 space-y-5 px-4 py-5">
-        {/* Global Delimitation Era / Scenario Control Bar */}
+      {/* Main Content (Locked Viewport Non-Scroll Workspace) */}
+      <main
+        id="main-content"
+        tabIndex={-1}
+        className="mx-auto flex w-full max-w-7xl flex-1 min-h-0 flex-col gap-2.5 overflow-hidden px-3 py-2 sm:px-4"
+      >
+        {/* Compact Global Delimitation Era / Scenario Control Bar */}
         {activeTab !== 'guide' && (
           <section
             aria-label={t.scenarioLabel}
-            className="rounded-xl border border-[var(--border)] bg-[var(--bg-elevated)] p-3.5 sm:p-4"
+            className="shrink-0 rounded-xl border border-[var(--border)] bg-[var(--bg-elevated)] px-2.5 py-1.5 sm:px-3"
           >
-            <div className="flex flex-wrap items-center justify-between gap-3">
-              <div className="flex flex-wrap items-center gap-2">
-                <span className="text-xs font-bold uppercase tracking-wide text-[var(--text-muted)]">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className="flex min-w-0 flex-1 items-center gap-1.5 overflow-x-auto no-scrollbar">
+                <span className="shrink-0 text-[11px] font-bold uppercase tracking-wide text-[var(--text-muted)]">
                   {t.scenarioLabel}:
                 </span>
-                <div className="flex flex-wrap gap-1.5" role="group" aria-label={t.scenarioLabel}>
+                <div className="flex shrink-0 items-center gap-1" role="group" aria-label={t.scenarioLabel}>
                   {(
                     [
                       ['era1952', t.era1952],
@@ -394,7 +539,7 @@ export function App() {
                             setMapMetric('seatChange');
                           }
                         }}
-                        className={`rounded-lg border px-2.5 py-1.5 text-xs font-semibold transition-colors cursor-pointer ${
+                        className={`shrink-0 rounded-md border px-2 py-1 text-[11px] font-semibold transition-colors cursor-pointer whitespace-nowrap ${
                           active
                             ? 'border-[var(--accent)] bg-[var(--accent-bg)] text-[var(--accent-text)]'
                             : 'border-[var(--border)] bg-[var(--bg)] text-[var(--text-muted)] hover:text-[var(--text)]'
@@ -407,13 +552,13 @@ export function App() {
                 </div>
               </div>
 
-              <div className="flex flex-wrap items-center gap-2 text-xs">
+              <div className="flex shrink-0 items-center gap-1.5 text-[11px]">
                 {/* 33% Women's Reservation Toggle */}
                 <button
                   type="button"
                   aria-pressed={womenQuota}
                   onClick={() => setWomenQuota((w) => !w)}
-                  className={`rounded-lg border px-2.5 py-1 font-semibold cursor-pointer transition-colors ${
+                  className={`rounded-md border px-2 py-1 font-semibold cursor-pointer transition-colors ${
                     womenQuota
                       ? 'border-pink-500 bg-pink-500/15 text-pink-700 dark:text-pink-300'
                       : 'border-[var(--border)] bg-[var(--bg)] text-[var(--text-muted)] hover:text-[var(--text)]'
@@ -422,15 +567,30 @@ export function App() {
                   ♀ {t.womenQuotaLabel}
                 </button>
 
-                <span className="rounded-md bg-[var(--bg-subtle)] px-2.5 py-1 font-mono font-bold tabular-nums">
+                <span className="rounded-md bg-[var(--bg-subtle)] px-2 py-1 font-mono font-bold tabular-nums">
                   {t.lokSabha}: {totalEraSeats} ({t.majorityMark}: {Math.floor(totalEraSeats / 2) + 1})
                 </span>
+
+                <button
+                  type="button"
+                  aria-expanded={eraNoteOpen}
+                  onClick={() => setEraNoteOpen((v) => !v)}
+                  title="Scenario details"
+                  className={`inline-flex items-center gap-1 rounded-md border px-2 py-1 font-semibold cursor-pointer ${
+                    eraNoteOpen
+                      ? 'border-[var(--accent)] bg-[var(--accent-bg)] text-[var(--accent-text)]'
+                      : 'border-[var(--border)] bg-[var(--bg)] text-[var(--text-muted)] hover:text-[var(--text)]'
+                  }`}
+                >
+                  <Info className="h-3.5 w-3.5" aria-hidden="true" />
+                  <span className="hidden xl:inline">Note</span>
+                </button>
               </div>
             </div>
 
             {era === 'custom' && (
-              <div className="mt-3 flex flex-wrap items-center gap-4 border-t border-[var(--border)] pt-3 text-xs">
-                <label className="flex items-center gap-3 font-semibold">
+              <div className="mt-1.5 flex flex-wrap items-center gap-4 border-t border-[var(--border)] pt-1.5 text-xs">
+                <label className="flex items-center gap-2 font-semibold">
                   <span>{t.customSeatsLabel}:</span>
                   <input
                     type="range"
@@ -438,28 +598,27 @@ export function App() {
                     max={888}
                     value={customSeats}
                     onChange={(e) => setCustomSeats(Number(e.target.value))}
-                    className="w-44 sm:w-64"
+                    className="w-36 sm:w-56"
                   />
-                  <span className="font-mono text-sm font-bold text-[var(--accent-text)] tabular-nums">
+                  <span className="font-mono text-xs font-bold text-[var(--accent-text)] tabular-nums">
                     {customSeats}
                   </span>
                 </label>
 
-                <label className="flex items-center gap-2 cursor-pointer font-medium">
+                <label className="flex items-center gap-1.5 cursor-pointer font-medium">
                   <input
                     type="checkbox"
                     checked={protectFloor}
                     onChange={(e) => setProtectFloor(e.target.checked)}
-                    className="h-4 w-4"
+                    className="h-3.5 w-3.5"
                   />
                   <span>{t.protectFloorLabel}</span>
                 </label>
               </div>
             )}
 
-            <div className="mt-3 flex flex-col gap-2 border-t border-[var(--border)] pt-2.5 text-xs lg:flex-row lg:items-center lg:justify-between">
-              <p className="text-[var(--text-muted)]">{eraNoteMap[era]}</p>
-              <div className="flex flex-wrap items-center gap-3 shrink-0 font-mono tabular-nums">
+            <div className="mt-1 flex flex-wrap items-center justify-between gap-2 border-t border-[var(--border)] pt-1 text-[11px]">
+              <div className="flex flex-wrap items-center gap-2.5 font-mono tabular-nums">
                 <span>
                   <strong style={{ color: 'var(--bloc-north)' }}>{t.hindiBeltLabel}:</strong>{' '}
                   {regionSummary.hindi} ({regionSummary.hindiPct}%)
@@ -477,6 +636,9 @@ export function App() {
                   {regionSummary.eastNe} ({regionSummary.eastNePct}%)
                 </span>
               </div>
+              {eraNoteOpen && (
+                <p className="w-full text-[11px] text-[var(--text-muted)]">{eraNoteMap[era]}</p>
+              )}
             </div>
           </section>
         )}
@@ -486,7 +648,7 @@ export function App() {
           <div
             role="tabpanel"
             aria-labelledby="tab-map"
-            className="grid grid-cols-1 gap-5 lg:grid-cols-[minmax(0,1.25fr)_minmax(320px,0.9fr)]"
+            className="grid flex-1 min-h-0 grid-cols-1 gap-3 overflow-y-auto lg:grid-cols-[minmax(0,1.25fr)_minmax(330px,0.9fr)] lg:overflow-hidden"
           >
             <IndiaMap
               lang={lang}
@@ -513,7 +675,7 @@ export function App() {
         )}
 
         {activeTab === 'parliament' && (
-          <div role="tabpanel" aria-labelledby="tab-parliament">
+          <div role="tabpanel" aria-labelledby="tab-parliament" className="flex flex-1 min-h-0 flex-col overflow-hidden">
             <ParliamentHemicycle
               lang={lang}
               t={t}
@@ -528,7 +690,7 @@ export function App() {
         )}
 
         {activeTab === 'history' && (
-          <div role="tabpanel" aria-labelledby="tab-history">
+          <div role="tabpanel" aria-labelledby="tab-history" className="flex flex-1 min-h-0 flex-col overflow-hidden">
             <HistoricalCompare
               lang={lang}
               t={t}
@@ -541,13 +703,13 @@ export function App() {
         )}
 
         {activeTab === 'compare' && (
-          <div role="tabpanel" aria-labelledby="tab-compare">
+          <div role="tabpanel" aria-labelledby="tab-compare" className="flex flex-1 min-h-0 flex-col overflow-hidden">
             <StateComparator lang={lang} t={t} womenQuota={womenQuota} />
           </div>
         )}
 
         {activeTab === 'fiscal' && (
-          <div role="tabpanel" aria-labelledby="tab-fiscal">
+          <div role="tabpanel" aria-labelledby="tab-fiscal" className="flex flex-1 min-h-0 flex-col overflow-hidden">
             <FiscalFederalism
               lang={lang}
               t={t}
@@ -561,13 +723,13 @@ export function App() {
         )}
 
         {activeTab === 'guide' && (
-          <div role="tabpanel" aria-labelledby="tab-guide">
+          <div role="tabpanel" aria-labelledby="tab-guide" className="flex flex-1 min-h-0 flex-col overflow-hidden">
             <CitizenGuide lang={lang} t={t} />
           </div>
         )}
 
         {activeTab === 'table' && (
-          <div role="tabpanel" aria-labelledby="tab-table">
+          <div role="tabpanel" aria-labelledby="tab-table" className="flex flex-1 min-h-0 flex-col overflow-hidden">
             <StatesDataTable
               lang={lang}
               t={t}
@@ -584,16 +746,16 @@ export function App() {
         )}
       </main>
 
-      {/* Footer */}
-      <footer className="border-t border-[var(--border)] bg-[var(--bg-elevated)] px-4 py-4 text-xs text-[var(--text-muted)]">
-        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3">
-          <p className="max-w-4xl">{t.dataSourcesNote}</p>
+      {/* Slim Non-Scroll Footer */}
+      <footer className="shrink-0 border-t border-[var(--border)] bg-[var(--bg-elevated)] px-3 py-1.5 text-[11px] text-[var(--text-muted)] sm:px-4">
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-3">
+          <p className="min-w-0 flex-1 truncate">{t.dataSourcesNote}</p>
           <button
             type="button"
             onClick={() => setSourcesOpen(true)}
-            className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-[var(--border-strong)] bg-[var(--bg)] px-3 py-1.5 text-xs font-semibold text-[var(--text)] hover:border-[var(--primary)] hover:text-[var(--primary)] cursor-pointer"
+            className="inline-flex shrink-0 items-center gap-1 rounded-md border border-[var(--border-strong)] bg-[var(--bg)] px-2.5 py-1 text-[11px] font-semibold text-[var(--text)] hover:border-[var(--primary)] hover:text-[var(--primary)] cursor-pointer"
           >
-            <FileText className="h-3.5 w-3.5" aria-hidden="true" />
+            <FileText className="h-3 w-3" aria-hidden="true" />
             <span>{t.sourcesBtnLabel}</span>
           </button>
         </div>

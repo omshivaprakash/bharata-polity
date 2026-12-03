@@ -141,6 +141,7 @@ export const ParliamentHemicycle: React.FC<ParliamentHemicycleProps> = ({
     islands: false,
   });
   const [hoverSeat, setHoverSeat] = useState<SeatDot | null>(null);
+  const [rightPane, setRightPane] = useState<'coalition' | 'balance'>('coalition');
 
   const regionLabels: Record<RegionId, string> = {
     north: t.regionNorth,
@@ -288,14 +289,14 @@ export const ParliamentHemicycle: React.FC<ParliamentHemicycleProps> = ({
   }
 
   return (
-    <div className="space-y-6">
-      {/* Hemicycles Side-by-Side */}
-      <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
-        {/* Lok Sabha Chamber */}
-        <section className="rounded-xl border border-[var(--border)] bg-[var(--bg-elevated)] p-4">
-          <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
-            <div>
-              <h2 className="text-lg font-bold text-[var(--text)]">
+    <div className="grid h-full min-h-0 grid-cols-1 gap-3 overflow-y-auto lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:overflow-hidden">
+      {/* Left Column: Both Chambers + Hover Strip */}
+      <div className="flex min-h-[380px] flex-col gap-2 lg:h-full lg:min-h-0">
+        <div className="grid flex-1 min-h-0 grid-rows-2 gap-2">
+          {/* Lok Sabha Chamber */}
+          <section className="flex min-h-0 flex-col rounded-xl border border-[var(--border)] bg-[var(--bg-elevated)] p-2.5 sm:p-3">
+            <div className="mb-1 flex shrink-0 flex-wrap items-center justify-between gap-2">
+              <h2 className="text-sm font-bold text-[var(--text)] sm:text-base">
                 {t.lokSabha} ({totalLs} {t.seats})
               </h2>
               <p className="text-xs text-[var(--text-muted)]">
@@ -309,353 +310,396 @@ export const ParliamentHemicycle: React.FC<ParliamentHemicycleProps> = ({
                 )}
               </p>
             </div>
-          </div>
 
-          <svg viewBox="0 0 440 230" className="w-full h-auto" role="img" aria-label={`${t.lokSabha} ${totalLs} ${t.seats}`}>
-            {/* Majority line at top center */}
-            <line x1={220} y1={10} x2={220} y2={140} stroke="var(--border-strong)" strokeDasharray="3 3" />
-            {lsDots.map((dot, idx) => {
-              const isHighlighted = dot.region === 'nominated' ? false : activeBlocs[dot.region];
-              return (
-                <circle
-                  key={`ls-${idx}`}
-                  cx={dot.x}
-                  cy={dot.y}
-                  r={dot.r}
-                  fill={dot.color}
-                  fillOpacity={isHighlighted ? 0.96 : 0.25}
-                  stroke={dot.womenReserved ? '#ec4899' : 'none'}
-                  strokeWidth={dot.womenReserved ? 1.5 : 0}
-                  className="transition-opacity duration-150 cursor-pointer"
-                  onMouseEnter={() => setHoverSeat(dot)}
-                  onMouseLeave={() => setHoverSeat(null)}
-                />
-              );
-            })}
-            <text x={220} y={178} textAnchor="middle" fontSize={24} fontWeight={800} fill="var(--text)" className="tabular-nums">
-              {totalLs}
-            </text>
-            <text x={220} y={197} textAnchor="middle" fontSize={12} fill="var(--text-muted)">
-              {t.majorityMark}: {lsMajority}
-            </text>
-          </svg>
-        </section>
-
-        {/* Rajya Sabha Chamber */}
-        <section className="rounded-xl border border-[var(--border)] bg-[var(--bg-elevated)] p-4">
-          <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
-            <div>
-              <h2 className="text-lg font-bold text-[var(--text)]">
-                {t.rajyaSabha} ({totalRs} {t.seats})
-              </h2>
-              <p className="text-xs text-[var(--text-muted)]">
-                {t.majorityMark}: <strong className="text-[var(--text)] tabular-nums">{rsMajority}</strong> ·{' '}
-                {t.twoThirdsMark}: <strong className="text-[var(--text)] tabular-nums">{rsTwoThirds}</strong>
-              </p>
-            </div>
-            <div className="flex items-center gap-1 rounded-lg border border-[var(--border)] bg-[var(--bg)] p-0.5 text-xs">
-              <button
-                type="button"
-                onClick={() => onRsModeChange('current')}
-                aria-pressed={rsMode === 'current'}
-                className={`rounded-md px-2.5 py-1 font-medium cursor-pointer ${
-                  rsMode === 'current'
-                    ? 'bg-[var(--accent-bg)] text-[var(--accent-text)] font-semibold'
-                    : 'text-[var(--text-muted)]'
-                }`}
+            <div className="flex flex-1 min-h-0 items-center justify-center overflow-hidden">
+              <svg
+                viewBox="0 0 440 212"
+                preserveAspectRatio="xMidYMid meet"
+                className="h-full w-auto max-h-full max-w-full"
+                role="img"
+                aria-label={`${t.lokSabha} ${totalLs} ${t.seats}`}
               >
-                Current (245)
-              </button>
-              <button
-                type="button"
-                onClick={() => onRsModeChange('projected')}
-                aria-pressed={rsMode === 'projected'}
-                className={`rounded-md px-2.5 py-1 font-medium cursor-pointer ${
-                  rsMode === 'projected'
-                    ? 'bg-[var(--accent-bg)] text-[var(--accent-text)] font-semibold'
-                    : 'text-[var(--text-muted)]'
-                }`}
-              >
-                2026 Prop.
-              </button>
+                {/* Majority line at top center */}
+                <line x1={220} y1={10} x2={220} y2={140} stroke="var(--border-strong)" strokeDasharray="3 3" />
+                {lsDots.map((dot, idx) => {
+                  const isHighlighted = dot.region === 'nominated' ? false : activeBlocs[dot.region];
+                  return (
+                    <circle
+                      key={`ls-${idx}`}
+                      cx={dot.x}
+                      cy={dot.y}
+                      r={dot.r}
+                      fill={dot.color}
+                      fillOpacity={isHighlighted ? 0.96 : 0.25}
+                      stroke={dot.womenReserved ? '#ec4899' : 'none'}
+                      strokeWidth={dot.womenReserved ? 1.5 : 0}
+                      className="transition-opacity duration-150 cursor-pointer"
+                      onMouseEnter={() => setHoverSeat(dot)}
+                      onMouseLeave={() => setHoverSeat(null)}
+                    />
+                  );
+                })}
+                <text x={220} y={176} textAnchor="middle" fontSize={22} fontWeight={800} fill="var(--text)" className="tabular-nums">
+                  {totalLs}
+                </text>
+                <text x={220} y={195} textAnchor="middle" fontSize={11.5} fill="var(--text-muted)">
+                  {t.majorityMark}: {lsMajority}
+                </text>
+              </svg>
             </div>
-          </div>
+          </section>
 
-          <svg viewBox="0 0 440 230" className="w-full h-auto" role="img" aria-label={`${t.rajyaSabha} ${totalRs} ${t.seats}`}>
-            <line x1={220} y1={16} x2={220} y2={138} stroke="var(--border-strong)" strokeDasharray="3 3" />
-            {rsDots.map((dot, idx) => {
-              const isHighlighted = dot.region === 'nominated' ? true : activeBlocs[dot.region];
-              return (
-                <circle
-                  key={`rs-${idx}`}
-                  cx={dot.x}
-                  cy={dot.y}
-                  r={dot.r}
-                  fill={dot.color}
-                  fillOpacity={dot.region === 'nominated' ? 0.55 : isHighlighted ? 0.96 : 0.25}
-                  className="transition-opacity duration-150 cursor-pointer"
-                  onMouseEnter={() => setHoverSeat(dot)}
-                  onMouseLeave={() => setHoverSeat(null)}
-                />
-              );
-            })}
-            <text x={220} y={178} textAnchor="middle" fontSize={24} fontWeight={800} fill="var(--text)" className="tabular-nums">
-              {totalRs}
-            </text>
-            <text x={220} y={197} textAnchor="middle" fontSize={12} fill="var(--text-muted)">
-              {t.majorityMark}: {rsMajority}
-            </text>
-          </svg>
-          <p className="mt-1 text-center text-xs text-[var(--text-muted)]">{t.nominatedNote}</p>
-        </section>
-      </div>
+          {/* Rajya Sabha Chamber */}
+          <section className="flex min-h-0 flex-col rounded-xl border border-[var(--border)] bg-[var(--bg-elevated)] p-2.5 sm:p-3">
+            <div className="mb-1 flex shrink-0 flex-wrap items-center justify-between gap-2">
+              <div>
+                <h2 className="text-sm font-bold text-[var(--text)] sm:text-base">
+                  {t.rajyaSabha} ({totalRs} {t.seats})
+                </h2>
+                <p className="text-xs text-[var(--text-muted)]">
+                  {t.majorityMark}: <strong className="text-[var(--text)] tabular-nums">{rsMajority}</strong> ·{' '}
+                  {t.twoThirdsMark}: <strong className="text-[var(--text)] tabular-nums">{rsTwoThirds}</strong>
+                </p>
+              </div>
+              <div className="flex items-center gap-1 rounded-lg border border-[var(--border)] bg-[var(--bg)] p-0.5 text-xs">
+                <button
+                  type="button"
+                  onClick={() => onRsModeChange('current')}
+                  aria-pressed={rsMode === 'current'}
+                  className={`rounded-md px-2 py-0.5 font-medium cursor-pointer ${
+                    rsMode === 'current'
+                      ? 'bg-[var(--accent-bg)] text-[var(--accent-text)] font-semibold'
+                      : 'text-[var(--text-muted)]'
+                  }`}
+                >
+                  Current (245)
+                </button>
+                <button
+                  type="button"
+                  onClick={() => onRsModeChange('projected')}
+                  aria-pressed={rsMode === 'projected'}
+                  className={`rounded-md px-2 py-0.5 font-medium cursor-pointer ${
+                    rsMode === 'projected'
+                      ? 'bg-[var(--accent-bg)] text-[var(--accent-text)] font-semibold'
+                      : 'text-[var(--text-muted)]'
+                  }`}
+                >
+                  2026 Prop.
+                </button>
+              </div>
+            </div>
 
-      {/* Hover Seat Indicator */}
-      <div className="min-h-9 rounded-lg border border-[var(--border)] bg-[var(--bg-subtle)] px-3 py-1.5 text-xs text-[var(--text-muted)] flex items-center justify-between">
-        {hoverSeat ? (
-          <span className="font-semibold text-[var(--text)]">
-            {hoverSeat.stateName} · {hoverSeat.region === 'nominated' ? 'Nominated' : regionLabels[hoverSeat.region]}
-          </span>
-        ) : (
-          <span>Hover over any seat dot to see which State/UT holds it</span>
-        )}
-      </div>
-
-      {/* Interactive Regional Coalition Simulator */}
-      <section className="rounded-xl border border-[var(--border)] bg-[var(--bg-elevated)] p-4 sm:p-5">
-        <div className="flex flex-wrap items-start justify-between gap-4">
-          <div className="max-w-2xl">
-            <h3 className="text-base font-bold text-[var(--text)]">{t.coalitionTitle}</h3>
-            <p className="mt-1 text-xs text-[var(--text-muted)]">{t.coalitionDesc}</p>
-          </div>
-          <div className="flex flex-wrap gap-2">
-            <button
-              type="button"
-              onClick={() =>
-                setActiveBlocs({ north: true, west: false, east: false, south: false, northeast: false, islands: false })
-              }
-              className="rounded-lg border border-[var(--border)] bg-[var(--bg)] px-2.5 py-1 text-xs font-medium hover:bg-[var(--bg-muted)] cursor-pointer"
-            >
-              Only North &amp; Central
-            </button>
-            <button
-              type="button"
-              onClick={() =>
-                setActiveBlocs({ north: false, west: true, east: true, south: true, northeast: true, islands: true })
-              }
-              className="rounded-lg border border-[var(--border)] bg-[var(--bg)] px-2.5 py-1 text-xs font-medium hover:bg-[var(--bg-muted)] cursor-pointer"
-            >
-              Without North &amp; Central
-            </button>
-            <button
-              type="button"
-              onClick={() =>
-                setActiveBlocs({ north: true, west: true, east: true, south: false, northeast: true, islands: true })
-              }
-              className="rounded-lg border border-[var(--border)] bg-[var(--bg)] px-2.5 py-1 text-xs font-medium hover:bg-[var(--bg-muted)] cursor-pointer"
-            >
-              Without South India
-            </button>
-          </div>
+            <div className="flex flex-1 min-h-0 items-center justify-center overflow-hidden">
+              <svg
+                viewBox="0 0 440 212"
+                preserveAspectRatio="xMidYMid meet"
+                className="h-full w-auto max-h-full max-w-full"
+                role="img"
+                aria-label={`${t.rajyaSabha} ${totalRs} ${t.seats}`}
+              >
+                <line x1={220} y1={16} x2={220} y2={138} stroke="var(--border-strong)" strokeDasharray="3 3" />
+                {rsDots.map((dot, idx) => {
+                  const isHighlighted = dot.region === 'nominated' ? true : activeBlocs[dot.region];
+                  return (
+                    <circle
+                      key={`rs-${idx}`}
+                      cx={dot.x}
+                      cy={dot.y}
+                      r={dot.r}
+                      fill={dot.color}
+                      fillOpacity={dot.region === 'nominated' ? 0.55 : isHighlighted ? 0.96 : 0.25}
+                      className="transition-opacity duration-150 cursor-pointer"
+                      onMouseEnter={() => setHoverSeat(dot)}
+                      onMouseLeave={() => setHoverSeat(null)}
+                    />
+                  );
+                })}
+                <text x={220} y={176} textAnchor="middle" fontSize={22} fontWeight={800} fill="var(--text)" className="tabular-nums">
+                  {totalRs}
+                </text>
+                <text x={220} y={195} textAnchor="middle" fontSize={11.5} fill="var(--text-muted)">
+                  {t.majorityMark}: {rsMajority}
+                </text>
+              </svg>
+            </div>
+            <p className="mt-0.5 shrink-0 text-center text-[11px] text-[var(--text-muted)]">{t.nominatedNote}</p>
+          </section>
         </div>
 
-        {/* Region Toggles */}
-        <div className="mt-4 grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-6">
-          {REGIONS_ORDER.map((reg) => {
-            const active = activeBlocs[reg];
-            const stats = blocTotals[reg];
-            return (
-              <button
-                key={reg}
-                type="button"
-                aria-pressed={active}
-                onClick={() => toggleBloc(reg)}
-                className={`flex flex-col items-start rounded-lg border p-2.5 text-left transition-all cursor-pointer ${
-                  active
-                    ? 'border-[var(--text)] bg-[var(--bg-subtle)] shadow-sm'
-                    : 'border-[var(--border)] bg-[var(--bg)] opacity-65 hover:opacity-100'
-                }`}
-              >
-                <div className="flex w-full items-center justify-between gap-1">
+        {/* Hover Seat Indicator */}
+        <div className="flex min-h-8 shrink-0 items-center justify-between rounded-lg border border-[var(--border)] bg-[var(--bg-subtle)] px-3 py-1 text-xs text-[var(--text-muted)]">
+          {hoverSeat ? (
+            <span className="font-semibold text-[var(--text)]">
+              {hoverSeat.stateName} · {hoverSeat.region === 'nominated' ? 'Nominated' : regionLabels[hoverSeat.region]}
+            </span>
+          ) : (
+            <span>Hover over any seat dot to see which State/UT holds it</span>
+          )}
+        </div>
+      </div>
+
+      {/* Right Column: Coalition Simulator & North-South Comparison */}
+      <div className="flex h-full min-h-0 flex-col gap-2 rounded-xl border border-[var(--border)] bg-[var(--bg-elevated)] p-3 sm:p-4">
+        <div className="flex shrink-0 rounded-lg border border-[var(--border)] bg-[var(--bg)] p-0.5 text-xs">
+          <button
+            type="button"
+            aria-pressed={rightPane === 'coalition'}
+            onClick={() => setRightPane('coalition')}
+            className={`flex-1 rounded-md px-2.5 py-1.5 font-semibold cursor-pointer transition-colors ${
+              rightPane === 'coalition'
+                ? 'bg-[var(--accent-bg)] text-[var(--accent-text)]'
+                : 'text-[var(--text-muted)] hover:text-[var(--text)]'
+            }`}
+          >
+            {t.coalitionTitle}
+          </button>
+          <button
+            type="button"
+            aria-pressed={rightPane === 'balance'}
+            onClick={() => setRightPane('balance')}
+            className={`flex-1 rounded-md px-2.5 py-1.5 font-semibold cursor-pointer transition-colors ${
+              rightPane === 'balance'
+                ? 'bg-[var(--accent-bg)] text-[var(--accent-text)]'
+                : 'text-[var(--text-muted)] hover:text-[var(--text)]'
+            }`}
+          >
+            {t.southVsNorthTitle}
+          </button>
+        </div>
+
+        <div className="flex-1 min-h-0 overflow-y-auto pr-0.5">
+          {rightPane === 'coalition' ? (
+            <div className="space-y-3">
+              <div className="flex flex-wrap items-start justify-between gap-2">
+                <div>
+                  <p className="text-xs text-[var(--text-muted)]">{t.coalitionDesc}</p>
+                </div>
+                <div className="flex flex-wrap gap-1.5">
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setActiveBlocs({ north: true, west: false, east: false, south: false, northeast: false, islands: false })
+                    }
+                    className="rounded-lg border border-[var(--border)] bg-[var(--bg)] px-2 py-1 text-[11px] font-medium hover:bg-[var(--bg-muted)] cursor-pointer"
+                  >
+                    Only North &amp; Central
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setActiveBlocs({ north: false, west: true, east: true, south: true, northeast: true, islands: true })
+                    }
+                    className="rounded-lg border border-[var(--border)] bg-[var(--bg)] px-2 py-1 text-[11px] font-medium hover:bg-[var(--bg-muted)] cursor-pointer"
+                  >
+                    Without North &amp; Central
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setActiveBlocs({ north: true, west: true, east: true, south: false, northeast: true, islands: true })
+                    }
+                    className="rounded-lg border border-[var(--border)] bg-[var(--bg)] px-2 py-1 text-[11px] font-medium hover:bg-[var(--bg-muted)] cursor-pointer"
+                  >
+                    Without South India
+                  </button>
+                </div>
+              </div>
+
+              {/* Region Toggles */}
+              <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
+                {REGIONS_ORDER.map((reg) => {
+                  const active = activeBlocs[reg];
+                  const stats = blocTotals[reg];
+                  return (
+                    <button
+                      key={reg}
+                      type="button"
+                      aria-pressed={active}
+                      onClick={() => toggleBloc(reg)}
+                      className={`flex flex-col items-start rounded-lg border p-2 text-left transition-all cursor-pointer ${
+                        active
+                          ? 'border-[var(--text)] bg-[var(--bg-subtle)] shadow-sm'
+                          : 'border-[var(--border)] bg-[var(--bg)] opacity-65 hover:opacity-100'
+                      }`}
+                    >
+                      <div className="flex w-full items-center justify-between gap-1">
+                        <span
+                          className="inline-block h-2.5 w-2.5 rounded-full"
+                          style={{ backgroundColor: REGION_COLORS[reg] }}
+                        />
+                        <span className="text-[10px] font-semibold text-[var(--text-muted)]">
+                          {active ? 'ON' : 'OFF'}
+                        </span>
+                      </div>
+                      <div className="mt-1 text-xs font-bold text-[var(--text)]">{regionLabels[reg]}</div>
+                      <div className="mt-0.5 text-[11px] tabular-nums text-[var(--text-muted)]">
+                        LS <strong className="text-[var(--text)]">{stats.ls}</strong> · RS{' '}
+                        <strong className="text-[var(--text)]">{stats.rs}</strong> · {stats.states}
+                      </div>
+                    </button>
+                  );
+                })}
+              </div>
+
+              {/* Majority Progress Meters */}
+              <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+                <div className="rounded-lg border border-[var(--border)] bg-[var(--bg)] p-2.5">
+                  <div className="flex items-center justify-between text-xs font-semibold">
+                    <span>{t.lokSabha}: {coalitionLs} / {totalLs}</span>
+                    <span
+                      style={{ color: coalitionLs >= lsMajority ? 'var(--gain)' : 'var(--loss)' }}
+                    >
+                      {coalitionLs >= lsMajority ? t.canFormGovt : t.cannotFormGovt} ({lsMajority})
+                    </span>
+                  </div>
+                  <div className="relative mt-1.5 h-3 w-full overflow-hidden rounded-full bg-[var(--bg-muted)]">
+                    <div
+                      className="h-full transition-all duration-300"
+                      style={{
+                        width: `${(coalitionLs / Math.max(1, totalLs)) * 100}%`,
+                        backgroundColor: coalitionLs >= lsMajority ? 'var(--gain)' : 'var(--accent)',
+                      }}
+                    />
+                    <div
+                      className="absolute top-0 bottom-0 w-0.5 bg-[var(--text)]"
+                      style={{ left: `${(lsMajority / Math.max(1, totalLs)) * 100}%` }}
+                      title={`${t.majorityMark}: ${lsMajority}`}
+                    />
+                  </div>
+                </div>
+
+                <div className="rounded-lg border border-[var(--border)] bg-[var(--bg)] p-2.5">
+                  <div className="flex items-center justify-between text-xs font-semibold">
+                    <span>{t.rajyaSabha}: {coalitionRs} / {totalRs}</span>
+                    <span
+                      style={{ color: coalitionRs >= rsMajority ? 'var(--gain)' : 'var(--loss)' }}
+                    >
+                      {coalitionRs >= rsTwoThirds
+                        ? `≥ 2/3 (${rsTwoThirds})`
+                        : coalitionRs >= rsMajority
+                        ? `${t.canFormGovt} (${rsMajority})`
+                        : `${t.cannotFormGovt} (${rsMajority})`}
+                    </span>
+                  </div>
+                  <div className="relative mt-1.5 h-3 w-full overflow-hidden rounded-full bg-[var(--bg-muted)]">
+                    <div
+                      className="h-full transition-all duration-300"
+                      style={{
+                        width: `${(coalitionRs / totalRs) * 100}%`,
+                        backgroundColor: coalitionRs >= rsMajority ? 'var(--gain)' : 'var(--primary)',
+                      }}
+                    />
+                    <div
+                      className="absolute top-0 bottom-0 w-0.5 bg-[var(--text)]"
+                      style={{ left: `${(rsMajority / totalRs) * 100}%` }}
+                    />
+                    <div
+                      className="absolute top-0 bottom-0 w-0.5 bg-[var(--loss)]"
+                      style={{ left: `${(rsTwoThirds / totalRs) * 100}%` }}
+                    />
+                  </div>
+                </div>
+              </div>
+
+              {/* Article 368 Constitutional Amendment & Federal Ratification Check */}
+              <div className="rounded-xl border border-[var(--border)] bg-[var(--bg-subtle)] p-3">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div>
+                    <h4 className="text-xs font-bold text-[var(--text)] sm:text-sm">{t.art368Title}</h4>
+                    <p className="text-[11px] text-[var(--text-muted)]">{t.art368Desc}</p>
+                  </div>
                   <span
-                    className="inline-block h-3 w-3 rounded-full"
-                    style={{ backgroundColor: REGION_COLORS[reg] }}
-                  />
-                  <span className="text-[11px] font-semibold text-[var(--text-muted)]">
-                    {active ? 'ON' : 'OFF'}
+                    className="rounded-full px-2.5 py-0.5 text-[11px] font-bold tabular-nums"
+                    style={{
+                      color:
+                        coalitionLs >= lsTwoThirds &&
+                        coalitionRs >= rsTwoThirds &&
+                        coalitionStates >= stateRatificationThreshold
+                          ? 'var(--gain)'
+                          : 'var(--loss)',
+                      backgroundColor:
+                        coalitionLs >= lsTwoThirds &&
+                        coalitionRs >= rsTwoThirds &&
+                        coalitionStates >= stateRatificationThreshold
+                          ? 'var(--gain-bg)'
+                          : 'var(--loss-bg)',
+                    }}
+                  >
+                    LS {coalitionLs}/{lsTwoThirds} · RS {coalitionRs}/{rsTwoThirds} ·{' '}
+                    {t.stateAssembliesLabel} {coalitionStates}/{TOTALS.statesCount}
                   </span>
                 </div>
-                <div className="mt-1.5 text-xs font-bold text-[var(--text)]">{regionLabels[reg]}</div>
-                <div className="mt-1 text-xs tabular-nums text-[var(--text-muted)]">
-                  LS: <strong className="text-[var(--text)]">{stats.ls}</strong> · RS:{' '}
-                  <strong className="text-[var(--text)]">{stats.rs}</strong> ·{' '}
-                  {stats.states}{' '}
-                  {lang === 'en' && stats.states !== 1 ? 'States' : t.stateTypeState}
-                </div>
-              </button>
-            );
-          })}
-        </div>
-
-        {/* Majority Progress Meters */}
-        <div className="mt-5 grid grid-cols-1 gap-4 md:grid-cols-2">
-          <div className="rounded-lg border border-[var(--border)] bg-[var(--bg)] p-3">
-            <div className="flex items-center justify-between text-xs font-semibold">
-              <span>{t.lokSabha}: {coalitionLs} / {totalLs}</span>
-              <span
-                style={{ color: coalitionLs >= lsMajority ? 'var(--gain)' : 'var(--loss)' }}
-              >
-                {coalitionLs >= lsMajority ? t.canFormGovt : t.cannotFormGovt} ({lsMajority})
-              </span>
-            </div>
-            <div className="relative mt-2 h-3.5 w-full overflow-hidden rounded-full bg-[var(--bg-muted)]">
-              <div
-                className="h-full transition-all duration-300"
-                style={{
-                  width: `${(coalitionLs / Math.max(1, totalLs)) * 100}%`,
-                  backgroundColor: coalitionLs >= lsMajority ? 'var(--gain)' : 'var(--accent)',
-                }}
-              />
-              <div
-                className="absolute top-0 bottom-0 w-0.5 bg-[var(--text)]"
-                style={{ left: `${(lsMajority / Math.max(1, totalLs)) * 100}%` }}
-                title={`${t.majorityMark}: ${lsMajority}`}
-              />
-            </div>
-          </div>
-
-          <div className="rounded-lg border border-[var(--border)] bg-[var(--bg)] p-3">
-            <div className="flex items-center justify-between text-xs font-semibold">
-              <span>{t.rajyaSabha}: {coalitionRs} / {totalRs} (elected)</span>
-              <span
-                style={{ color: coalitionRs >= rsMajority ? 'var(--gain)' : 'var(--loss)' }}
-              >
-                {coalitionRs >= rsTwoThirds
-                  ? `≥ 2/3 (${rsTwoThirds})`
-                  : coalitionRs >= rsMajority
-                  ? `${t.canFormGovt} (${rsMajority})`
-                  : `${t.cannotFormGovt} (${rsMajority})`}
-              </span>
-            </div>
-            <div className="relative mt-2 h-3.5 w-full overflow-hidden rounded-full bg-[var(--bg-muted)]">
-              <div
-                className="h-full transition-all duration-300"
-                style={{
-                  width: `${(coalitionRs / totalRs) * 100}%`,
-                  backgroundColor: coalitionRs >= rsMajority ? 'var(--gain)' : 'var(--primary)',
-                }}
-              />
-              <div
-                className="absolute top-0 bottom-0 w-0.5 bg-[var(--text)]"
-                style={{ left: `${(rsMajority / totalRs) * 100}%` }}
-              />
-              <div
-                className="absolute top-0 bottom-0 w-0.5 bg-[var(--loss)]"
-                style={{ left: `${(rsTwoThirds / totalRs) * 100}%` }}
-              />
-            </div>
-          </div>
-        </div>
-
-        {/* Article 368 Constitutional Amendment & Federal Ratification Check */}
-        <div className="mt-4 rounded-xl border border-[var(--border)] bg-[var(--bg-subtle)] p-3.5">
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <div>
-              <h4 className="text-sm font-bold text-[var(--text)]">{t.art368Title}</h4>
-              <p className="text-xs text-[var(--text-muted)]">{t.art368Desc}</p>
-            </div>
-            <span
-              className="rounded-full px-3 py-1 text-xs font-bold tabular-nums"
-              style={{
-                color:
-                  coalitionLs >= lsTwoThirds &&
-                  coalitionRs >= rsTwoThirds &&
-                  coalitionStates >= stateRatificationThreshold
-                    ? 'var(--gain)'
-                    : 'var(--loss)',
-                backgroundColor:
-                  coalitionLs >= lsTwoThirds &&
-                  coalitionRs >= rsTwoThirds &&
-                  coalitionStates >= stateRatificationThreshold
-                    ? 'var(--gain-bg)'
-                    : 'var(--loss-bg)',
-              }}
-            >
-              LS {coalitionLs}/{lsTwoThirds} · RS {coalitionRs}/{rsTwoThirds} ·{' '}
-              {t.stateAssembliesLabel} {coalitionStates}/{TOTALS.statesCount}
-            </span>
-          </div>
-          <div className="mt-2.5 flex items-center gap-3 text-xs">
-            <span className="font-semibold text-[var(--text)]">
-              {t.stateAssembliesLabel}: {coalitionStates} / {TOTALS.statesCount}
-            </span>
-            <div className="relative h-3 flex-1 overflow-hidden rounded-full bg-[var(--bg-muted)]">
-              <div
-                className="h-full transition-all duration-300"
-                style={{
-                  width: `${(coalitionStates / TOTALS.statesCount) * 100}%`,
-                  backgroundColor:
-                    coalitionStates >= stateRatificationThreshold ? 'var(--gain)' : 'var(--accent)',
-                }}
-              />
-              <div
-                className="absolute top-0 bottom-0 w-0.5 bg-[var(--text)]"
-                style={{ left: `${(stateRatificationThreshold / TOTALS.statesCount) * 100}%` }}
-              />
-            </div>
-            <span
-              className="font-semibold"
-              style={{
-                color:
-                  coalitionStates >= stateRatificationThreshold ? 'var(--gain)' : 'var(--loss)',
-              }}
-            >
-              {coalitionStates >= stateRatificationThreshold ? t.ratificationMet : t.ratificationShort}
-            </span>
-          </div>
-        </div>
-      </section>
-
-      {/* North vs South & Rest of India Balance Across Scenarios */}
-      <section className="rounded-xl border border-[var(--border)] bg-[var(--bg-elevated)] p-4 sm:p-5">
-        <h3 className="text-base font-bold text-[var(--text)]">{t.southVsNorthTitle}</h3>
-        <p className="mt-1 text-xs text-[var(--text-muted)]">{t.southVsNorthDesc}</p>
-
-        <div className="mt-4 space-y-4">
-          {blocComparisonEras.map((row) => (
-            <div key={row.label} className="space-y-1.5">
-              <div className="flex flex-wrap items-center justify-between text-xs font-semibold">
-                <span>{row.label}</span>
-                <span className="tabular-nums text-[var(--text-muted)]">
-                  {t.hindiBeltLabel}: <strong style={{ color: 'var(--bloc-north)' }}>{row.hindi} ({row.hindiPct.toFixed(1)}%)</strong> ·{' '}
-                  {t.southIndiaLabel}: <strong style={{ color: 'var(--bloc-south)' }}>{row.south} ({row.southPct.toFixed(1)}%)</strong> ·{' '}
-                  {t.restOfIndiaLabel}: <strong style={{ color: 'var(--bloc-west)' }}>{row.other} ({row.otherPct.toFixed(1)}%)</strong>
-                </span>
-              </div>
-              <div className="flex h-6 w-full overflow-hidden rounded-lg border border-[var(--border)] text-[11px] font-bold text-white">
-                <div
-                  style={{ width: `${row.hindiPct}%`, backgroundColor: 'var(--bloc-north)' }}
-                  className="flex items-center justify-center tabular-nums"
-                >
-                  {row.hindiPct.toFixed(1)}%
-                </div>
-                <div
-                  style={{ width: `${row.southPct}%`, backgroundColor: 'var(--bloc-south)' }}
-                  className="flex items-center justify-center tabular-nums"
-                >
-                  {row.southPct.toFixed(1)}%
-                </div>
-                <div
-                  style={{ width: `${row.otherPct}%`, backgroundColor: 'var(--bloc-west)' }}
-                  className="flex items-center justify-center tabular-nums"
-                >
-                  {row.otherPct.toFixed(1)}%
+                <div className="mt-2 flex items-center gap-2 text-xs">
+                  <span className="font-semibold text-[var(--text)] shrink-0">
+                    {t.stateAssembliesLabel}: {coalitionStates}/{TOTALS.statesCount}
+                  </span>
+                  <div className="relative h-2.5 flex-1 overflow-hidden rounded-full bg-[var(--bg-muted)]">
+                    <div
+                      className="h-full transition-all duration-300"
+                      style={{
+                        width: `${(coalitionStates / TOTALS.statesCount) * 100}%`,
+                        backgroundColor:
+                          coalitionStates >= stateRatificationThreshold ? 'var(--gain)' : 'var(--accent)',
+                      }}
+                    />
+                    <div
+                      className="absolute top-0 bottom-0 w-0.5 bg-[var(--text)]"
+                      style={{ left: `${(stateRatificationThreshold / TOTALS.statesCount) * 100}%` }}
+                    />
+                  </div>
+                  <span
+                    className="font-semibold shrink-0"
+                    style={{
+                      color:
+                        coalitionStates >= stateRatificationThreshold ? 'var(--gain)' : 'var(--loss)',
+                    }}
+                  >
+                    {coalitionStates >= stateRatificationThreshold ? t.ratificationMet : t.ratificationShort}
+                  </span>
                 </div>
               </div>
             </div>
-          ))}
+          ) : (
+            <div className="space-y-3">
+              <p className="text-xs text-[var(--text-muted)]">{t.southVsNorthDesc}</p>
+              <div className="space-y-3">
+                {blocComparisonEras.map((row) => (
+                  <div key={row.label} className="space-y-1">
+                    <div className="flex flex-wrap items-center justify-between text-xs font-semibold">
+                      <span>{row.label}</span>
+                      <span className="tabular-nums text-[var(--text-muted)]">
+                        {t.hindiBeltLabel}: <strong style={{ color: 'var(--bloc-north)' }}>{row.hindi} ({row.hindiPct.toFixed(1)}%)</strong> ·{' '}
+                        {t.southIndiaLabel}: <strong style={{ color: 'var(--bloc-south)' }}>{row.south} ({row.southPct.toFixed(1)}%)</strong> ·{' '}
+                        {t.restOfIndiaLabel}: <strong style={{ color: 'var(--bloc-west)' }}>{row.other} ({row.otherPct.toFixed(1)}%)</strong>
+                      </span>
+                    </div>
+                    <div className="flex h-6 w-full overflow-hidden rounded-lg border border-[var(--border)] text-[11px] font-bold text-white">
+                      <div
+                        style={{ width: `${row.hindiPct}%`, backgroundColor: 'var(--bloc-north)' }}
+                        className="flex items-center justify-center tabular-nums"
+                      >
+                        {row.hindiPct.toFixed(1)}%
+                      </div>
+                      <div
+                        style={{ width: `${row.southPct}%`, backgroundColor: 'var(--bloc-south)' }}
+                        className="flex items-center justify-center tabular-nums"
+                      >
+                        {row.southPct.toFixed(1)}%
+                      </div>
+                      <div
+                        style={{ width: `${row.otherPct}%`, backgroundColor: 'var(--bloc-west)' }}
+                        className="flex items-center justify-center tabular-nums"
+                      >
+                        {row.otherPct.toFixed(1)}%
+                      </div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
         </div>
-      </section>
+      </div>
     </div>
   );
 };

@@ -114,8 +114,8 @@ export const StatesDataTable: React.FC<StatesDataTableProps> = ({
   }
 
   return (
-    <section className="space-y-4">
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[var(--border)] bg-[var(--bg-elevated)] p-3">
+    <section className="flex h-full min-h-0 flex-col gap-2.5">
+      <div className="flex shrink-0 flex-wrap items-center justify-between gap-2 rounded-xl border border-[var(--border)] bg-[var(--bg-elevated)] px-3 py-2">
         <div className="flex flex-1 flex-wrap items-center gap-2 min-w-[200px]">
           <label htmlFor="state-table-search" className="visually-hidden">
             {t.searchStatePlaceholder}
