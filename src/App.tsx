@@ -19,6 +19,8 @@ import {
   Building2,
   SlidersHorizontal,
   X,
+  Bookmark,
+  Download,
 } from 'lucide-react';
 import {
   STATES_DATA,
@@ -41,6 +43,7 @@ import { SourcesDialog } from './components/SourcesDialog';
 import { ScrollStripWithArrows } from './components/ScrollStripWithArrows';
 import { StateAssembliesView, type AssemblySubPane } from './components/StateAssembliesView';
 import { PolityLogo } from './components/PolityLogo';
+import { InstallBookmarkDialog, usePwaInstall } from './components/InstallBookmarkPrompt';
 
 type TabId = 'map' | 'parliament' | 'assemblies' | 'history' | 'compare' | 'fiscal' | 'guide' | 'table';
 type LightPalette = 'slate' | 'white' | 'sage';
@@ -145,6 +148,7 @@ export function App() {
   const [mobileScenarioOpen, setMobileScenarioOpen] = useState<boolean>(false);
   const [fiscalSubPane, setFiscalSubPane] = useState<FiscalSubPane | undefined>(undefined);
   const [assemblySubPane, setAssemblySubPane] = useState<AssemblySubPane | undefined>(undefined);
+  const pwa = usePwaInstall();
 
   const tablistRef = useRef<HTMLDivElement | null>(null);
   const tabRefs = useRef<Partial<Record<TabId, HTMLButtonElement | null>>>({});
@@ -509,6 +513,26 @@ export function App() {
                 {copiedShare ? t.copiedLink : t.copyShareLink}
               </span>
             </button>
+
+            {/* Install App / Bookmark Guide */}
+            {!pwa.isInstalled && (
+              <button
+                type="button"
+                onClick={pwa.triggerInstall}
+                aria-label={pwa.canNativeInstall ? 'Install App' : 'Install or Bookmark App'}
+                title={pwa.canNativeInstall ? 'Install Bharata Polity App' : 'Install or Bookmark'}
+                className="hidden md:flex items-center gap-1 rounded-lg border border-[var(--accent)] bg-[var(--accent-bg)] px-2 py-1 text-xs font-semibold text-[var(--accent-text)] hover:brightness-95 cursor-pointer"
+              >
+                {pwa.canNativeInstall ? (
+                  <Download className="h-3.5 w-3.5" aria-hidden="true" />
+                ) : (
+                  <Bookmark className="h-3.5 w-3.5" aria-hidden="true" />
+                )}
+                <span className="hidden lg:inline">
+                  {pwa.canNativeInstall ? 'Install App' : 'Save / Install'}
+                </span>
+              </button>
+            )}
 
             {/* Light Palette Swatches (Slate / White / Sage) */}
             <div
@@ -1142,11 +1166,68 @@ export function App() {
         )}
       </main>
 
-      {/* Slim Non-Scroll Footer */}
+      {/* Dismissible PWA Install & Bookmark Bar */}
+      {pwa.showBanner && (
+        <aside
+          aria-label="Install or bookmark Bharata Polity"
+          className="mx-auto mb-2 w-full max-w-7xl px-3 sm:px-4"
+        >
+          <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[var(--accent)]/40 bg-[var(--accent-bg)]/85 px-3 py-2 text-xs shadow-xs">
+            <div className="flex min-w-0 flex-1 items-center gap-2">
+              <PolityLogo className="h-6 w-6 shrink-0" />
+              <p className="text-[var(--text)]">
+                <strong>Keep polity.page handy:</strong>{' '}
+                <span className="text-[var(--text-muted)]">
+                  Install it as an offline-ready app or bookmark it for fast access to Indian seats, tax devolution, and Gazette updates.
+                </span>
+              </p>
+            </div>
+            <div className="flex shrink-0 items-center gap-1.5">
+              <button
+                type="button"
+                onClick={pwa.triggerInstall}
+                className="inline-flex items-center gap-1 rounded-lg bg-[var(--primary)] px-2.5 py-1 text-[11px] font-bold text-[var(--primary-fg)] hover:brightness-95 cursor-pointer"
+              >
+                {pwa.canNativeInstall ? (
+                  <>
+                    <Download className="h-3 w-3" aria-hidden="true" />
+                    <span>Install App</span>
+                  </>
+                ) : (
+                  <>
+                    <Bookmark className="h-3 w-3" aria-hidden="true" />
+                    <span>Install / Bookmark</span>
+                  </>
+                )}
+              </button>
+              <button
+                type="button"
+                onClick={pwa.dismissBanner}
+                aria-label="Dismiss install banner"
+                className="rounded-lg border border-[var(--border-strong)] bg-[var(--bg-elevated)] p-1 text-[var(--text-muted)] hover:text-[var(--text)] cursor-pointer"
+              >
+                <X className="h-3.5 w-3.5" aria-hidden="true" />
+              </button>
+            </div>
+          </div>
+        </aside>
+      )}
+
+      {/* Slim Footer */}
       <footer className="shrink-0 border-t border-[var(--border)] bg-[var(--bg-elevated)] px-3 py-1.5 text-[11px] text-[var(--text-muted)] sm:px-4">
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-2">
           <p className="min-w-0 flex-1 truncate">{t.dataSourcesNote}</p>
           <div className="flex shrink-0 items-center gap-1.5">
+            {!pwa.isInstalled && (
+              <button
+                type="button"
+                onClick={() => pwa.setGuideOpen(true)}
+                className="inline-flex shrink-0 items-center gap-1 rounded-md border border-[var(--border-strong)] bg-[var(--bg)] px-2 py-1 text-[11px] font-semibold text-[var(--text)] hover:border-[var(--accent)] hover:text-[var(--accent-text)] cursor-pointer md:hidden"
+              >
+                <Bookmark className="h-3 w-3" aria-hidden="true" />
+                <span>Save</span>
+              </button>
+            )}
             <button
               type="button"
               onClick={() => setActiveTab('guide')}
@@ -1170,6 +1251,12 @@ export function App() {
       </footer>
 
       <SourcesDialog open={sourcesOpen} onClose={() => setSourcesOpen(false)} t={t} />
+      <InstallBookmarkDialog
+        open={pwa.guideOpen}
+        onClose={() => pwa.setGuideOpen(false)}
+        canNativeInstall={pwa.canNativeInstall}
+        onNativeInstall={pwa.triggerInstall}
+      />
     </div>
   );
 }
