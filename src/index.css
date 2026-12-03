@@ -1,23 +1,23 @@
 :root {
   color-scheme: light dark;
 
-  /* Surface & Text Tokens */
-  --bg: light-dark(#f8f6f1, #0b1120);
+  /* Surface & Text Tokens (Crisp White & Light Blue Palette) */
+  --bg: light-dark(#f0f6ff, #0b1120);
   --bg-elevated: light-dark(#ffffff, #131c31);
-  --bg-muted: light-dark(#efeae0, #1b2742);
-  --bg-subtle: light-dark(#f3efe6, #162038);
-  --border: light-dark(#d8d0c0, #293757);
-  --border-strong: light-dark(#b4a993, #3e527d);
+  --bg-muted: light-dark(#e3eeff, #1b2742);
+  --bg-subtle: light-dark(#f7faff, #162038);
+  --border: light-dark(#d2e1f5, #293757);
+  --border-strong: light-dark(#9ebce2, #3e527d);
 
-  --text: light-dark(#171d29, #f1f5f9);
-  --text-muted: light-dark(#4a5568, #94a3b8);
+  --text: light-dark(#0f172a, #f1f5f9);
+  --text-muted: light-dark(#475569, #94a3b8);
   --text-subtle: light-dark(#64748b, #64748b);
 
   /* Brand & Accent */
-  --accent: light-dark(#b45309, #f59e0b);
-  --accent-bg: light-dark(#fef3c7, #451a03);
-  --accent-text: light-dark(#92400e, #fcd34d);
-  --primary: light-dark(#1d4ed8, #60a5fa);
+  --accent: light-dark(#1d4ed8, #60a5fa);
+  --accent-bg: light-dark(#e0edff, #172554);
+  --accent-text: light-dark(#1e40af, #93c5fd);
+  --primary: light-dark(#0369a1, #38bdf8);
   --primary-fg: light-dark(#ffffff, #091326);
   --focus-ring: light-dark(#1d4ed8, #fbbf24);
 
@@ -41,8 +41,8 @@
   --loss: light-dark(#b91c1c, #f87171);
   --loss-bg: light-dark(#fee2e2, #450a0a);
 
-  --scrollbar-track: light-dark(#ece6da, #162038);
-  --scrollbar-thumb: light-dark(#9ca3af, #475569);
+  --scrollbar-track: light-dark(#e6effa, #162038);
+  --scrollbar-thumb: light-dark(#94a3b8, #475569);
   scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
   accent-color: var(--accent);
 }
