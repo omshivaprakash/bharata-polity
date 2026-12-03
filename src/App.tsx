@@ -370,18 +370,18 @@ export function App() {
 
       {/* Compact Non-Scroll Top Header */}
       <header className="shrink-0 z-30 border-b border-[var(--border)] bg-[var(--bg-elevated)]/95 backdrop-blur">
-        <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 px-3 py-1.5 sm:px-4">
-          <div className="flex min-w-0 items-baseline gap-2">
-            <h1 className="truncate text-base font-extrabold tracking-tight text-[var(--text)] sm:text-lg">
+        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-x-2 gap-y-1 px-2.5 py-1.5 sm:flex-nowrap sm:px-4">
+          <div className="flex min-w-0 shrink-0 items-baseline gap-2 sm:shrink">
+            <h1 className="truncate text-[15px] font-extrabold tracking-tight text-[var(--text)] sm:text-lg">
               {t.appTitle}
             </h1>
             <p className="hidden truncate text-xs text-[var(--text-muted)] md:inline">{t.appSubtitle}</p>
           </div>
 
-          <div className="flex shrink-0 items-center gap-1.5">
+          <div className="flex w-full items-center justify-between gap-1.5 sm:w-auto sm:shrink-0 sm:justify-end">
             {/* 23-Language Selector */}
-            <div className="flex items-center gap-1 rounded-lg border border-[var(--border-strong)] bg-[var(--bg)] px-2 py-1">
-              <Languages className="h-3.5 w-3.5 text-[var(--accent)]" aria-hidden="true" />
+            <div className="flex min-w-0 flex-1 items-center gap-1 rounded-lg border border-[var(--border-strong)] bg-[var(--bg)] px-2 py-1 sm:flex-initial">
+              <Languages className="h-3.5 w-3.5 shrink-0 text-[var(--accent)]" aria-hidden="true" />
               <label htmlFor="language-select" className="visually-hidden">
                 {t.languageLabel}
               </label>
@@ -389,7 +389,7 @@ export function App() {
                 id="language-select"
                 value={lang}
                 onChange={(e) => setLang(e.target.value as LangCode)}
-                className="max-w-[130px] sm:max-w-none bg-transparent text-xs font-semibold text-[var(--text)] outline-none cursor-pointer"
+                className="w-full min-w-0 sm:w-auto bg-transparent text-xs font-semibold text-[var(--text)] outline-none cursor-pointer"
               >
                 {LANGUAGES.map((l) => (
                   <option key={l.code} value={l.code} className="bg-[var(--bg-elevated)] text-[var(--text)]">
@@ -398,6 +398,8 @@ export function App() {
                 ))}
               </select>
             </div>
+
+            <div className="flex shrink-0 items-center gap-1.5">
 
             {/* Share Deep Link */}
             <button
@@ -460,6 +462,7 @@ export function App() {
                 {theme === 'light' ? t.themeToggleDark : t.themeToggleLight}
               </span>
             </button>
+            </div>
           </div>
         </div>
 
@@ -615,7 +618,7 @@ export function App() {
 
             <div className={`${mobileScenarioOpen ? 'mt-2 flex flex-col gap-2 border-t border-[var(--border)] pt-2' : 'hidden'} md:mt-0 md:flex md:flex-col md:gap-1 md:border-t-0 md:pt-0`}>
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <div className="flex min-w-0 flex-1 items-center gap-1.5">
+                <div className="flex w-full min-w-0 items-center gap-1.5 md:w-auto md:flex-1">
                   <span className="hidden shrink-0 text-[11px] font-bold uppercase tracking-wide text-[var(--text-muted)] sm:inline">
                     {t.scenarioLabel}:
                   </span>
@@ -924,15 +927,17 @@ export function App() {
               className="inline-flex shrink-0 items-center gap-1 rounded-md border border-[var(--border-strong)] bg-[var(--bg)] px-2 py-1 text-[11px] font-semibold text-[var(--text)] hover:border-[var(--accent)] hover:text-[var(--accent-text)] cursor-pointer"
             >
               <BookOpen className="h-3 w-3" aria-hidden="true" />
-              <span>Theory &amp; Docs</span>
+              <span className="sm:hidden">Theory</span>
+              <span className="hidden sm:inline">Theory &amp; Docs</span>
             </button>
             <button
               type="button"
               onClick={() => setSourcesOpen(true)}
-              className="inline-flex shrink-0 items-center gap-1 rounded-md border border-[var(--border-strong)] bg-[var(--bg)] px-2.5 py-1 text-[11px] font-semibold text-[var(--text)] hover:border-[var(--primary)] hover:text-[var(--primary)] cursor-pointer"
+              className="inline-flex shrink-0 items-center gap-1 rounded-md border border-[var(--border-strong)] bg-[var(--bg)] px-2 py-1 sm:px-2.5 text-[11px] font-semibold text-[var(--text)] hover:border-[var(--primary)] hover:text-[var(--primary)] cursor-pointer"
             >
               <FileText className="h-3 w-3" aria-hidden="true" />
-              <span>{t.sourcesBtnLabel}</span>
+              <span className="sm:hidden">Sources</span>
+              <span className="hidden sm:inline">{t.sourcesBtnLabel}</span>
             </button>
           </div>
         </div>
