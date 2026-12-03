@@ -37,6 +37,7 @@ import { CitizenGuide } from './components/CitizenGuide';
 import { StatesDataTable } from './components/StatesDataTable';
 import { StateComparator } from './components/StateComparator';
 import { SourcesDialog } from './components/SourcesDialog';
+import { ScrollStripWithArrows } from './components/ScrollStripWithArrows';
 
 type TabId = 'map' | 'parliament' | 'history' | 'compare' | 'fiscal' | 'guide' | 'table';
 
@@ -559,11 +560,11 @@ export function App() {
 
             <div className={`${mobileScenarioOpen ? 'mt-2 flex flex-col gap-2 border-t border-[var(--border)] pt-2' : 'hidden'} md:mt-0 md:flex md:flex-col md:gap-1 md:border-t-0 md:pt-0`}>
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <div className="flex min-w-0 flex-1 items-center gap-1.5 overflow-x-auto no-scrollbar">
+                <div className="flex min-w-0 flex-1 items-center gap-1.5">
                   <span className="hidden shrink-0 text-[11px] font-bold uppercase tracking-wide text-[var(--text-muted)] sm:inline">
                     {t.scenarioLabel}:
                   </span>
-                  <div className="flex shrink-0 items-center gap-1" role="group" aria-label={t.scenarioLabel}>
+                  <ScrollStripWithArrows dir={langMeta.dir} ariaLabel={t.scenarioLabel} className="min-w-0 flex-1">
                     {(
                       [
                         ['era1952', t.era1952],
@@ -597,7 +598,7 @@ export function App() {
                         </button>
                       );
                     })}
-                  </div>
+                  </ScrollStripWithArrows>
                 </div>
 
                 <div className="flex shrink-0 flex-wrap items-center gap-1.5 text-[11px]">

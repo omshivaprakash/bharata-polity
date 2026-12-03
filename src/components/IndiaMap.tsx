@@ -4,7 +4,8 @@ import { feature } from 'topojson-client';
 import type { Topology, GeometryCollection } from 'topojson-specification';
 import type { FeatureCollection, Geometry } from 'geojson';
 import { STATES_DATA, type RegionId, type StatePolityData } from '../data/indiaData';
-import { formatIndianNumber, getStateName, type LangCode, type TranslationPack } from '../i18n';
+import { formatIndianNumber, getLanguageMeta, getStateName, type LangCode, type TranslationPack } from '../i18n';
+import { ScrollStripWithArrows } from './ScrollStripWithArrows';
 
 export type MapMetric =
   | 'lsSeats'
@@ -344,12 +345,13 @@ export const IndiaMap: React.FC<IndiaMapProps> = ({
   ];
 
   const quickMicroStates = ['DL', 'CH', 'GA', 'SK', 'PY', 'DN', 'AN', 'LD', 'LA'];
+  const textDir = getLanguageMeta(lang).dir;
 
   return (
     <div className="flex h-full min-h-0 flex-col gap-2 overflow-hidden">
       {/* Map Controls */}
-      <div className="flex shrink-0 flex-col gap-1.5 rounded-xl border border-[var(--border)] bg-[var(--bg-elevated)] px-2.5 py-2 xl:flex-row xl:items-center xl:justify-between">
-        <div className="flex items-center gap-1.5 min-w-0">
+      <div className="flex shrink-0 flex-col gap-1.5 rounded-xl border border-[var(--border)] bg-[var(--bg-elevated)] px-2.5 py-2">
+        <div className="flex flex-wrap items-center justify-between gap-2">
           {/* Layer Switch: 36 States vs 543 Constituencies */}
           <div className="flex shrink-0 rounded-lg border border-[var(--border-strong)] bg-[var(--bg)] p-0.5 text-[11px] sm:text-xs">
             <button
@@ -378,28 +380,26 @@ export const IndiaMap: React.FC<IndiaMapProps> = ({
             </button>
           </div>
 
-          <label htmlFor="map-metric-select" className="visually-hidden">
-            {t.mapMetricLabel}
-          </label>
-          <select
-            id="map-metric-select"
-            value={metric}
-            onChange={(e) => onMetricChange(e.target.value as MapMetric)}
-            className="min-w-0 flex-1 rounded-lg border border-[var(--border-strong)] bg-[var(--bg)] px-2 py-1 text-xs font-medium text-[var(--text)] sm:flex-none sm:text-sm"
-          >
-            {metricOptions.map((opt) => (
-              <option key={opt.id} value={opt.id}>
-                {opt.label}
-              </option>
-            ))}
-          </select>
+          <div className="flex min-w-[160px] flex-1 items-center sm:max-w-[240px]">
+            <label htmlFor="map-metric-select" className="visually-hidden">
+              {t.mapMetricLabel}
+            </label>
+            <select
+              id="map-metric-select"
+              value={metric}
+              onChange={(e) => onMetricChange(e.target.value as MapMetric)}
+              className="w-full rounded-lg border border-[var(--border-strong)] bg-[var(--bg)] px-2.5 py-1 text-xs font-semibold text-[var(--text)] sm:text-sm cursor-pointer"
+            >
+              {metricOptions.map((opt) => (
+                <option key={opt.id} value={opt.id}>
+                  {opt.label}
+                </option>
+              ))}
+            </select>
+          </div>
         </div>
 
-        <div
-          className="flex items-center gap-1 overflow-x-auto no-scrollbar whitespace-nowrap"
-          role="group"
-          aria-label={t.filterRegionLabel}
-        >
+        <ScrollStripWithArrows dir={textDir} ariaLabel={t.filterRegionLabel}>
           {regionPills.map((rp) => {
             const active = highlightRegion === rp.id;
             return (
@@ -418,7 +418,7 @@ export const IndiaMap: React.FC<IndiaMapProps> = ({
               </button>
             );
           })}
-        </div>
+        </ScrollStripWithArrows>
       </div>
 
       {/* Map Canvas */}
@@ -657,9 +657,13 @@ export const IndiaMap: React.FC<IndiaMapProps> = ({
           </div>
         )}
 
-        {/* Quick click pills for smaller states & UTs */}
+        {/* Quick click pills for smaller states & UTs with Scroll Arrows */}
         <div className="mt-1.5 shrink-0 border-t border-[var(--border)] pt-1.5">
-          <div className="flex items-center gap-1 overflow-x-auto no-scrollbar whitespace-nowrap">
+          <ScrollStripWithArrows
+            dir={textDir}
+            ariaLabel="Smaller states and union territories"
+            hideArrowsWhenFits={false}
+          >
             {quickMicroStates.map((id) => {
               const st = STATES_DATA.find((s) => s.id === id);
               if (!st) return null;
@@ -679,7 +683,7 @@ export const IndiaMap: React.FC<IndiaMapProps> = ({
                 </button>
               );
             })}
-          </div>
+          </ScrollStripWithArrows>
         </div>
       </div>
     </div>
