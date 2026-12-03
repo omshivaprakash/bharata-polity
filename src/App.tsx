@@ -327,7 +327,7 @@ export function App() {
     { id: 'history', label: t.tabHistoryCompare, icon: <History className="h-4 w-4" aria-hidden="true" /> },
     { id: 'compare', label: t.tabCompareStates, icon: <Scale className="h-4 w-4" aria-hidden="true" /> },
     { id: 'fiscal', label: t.tabFiscalEconomy, icon: <IndianRupee className="h-4 w-4" aria-hidden="true" /> },
-    { id: 'guide', label: t.tabCitizenGuide, icon: <BookOpen className="h-4 w-4" aria-hidden="true" /> },
+    { id: 'guide', label: lang === 'en' ? 'Theory & Citizen Guide' : t.tabCitizenGuide, icon: <BookOpen className="h-4 w-4" aria-hidden="true" /> },
     { id: 'table', label: t.tabAllStatesTable, icon: <Table2 className="h-4 w-4" aria-hidden="true" /> },
   ];
 
@@ -891,7 +891,7 @@ export function App() {
 
         {activeTab === 'guide' && (
           <div role="tabpanel" aria-labelledby="tab-guide" className="flex flex-1 min-h-0 flex-col overflow-hidden">
-            <CitizenGuide lang={lang} t={t} />
+            <CitizenGuide lang={lang} t={t} onNavigateTab={(nextTab) => setActiveTab(nextTab)} />
           </div>
         )}
 
@@ -915,16 +915,26 @@ export function App() {
 
       {/* Slim Non-Scroll Footer */}
       <footer className="shrink-0 border-t border-[var(--border)] bg-[var(--bg-elevated)] px-3 py-1.5 text-[11px] text-[var(--text-muted)] sm:px-4">
-        <div className="mx-auto flex max-w-7xl items-center justify-between gap-3">
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-2">
           <p className="min-w-0 flex-1 truncate">{t.dataSourcesNote}</p>
-          <button
-            type="button"
-            onClick={() => setSourcesOpen(true)}
-            className="inline-flex shrink-0 items-center gap-1 rounded-md border border-[var(--border-strong)] bg-[var(--bg)] px-2.5 py-1 text-[11px] font-semibold text-[var(--text)] hover:border-[var(--primary)] hover:text-[var(--primary)] cursor-pointer"
-          >
-            <FileText className="h-3 w-3" aria-hidden="true" />
-            <span>{t.sourcesBtnLabel}</span>
-          </button>
+          <div className="flex shrink-0 items-center gap-1.5">
+            <button
+              type="button"
+              onClick={() => setActiveTab('guide')}
+              className="inline-flex shrink-0 items-center gap-1 rounded-md border border-[var(--border-strong)] bg-[var(--bg)] px-2 py-1 text-[11px] font-semibold text-[var(--text)] hover:border-[var(--accent)] hover:text-[var(--accent-text)] cursor-pointer"
+            >
+              <BookOpen className="h-3 w-3" aria-hidden="true" />
+              <span>Theory &amp; Docs</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => setSourcesOpen(true)}
+              className="inline-flex shrink-0 items-center gap-1 rounded-md border border-[var(--border-strong)] bg-[var(--bg)] px-2.5 py-1 text-[11px] font-semibold text-[var(--text)] hover:border-[var(--primary)] hover:text-[var(--primary)] cursor-pointer"
+            >
+              <FileText className="h-3 w-3" aria-hidden="true" />
+              <span>{t.sourcesBtnLabel}</span>
+            </button>
+          </div>
         </div>
       </footer>
 
