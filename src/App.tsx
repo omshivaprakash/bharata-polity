@@ -1213,8 +1213,8 @@ export function App() {
         </aside>
       )}
 
-      {/* Slim Footer */}
-      <footer className="shrink-0 border-t border-[var(--border)] bg-[var(--bg-elevated)] px-3 py-1.5 text-[11px] text-[var(--text-muted)] sm:px-4">
+      {/* Sticky Bottom Footer (always retained cleanly at viewport bottom) */}
+      <footer className="sticky bottom-0 z-30 shrink-0 border-t border-[var(--border)] bg-[var(--bg-elevated)]/95 backdrop-blur px-3 py-1.5 text-[11px] text-[var(--text-muted)] sm:px-4">
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-2">
           <p className="min-w-0 flex-1 truncate">{t.dataSourcesNote}</p>
           <div className="flex shrink-0 items-center gap-1.5">
