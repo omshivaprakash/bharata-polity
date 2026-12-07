@@ -208,10 +208,10 @@ export const CitizenGuide: React.FC<CitizenGuideProps> = ({ lang, t, onNavigateT
 
           {/* Active Chapter Narrative Reader */}
           <article className="flex flex-col rounded-xl border border-[var(--border)] bg-[var(--bg-elevated)] p-4 sm:p-5">
-            <div className="flex shrink-0 flex-wrap items-start justify-between gap-3 border-b border-[var(--border)] pb-3">
-              <div className="min-w-0 flex-1">
+            <div className="flex shrink-0 flex-col gap-3 border-b border-[var(--border)] pb-3 sm:flex-row sm:items-start sm:justify-between">
+              <div className="w-full min-w-0 sm:flex-1">
                 <div className="flex flex-wrap items-center gap-2 text-xs">
-                  <span className="rounded-full bg-[var(--accent-bg)] px-2.5 py-0.5 font-bold text-[var(--accent-text)]">
+                  <span className="whitespace-nowrap rounded-full bg-[var(--accent-bg)] px-2.5 py-0.5 font-bold text-[var(--accent-text)]">
                     {knTxt(
                       lang,
                       `Chapter ${activeChapter.number} of ${THEORY_CHAPTERS.length}`,
@@ -222,10 +222,10 @@ export const CitizenGuide: React.FC<CitizenGuideProps> = ({ lang, t, onNavigateT
                     {activeChapter.articles}
                   </span>
                 </div>
-                <h2 className="mt-1.5 text-lg font-extrabold tracking-tight text-[var(--text)] sm:text-xl">
+                <h2 className="mt-2 text-lg font-extrabold leading-snug tracking-tight text-[var(--text)] sm:text-xl">
                   {activeChapter.title}
                 </h2>
-                <p className="mt-0.5 text-xs text-[var(--text-muted)] sm:text-sm">
+                <p className="mt-1 text-xs leading-relaxed text-[var(--text-muted)] sm:text-sm">
                   {activeChapter.subtitle}
                 </p>
               </div>
