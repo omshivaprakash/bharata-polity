@@ -1,7 +1,18 @@
 {
-  "updatedAt": "2026-12-08T23:40:03.386Z",
+  "updatedAt": "2026-12-09T11:47:38.404Z",
   "sourceCount": 4,
   "items": [
+    {
+      "id": "7acafbeff1f26319",
+      "title": "DMK launches campaign to explain support for delimitation and women's reservation bills - India Today",
+      "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxNS1hCM1cyS05XaW85NV96aUVPaVRsQzZMdlduaXpxNVRNN1FxdG9ockVaQmQyWUFEQlI2VWdZYnU4M0duWkVsS2ZURUlXVkxwOXd3ZVFDVncxa0NKMFp5bmRXS3hhTzZyWTZRSldCTEdFUldwcFpXWU9oaHVHMUJxNzczX2E4YmlfUV9pNHJMV2RDaVBmQWlhRUdnMTd4S2l4UzFYcWdIMTE1bTJ5d2wwa25iWWNxWEtZU0xfb2RvZjNNZ0ZILVQw0gHMAUFVX3lxTE1EeV82cjBXaEQ4R3A5d2U2SWJxVDluaFNuN29MYkhhaGtJVUw1cjZhbVRxakFLeWZwMk1yRENzRERIM1ljT21tbmJnbUNZQU5Sa0Rjc3pNaWs0Y1BweV9BSVJ0T2x6Q2YzWDBoLVhyU2VyeU05cTNILU9HaVV6WVBvOEU4VldFSUlGQms5V0loZVNEaDdYdFRqdVI5ZHYwRjBIc3QxZnJISElibGQ4dVVoMklYR3l4MjRKeDhKX0IzNTNWVEdsWTh1RUpIMw?oc=5",
+      "source": "India Today",
+      "sourceDomain": "indiatoday.in",
+      "topic": "Parliament & Women Quota",
+      "publishedAt": "2026-12-09T08:27:21.000Z",
+      "articleUrl": "https://www.indiatoday.in/india/video/dmk-launches-campaign-on-delimitation-and-womens-reservation-bills-ytvd-3057544-2026-12-09",
+      "thumbnail": "https://akm-img-a-in.tosshub.com/indiatoday/images/video/202612/dmkcampaignonbills-s0-original-sixteen-to-nine.jpg?VersionId=JpL_S1YgxKYzg9vNiSo9Rfq5chAh0c83"
+    },
     {
       "id": "95374b8e166b1a72",
       "title": "\"India will do what is good in its interests\": Kiren Rijiju hits back after Pakistan Parliament raises voice over delimitation, women's reservation bills",
@@ -30,7 +41,8 @@
       "sourceDomain": "indianexpress.com",
       "topic": "State Assemblies",
       "publishedAt": "2026-12-08T11:35:02.000Z",
-      "articleUrl": "https://indianexpress.com/article/explained/explained-politics/goa-assam-cms-on-delimitation-what-can-change-10996977/"
+      "articleUrl": "https://indianexpress.com/article/explained/explained-politics/goa-assam-cms-on-delimitation-what-can-change-10996977/",
+      "thumbnail": "https://images.indianexpress.com/2026/12/himanta-biswa-sarma-pramod-sawant-1.jpg"
     },
     {
       "id": "a6a10c8acb9fcb61",
@@ -42,6 +54,17 @@
       "publishedAt": "2026-12-08T11:24:04.000Z",
       "articleUrl": "https://www.sentinelassam.com/breakingnews/assam-assembly-ratifies-132nd-amendment-bill-seats-may-rise-50",
       "thumbnail": "https://media.assettype.com/sentinelassam-english%2F2026-12-08%2F56b9a7cw%2Fimage-2026-12-08T164801.613.png?w=1200&ar=40%3A21&auto=format%2Ccompress&ogImage=true&mode=crop&enlarge=true&overlay=false&overlay_position=bottom&overlay_width=100"
+    },
+    {
+      "id": "7fd39f03018f41fd",
+      "title": "Redrawing India in the dark: Delimitation without impact assessment",
+      "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNRURpeDhHazFBOVpxTXFPVjNfdzYyN19nbmQ5TTNpRk5ObFFIVXFBQWZBV3c2UWRTN0IzZXAwMXRVNDRxakhqcmF4VWVoQ09RVlRJenJnWWlYWDJHOENsYTdPTFNWZ1Y3cGs0U1o0OFI2TjBiVWI0RWEzQzdIXzBNSkcyRTZWeF82ZDJqV05CdVQ0SmMtQ2hNeTdzWnlBRm8yNUVId9IBsgFBVV95cUxQemN6cm54VDlNSkFLeWg2RV93QUxncnNkM29tSGx5YjdVd2J4VHpSSGRxcEdIcm1zdTNFdXp6a1hsY3U2cGxMZExUSHQwZFZqZ3BRbFNTanJFVm9SVWZ1d1AtRDdoaTJ2S1RWc3ZWQ0d2c1JaaWs0RlllaVlzLUhZakQtcl8xbmpwaEVIN05Yd2RLMHUzbk11LWRDUm9QZzhISkVqZ0pnOU9xSVVjOXBWSnF3?oc=5",
+      "source": "Bar and Bench",
+      "sourceDomain": "barandbench.com",
+      "topic": "Delimitation & Census",
+      "publishedAt": "2026-12-08T11:16:10.000Z",
+      "articleUrl": "https://www.barandbench.com/columns/redrawing-india-in-the-dark-delimitation-without-impact-assessment",
+      "thumbnail": "https://media.assettype.com/barandbench%2F2026-12-08%2Fuo9q78rt%2FViewPoint-MIddle-Single-Image-copy.jpg?w=1200&ar=40%3A21&auto=format%2Ccompress&ogImage=true&mode=crop&enlarge=true&overlay=false&overlay_position=bottom&overlay_width=100"
     },
     {
       "id": "d3b4178f4e97fba9",
@@ -121,6 +144,17 @@
       "thumbnail": "https://akm-img-a-in.tosshub.com/indiatoday/images/story/202612/delimitation-bill-ratification-050839424-16x9.png?VersionId=xicfg6RGdsb3QAe2srprh01zhwcswrvq"
     },
     {
+      "id": "57b274c86dd71332",
+      "title": "Maharashtra ratifies 132nd Constitutional Amendment Bill linked to delimitation and women’s reservation",
+      "url": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxNLWVFS1dPWGF3QUpqY0dKRlY3QnptZE9wd1l1Q29CeTJNbHo2RzhHLWt0V0VGcWk4dGozUFBHdVZUVXpaZDUtNU44b0x0RUhzeGRTamJOd3NCYVNnRmo3NGpjWkVMRWVOX2ZNWVZWX3QzbWdKTXZIQTVFM3pLYUpHZmF3N3ZCeVFBZzFQYzhaMG03SGdsdFVLSXltRC1TUjdnWWcyZ3E1Zjg5eXF2dTNrbm9aRFhfTHdGMzdyNUxfeDFNSUNxSUkybklPclJsNnRhWm5DTVkyUkZxdUVXSzdFbFE0WEVLaDQ?oc=5",
+      "source": "First Despatch",
+      "sourceDomain": "firstdespatch.com",
+      "topic": "Parliament & Women Quota",
+      "publishedAt": "2026-12-07T18:30:00.000Z",
+      "articleUrl": "https://firstdespatch.com/fdn/maharashtra-ratifies-132nd-constitutional-amendment-bill-linked-to-delimitation-and-women%E2%80%99s-reservation-30880.html",
+      "thumbnail": "https://firstdespatch.com/backOffice/NewsImages/30880.jpg"
+    },
+    {
       "id": "99eb73f7651e33e6",
       "title": "Assemblies of Bihar, Assam, Manipur, MP, Andhra ratify legislation related to Women’s Reservation and Delimitation",
       "url": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxPSHBxYkhsdDR5STh5bUlWYmZXUU1iQVlSenpLQVI2V01mQmNJU3BhTk5BTHVCY0pVaWwyRUJhNGhhWjBCdzJvM2QyaHNBM2VuV25IWndZXzEyUGdaR3R3TlpVSThYYjg3RmJwNmVzcVB5c2RrMHBScTNZNGNuUUprU0tHY2tCVFVsYmw1Y0U2ZWhnLUxRTlhuN3AyNTR0VHBIVGFmb2tFRXBMSExHM093TlRmSmNVallOOVF0OHlJZF9pQllIZzc5Rm5xN3FfVC02eFFfZm1LQ1lWSUk?oc=5",
@@ -130,6 +164,17 @@
       "publishedAt": "2026-12-07T18:24:06.000Z",
       "articleUrl": "https://theindianawaaz.com/state-assemblies-of-bihar-assam-manipur-mp-andhra-ratify-legislation-related-to-womens-reservation-and-delimitation/",
       "thumbnail": "https://theindianawaaz.com/wp-content/uploads/2017/02/BIHAR-ASSEMBLY.gif"
+    },
+    {
+      "id": "1102eaefb16fa0c0",
+      "title": "Five NDA-ruled States ratify delimitation Bill",
+      "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNT25oZXJpVGVadzBxNktoWm05VTUtSWZweWR1Vk5BOEJJUWhHd1JNZWg5MzlYaFVmbExsVkJZWV84Vld2SldTRnBUYkFZLW9QTklzbm9HcWhfempZSzFhTTNPQTZLWTFmdjBJTTlIeGFpR0szMHp0ZEd1UVlvRWI4ME4yRks4SUtLR2JjN3dGeVVCQ3JFRzIwbmF5cFZ5bG43cFZ3RThOYm7SAa8BQVVfeXFMTklUMmgyQjdmdTR5TjdjLVRrR2IwUXphTmZmamw3ZTFfdHRLLWlCd25SeUZPVW1xVEt6WlNjTmFsa2dOcXM0UHBraVQ2cXZsZFV0MG5fcDVBOHBGdXRTbDJXODJzRkVMdk9HRXp5ZkRNLWhXY2lwRngxU0ZuQ2xyNzk1bWxncENRTFE4bk5PZlhBNXBqMlRtUTl0NVI3OUVoVXBzTGIxWmRqVXJ2VXB6SQ?oc=5",
+      "source": "The Hindu",
+      "sourceDomain": "thehindu.com",
+      "topic": "State Assemblies",
+      "publishedAt": "2026-12-07T17:29:15.000Z",
+      "articleUrl": "https://www.thehindu.com/news/national/five-nda-ruled-states-ratify-delimitation-bill/article71788250.ece",
+      "thumbnail": "https://th-i.thgim.com/public/incoming/vohhc/article71788714.ece/alternates/LANDSCAPE_1200/20261207201L.jpg"
     },
     {
       "id": "7e870a015ebaa02a",
@@ -173,39 +218,6 @@
       "publishedAt": "2026-12-07T15:55:26.000Z",
       "articleUrl": "https://www.indiatoday.in/india/video/bharatiya-janata-party-president-nitin-nabin-on-delimitation-bill-and-assembly-elections-ytvd-3056252-2026-12-07",
       "thumbnail": "https://akm-img-a-in.tosshub.com/indiatoday/images/video/202612/bjppresidentonelections-s0-original-sixteen-to-nine.jpg?VersionId=ZWYRp3hG0W2.iZNKHzn2C8_8M8ZFrHzL"
-    },
-    {
-      "id": "e1a396ff84231988",
-      "title": "Andhra Pradesh Assembly ratifies delimitation-linked women's reservation bills",
-      "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxONTJoV1BBNXN6NDdrejBXUnIxWFdmYUtLcnN4V09Gdk1uWHlzWWxCQUc2bVNsdUxnalk2VEZJNDJsbU1QZDJLd3ZZeWdsX3NiVTFSWFJRamFrVGtvY1ZsN3UtQ19jVVhWd3k2RllxVVRrSGUxVThSVE9jMGY3czcwdkY0UWgwalR4OS05LTU5UFl0eVJ1UEpWYnFBeHlFQ3I5Zl9HVHNmeEEwMjFad0p2UGtQczl4WU5zdUlnWXhxOTc5a1JXdE04VmU3VUtwMU96?oc=5",
-      "source": "Deccan Herald",
-      "sourceDomain": "deccanherald.com",
-      "topic": "Parliament & Women Quota",
-      "publishedAt": "2026-12-07T14:10:52.000Z",
-      "articleUrl": "https://www.deccanherald.com/india/andhra-pradesh/andhra-pradesh-assembly-ratifies-delimitation-linked-womens-reservation-bills-4245391",
-      "thumbnail": "https://media.assettype.com/deccanherald%2F2026-12-07%2F4l6y1nij%2Ffile88sl8zpaw2r1e6tfh7ra.jpg?rect=0%2C0%2C1200%2C630&w=1200&ar=40%3A21&auto=format%2Ccompress&ogImage=true&mode=crop"
-    },
-    {
-      "id": "3961703eca9f2e91",
-      "title": "Andhra Pradesh assembly approves delimitation with 33 percent women's reservation - India Today",
-      "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxOQV9PTXZJUTdNVDhiX3BMczdVQWpkZG1ZWkJqVmRZY3gxb01fek9Xb0pWVm1ZTzJEeDhlTDVYRWNrSld3cFU3RXFiMV9tNXNfVzl1MlJoM1RQTklxNThtS0Z5RDRXb1pSN2xvY2tXM0Z4aDZhRklYSktwcDNoTXlfNlVpMHlfTUtYaEhOWVYyaXpYY2htcmk4WmxTbjViT05EdE5YYzR5OEZZZzVVNHZ2RVVsUmxES3VGQTNrLUtaTXRIYXdFNWtKOUJnQWVlc29PYzVHYjJzOE9ZZ9IB3wFBVV95cUxPbGthVndLR0dkMWhnYnI5ZkxiWTZncDh5cnF0Wk1BSWFleFY2dC1Xa3NXYUFpekxXSG15Mi1RV0hXV0Q3YnhHQ29ZcDcxWUtKNzlVM3pOdm5QWWFtbHNRTGQzZWxiYUxXMGs3NUNTSVdaWjZxNkx2SWhDRzdkSTVQeEhKWW94SlowTXBCVERWUTFBcFBtdVp4dmlabUNNdlJib1RxRmVGeUtPbHlkRk94QkxVQ21VOXN4TjVYbmg3Mkl3LVYzZGpIQ2FxS0Z2MTZnQXdRQWpXdUo2XzJ6QmN3?oc=5",
-      "source": "India Today",
-      "sourceDomain": "indiatoday.in",
-      "topic": "Parliament & Women Quota",
-      "publishedAt": "2026-12-07T13:59:12.000Z",
-      "articleUrl": "https://www.indiatoday.in/india/video/andhra-pradesh-assembly-ratifies-delimitation-resolution-with-womens-reservation-ytvd-3056145-2026-12-07",
-      "thumbnail": "https://akm-img-a-in.tosshub.com/indiatoday/images/video/202612/andhrapradeshwomensquota-s0-original-sixteen-to-nine.jpg?VersionId=djcwRG3mTkUJ4oS0GMdkTTKGDiyc0qIi"
-    },
-    {
-      "id": "04cd193d3584822f",
-      "title": "Assam Congress Chief Gaurav Gogoi Alleges Hasty Ratification Of Delimitation Bill, Raises Concerns Over",
-      "url": "https://news.google.com/rss/articles/CBMi_gFBVV95cUxNb2J1TThtRm1wc1lQWmtZYy0zR2tNc0dRcklLazZHMWVrd3p2NDdVSGk3c0xLUVExZEpzNG00R3FhU0VjOVc2OVhkTXc2MGRQb190RHhITjZkVHJVbG9RZEE5MGw5ZGY2RE91elo0b1lWWlp4OExxVXdNNkU1bFZJLW0yS2RJcFhaNlpaUkZ6VzZJUGZVVV9EYWhvc0lKc2tOUXFDdUhRb0EtUWZuR3M1dXZKNzVjblF4U0RHUEZRLUlQcmt0OUNKaFFLUWxGak1Mbmx0N1M5Y0RFaGxWZHB5VXVZbFY0bmpoSWdtYU1NcHlCWGtJWHA4Z0pSb3ZOd9IBgwJBVV95cUxNOUduYVJxRlpBNjdpQVNQVzFEcXBWN3FvdEd1cTFEdld4RUkwT1dDTWkzYzF6YXRGYnJCOWs1QXNfZnl4TG1zNHRtcklVYnVxLWo1LW9KVWJYWVhfd2ZuYVBCVTl3LTc3WTREV1hObUxzaHhiUEFTRGRoR2s3Y0VlNXZaODMyWlppM0hnWGNWZ3ROTURTc1AzdmZYclU1TzZJbVVoVEEza29wNm9POE1TaW45czRxYnRLYk1KOTA2S0NRcUxNbEVpa1NQWnctanJGYWRvVXlDZGYxdzg3ajlnTlktaHhlM0VSZ3Y0b1ExbHl0WkhWZkQ1QTcxQVFzTHFlTG1Z?oc=5",
-      "source": "Free Press Journal",
-      "sourceDomain": "freepressjournal.in",
-      "topic": "State Assemblies",
-      "publishedAt": "2026-12-07T13:10:53.000Z",
-      "articleUrl": "https://www.freepressjournal.in/india/assam-congress-chief-gaurav-gogoi-alleges-hasty-ratification-of-delimitation-bill-raises-concerns-over-parliamentary-representation",
-      "thumbnail": "https://media.assettype.com/freepressjournal/2025-07-28/1roiyymm/Untitled-design-2025-07-28T131753.031.jpg"
     },
     {
       "id": "0ddc0d7a56069cf9",
@@ -291,17 +303,6 @@
       "publishedAt": "2026-12-05T05:10:26.000Z",
       "articleUrl": "https://360info.org/what-193-countries-tell-us-about-indias-delimitation-bill/",
       "thumbnail": "https://360info.org/wp-content/uploads/2026/12/Delimitation_India.jpg"
-    },
-    {
-      "id": "6fdd6a37af5a4f44",
-      "title": "Anbumani seeks 50 pc tax devolution to states, urges united TN campaign against ‘fiscal injustice’",
-      "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxPY0xtMXVCdU5jUUlJSWc5TEpIdGRUd2lmWXp0MHJPbDZIR2E0NEZMUzcyY2pHcjBndklDZm9nLU5IRGJibEFwb3d3M3prMk15bGVReHQxZkNyNWxxVVp1cFBKMkw1cFd4eVpyS3lmc19GN3lINHJzVUJFUWYybkc2VGticjN5Yzd5U2hsWFBGT2FpcGJNQlphbFphV0VtZk40WWtaRmV3dlFtNnJBRWMzVTRyY1JTR2VQcVRfYUw2b1NXU1dhbVFORnltQTFYSnPSAc8BQVVfeXFMT2NMbTF1QnVOY1FJSUlnOUxKSHRkVHdpZll6dDByT2w2SEdhNDRGTFM3MmNqR3IwZ3ZJQ2ZvZy1OSERiYmxBcG93dzN6azJNeWxlUXh0MWZDcjVscVVadXBQSjJMNXBXeHlackt5ZnNfRjd5SDRyc1VCRVFmMm5HNlRrYnIzeWM3eVNobFhQRk9haXBiTUJaYWxaYVdFbWZONFlrWkZld3ZRbTZyQUVjM1U0cmNSU0dlUHFUX2FMNm9TV1NXYW1RTkZ5bUExWEpz?oc=5",
-      "source": "Social News XYZ",
-      "sourceDomain": "socialnews.xyz",
-      "topic": "Finance Commission & Tax",
-      "publishedAt": "2026-12-04T19:55:33.000Z",
-      "articleUrl": "https://www.socialnews.xyz/2026/12/04/anbumani-seeks-50-pc-tax-devolution-to-states-urges-united-tn-campaign-against-fiscal-injustice/",
-      "thumbnail": "https://s3.socialnews.xyz/wp-content/uploads/2026/12/04/202612044034945.jpeg"
     }
   ]
 }
