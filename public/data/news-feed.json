@@ -1,7 +1,39 @@
 {
-  "updatedAt": "2026-12-16T06:01:55.014Z",
-  "sourceCount": 1,
+  "updatedAt": "2026-12-16T21:17:14.917Z",
+  "sourceCount": 4,
   "items": [
+    {
+      "id": "64d8d201750e04b4",
+      "title": "BJP using women’s reservation as pretext to push political agenda through delimitation: Shobha Ojha",
+      "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxPSkl2SUVsSkZrOFRld3J2dTZZQ3ZPYWJnbmxpdUo4ZkZJNlA1QTFBY3JXc0NXNmJsREtxeDAwX0xIbXlyMDlWYlRjVTF0RG5QOXhnNzNDSjdVY3h2UTk0aHJCWF9SSkxaa2ZZM0tULThQLU5xbTNJa19iNy0zU0xuX3ZGc1dxb3JXeHNDUFYtRFBUT0M4UDcybkxNbkpUWmVfTGc0cTBnVTItN2NqTE5SRjFNZzZaVzZCcThlc2FfUGJMQXROZUNlRURRYTjSAdIBQVVfeXFMTWk2V0NzYy1jVmhleHEtOUFSUm9sVDBIbDN2eUstU3ItSW5WeXhIaWdIbnI3Qm00aVN3OGVaZjhBSzNTdnMzTXJqd2E0TGs3VThiTVZONmNSbVp1eHdJOVNseEI4bWt0U3JuQTNCcTN1MDlST2twT3Y4Yng3RzdUYXhCbENGR1JyRVhPcm9ObFkyWTl3M0hHRWI1RVl3RGNxOThDOEZ3czhyeEEtZEtGMEtVR2xPSWV3TjBRRVdRckgxaFlOS1JrY0stbUdhLUVKVzRR?oc=5",
+      "source": "ThePrint",
+      "sourceDomain": "theprint.in",
+      "topic": "Parliament & Women Quota",
+      "publishedAt": "2026-12-16T16:49:11.000Z",
+      "articleUrl": "https://theprint.in/india/bjp-using-womens-reservation-as-pretext-to-push-political-agenda-through-delimitation-shobha-ojha/3128784/",
+      "thumbnail": "https://staticprintenglish.theprint.in/wp-content/uploads/2023/06/theprint_default_image_new.jpg"
+    },
+    {
+      "id": "bfd8ca51f01231c1",
+      "title": "Delimitation and Women’s Reservation: What the New Laws Mean for India’s Electoral System",
+      "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNcWJQOUlJWEpOZGNfMWlkRlZJNUtWZ1k4cVNNalFzNThCNVdpUmp4RUJDSjk1NDJXQmRqaG5mU2ZVWlJzRHZUSGgxRDUta3lzTi1RUk9fWTE0TUxSZmtXR0JZT3NrMlNnaFFXLVVMTFN1Ql9tNGJSdDhFc2pXU09GVlFwN1UzMThSVWQwSF95MTA5b2YxcVFEUFc1SUZRZHNyS2FOLUNBRXBFRElsaUZQSEpB?oc=5",
+      "source": "DD News",
+      "sourceDomain": "ddnews.gov.in",
+      "topic": "Parliament & Women Quota",
+      "publishedAt": "2026-12-16T12:42:25.000Z",
+      "articleUrl": "https://ddnews.gov.in/en/delimitation-and-womens-reservation-what-the-new-laws-mean-for-indias-electoral-system/"
+    },
+    {
+      "id": "8efe0940677ef181",
+      "title": "[Inquiry & Insights] India's Delimitation Question: Who Gains from Lok Sabha Expansion?",
+      "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxQYlQwd0dQS01xNnZ0MS1oWmY3cTdrRkJWaUY1MENkQnlZQUt6ZktzNzNVSktESkJPNzFDVVcwRi1oNWY1SDZEYkU1YzNJb2ZvaWVWbl9xbXNnTUprU3JtZ1RIVEdxRUE5Y24tOElhYjlpSkMwZWRxUThyaXJXOXhfTldtd1JBYjJ5djRYUlM1MnY3bnBvV0VXOHFVWjRkN1RwQ1JBUVBBNm1CVm0w?oc=5",
+      "source": "The Policy Edge",
+      "sourceDomain": "policyedge.in",
+      "topic": "Delimitation & Census",
+      "publishedAt": "2026-12-16T11:33:59.000Z",
+      "articleUrl": "https://www.policyedge.in/p/inquiry-insights-indias-delimitation-question-who-gains-from-lok-sabha-expansion",
+      "thumbnail": "https://www.policyedge.in/images/og-image.png"
+    },
     {
       "id": "df1356cd9f12d0ec",
       "title": "Why the rush to delimitation in the name of Women’s Reservation: asks Alka Lamba",
@@ -20,7 +52,9 @@
       "source": "ThePrint",
       "sourceDomain": "theprint.in",
       "topic": "Parliament & Women Quota",
-      "publishedAt": "2026-12-15T09:50:30.000Z"
+      "publishedAt": "2026-12-15T09:50:30.000Z",
+      "articleUrl": "https://theprint.in/opinion/delimitation-womens-reservation-dynamic-disruptions/3127075/",
+      "thumbnail": "https://staticprintenglish.theprint.in/wp-content/uploads/2026/12/Delimitation-bill-in-Rajya-Sabha.jpg"
     },
     {
       "id": "dd02f69d5fd87d34",
@@ -50,7 +84,7 @@
       "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPQUI0aTg1d2FkZURWUUo4LUwwX3VWdkNaeVg3Q3pZTGlEYVI1c2NGMld2QjVoWG9NZGlDSl9ZM3JmaXNITkZvWENxVDYwUzlWU1lNaWpJZ0JXZGphc3VPWVp5OFJLQ3VlSnNKUUF2elFIMWpnLXZNb3FjOHNka0w1Y0lnZmc4UGVfVk1QN0pFM0VSZw?oc=5",
       "source": "SCC Online",
       "sourceDomain": "scconline.com",
-      "topic": "Parliament & Women Quota",
+      "topic": "Delimitation & Census",
       "publishedAt": "2026-12-15T04:30:40.000Z",
       "articleUrl": "https://www.scconline.com/blog/post/2026/12/15/women-reservation-delimitation-acts-2026/",
       "thumbnail": "https://blog-images.scconline.com/blobblogscconl28830c17bf/blog/wp-content/uploads/2026/12/Women-Reservation-Delimitation-Acts-2026.jpg"
@@ -65,6 +99,16 @@
       "publishedAt": "2026-12-15T04:06:07.000Z",
       "articleUrl": "https://m.dailyhunt.in/news/india/english/north+east+now-epaper-norteast/arunachal+chowna+mein+seeks+special+himalayan+package+higher+central+funding+ahead+of+union+budget-newsid-n736796379",
       "thumbnail": "https://assets-news-bcdn.dailyhunt.in/cmd/resize/1200x630_75/fetchdata20/images/42/9b/fb/429bfbaa9e2c88fca8d9d8dde5000e1065db0c21074f07388a865f528016b8fe.webp"
+    },
+    {
+      "id": "3dd899875a095466",
+      "title": "India dispatch: delimitation passes, but equal votes and public trust remain unresolved",
+      "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxPZ3h4YjJrX082bzlVNWFRSUFZM2M5b3hNLVJ4STNDN1E4NlBLc0dUQkxGY25qdk11UlZqamI4WVZFZ0NKZGlSUGQteXh0a2JBQTJKTXhMNUc5S195cGlKTllzS3p0d0N3Mk9NTFczdWtkVXFuRXozQUpPZkN4YXlIZnRzXzM1WENnWEJPVl9YS2dlNEN4aUNndXVhSVBQRWZHWVgzTGRDR1R6clE1anJqdmpuRWRBWFVwRXM4UC04UQ?oc=5",
+      "source": "Jurist.org",
+      "sourceDomain": "jurist.org",
+      "topic": "Delimitation & Census",
+      "publishedAt": "2026-12-15T00:51:50.000Z",
+      "articleUrl": "https://www.jurist.org/news/2026/12/india-dispatch-delimitation-passes-but-equal-votes-and-public-trust-remain-unresolved/"
     },
     {
       "id": "ba1bb8a295ad7884",
@@ -143,6 +187,27 @@
       "thumbnail": "https://www.thehindu.com/incoming/71813764-doc88qlj6bdqep182idkhyfjpeg"
     },
     {
+      "id": "2463aa945a053de3",
+      "title": "Delimitation: The Cost of Using 2011 Census Data",
+      "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPVi0zNVdnQmVxaTNfQnliZFpQSDNxdWpuQmpiUW9qLURRTmVTN001cjVIYnlmZEZMWDcwZGw5ZV9ab3pRNkZNMmNMWWRaVzk0R0IyeDhpUEt2OUZmTUE4N1Y1d1Y3ZlZWTnd5UC0tTTJ2eTJ6T0FYcjZSeGt6SUxrRFZtQ2xxZEp6c2hBTVBSeVMtUnFsOUtidXdnM3pHZTlxanfSAagBQVVfeXFMT0FxVDdHaXA2UXZjTG80WWlUcVY3Mm5IX21Ya09CeXJ6RzhMOEFrdmtnN2Vfel96emhjb0VuVnZvVXRPSEY5ckwzd0trdkRFbmZFek1sZWJfVWJ0M0cwTG1JdGRBcGZNYnluWVJlQ2Z0bWd6bUk0NmZPQlphdVRQX2NFb004UlloYWZqSUVpcEtoMmFaczljcUxnQ25RcFFZYVAyNkY1Njli?oc=5",
+      "source": "Frontline Magazine",
+      "sourceDomain": "frontline.thehindu.com",
+      "topic": "Delimitation & Census",
+      "publishedAt": "2026-12-14T10:55:57.000Z",
+      "articleUrl": "https://frontline.thehindu.com/politics/delimitation-migrant-workers-census-2011/article71799352.ece",
+      "thumbnail": "https://fl-i.thgim.com/public/incoming/dl0w2v/article71813591.ece/alternates/LANDSCAPE_1200/people%20travelling%20from%20bangalore.JPG"
+    },
+    {
+      "id": "47f09a2c16c0d179",
+      "title": "Explained: Delimitation in India | History, News, Bill, 2026, Lok Sabha, Result, & Facts",
+      "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE4ybWdkSzdSUnlpSzhQTlg0ZU5IUkRxa29lalZ4bXBLMGwwN2JTdU4tdEhxU082aEVxVUlqMlpjOWhIU2dwcWhBcWRRbDR1bGVocHVxMnF6SDI3bHFZa0t5cFhtZzg?oc=5",
+      "source": "Britannica",
+      "sourceDomain": "britannica.com",
+      "topic": "Delimitation & Census",
+      "publishedAt": "2026-12-14T08:00:00.000Z",
+      "articleUrl": "https://www.britannica.com/topic/Delimitation-in-India"
+    },
+    {
       "id": "9056b713578b53b0",
       "title": "President Murmu gives assent to Bills linked to delimitation, women’s reservation",
       "url": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxPYV9CTEdRcFF1LUFHWktUNUNjR0xlTWxNekJDd2VlVW5wZGVaOFNOWVNHb0ZtbHZDenZMM2NTVzE3V0pUVUc4blBXeF9fQnRuU1ZyZjZJanFmVnVIc3FGTnZENU5uM3ZZVnV1bzRmblhfanlrWUZZNlNOR29MaHRkdWdmdFdxejBZb3gxdzBHRFR1UTB5a05jYXB2QkMtVXMyb0ZaSDRDdFM4aG9jX3VMbnRUdUx2MHVDTzY2cVd2UTdncFIwcENKTllTaDJHT0NrMlBmSW9jbVZJTjZt?oc=5",
@@ -152,16 +217,6 @@
       "publishedAt": "2026-12-14T05:26:42.000Z",
       "articleUrl": "https://www.manoramayearbook.in/current-affairs/india/2026/12/14/president-murmu-assent-to-bills-linked-to-delimitation-women-s-reservation.html",
       "thumbnail": "https://img.manoramayearbook.in/content/dam/yearbook/learn/current-affairs/india/images/2026/12/14/president-murmu-office.jpg"
-    },
-    {
-      "id": "47f09a2c16c0d179",
-      "title": "Explained: Delimitation in India | History, News, Bill, 2026, Lok Sabha, Result, & Facts",
-      "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE4ybWdkSzdSUnlpSzhQTlg0ZU5IUkRxa29lalZ4bXBLMGwwN2JTdU4tdEhxU082aEVxVUlqMlpjOWhIU2dwcWhBcWRRbDR1bGVocHVxMnF6SDI3bHFZa0t5cFhtZzg?oc=5",
-      "source": "Britannica",
-      "sourceDomain": "britannica.com",
-      "topic": "Delimitation & Census",
-      "publishedAt": "2026-12-13T08:00:00.000Z",
-      "articleUrl": "https://www.britannica.com/topic/Delimitation-in-India"
     },
     {
       "id": "2ebf51f883cb24a6",
@@ -207,28 +262,6 @@
       "thumbnail": "https://theindianawaaz.com/wp-content/uploads/2026/08/President-Murmu.webp"
     },
     {
-      "id": "944f3717128dbe0e",
-      "title": "Women's reservation law gets President's nod: What happens next, how delimitation will work and...",
-      "url": "https://news.google.com/rss/articles/CBMi_wFBVV95cUxOQ1ZNQ2JObWo4RHU4WUlPVllRREdWbzBTVEhkcmtiLTZudkxYMTQwdW9BaFBqR2Y1S1hYSHREOWJnME5WclViMVVCa0dtelhTSUpwYWNjTHIxV3RncVZGSWZUWHd0OTRlYmNNeXFwZGdoMUJKMHlhRVNKLWZJOXIxZjcwaXplbG0tbHVNVEJwLTJpdDFhckFXZ3Y2cWtWQjVtd3Q0MC04LTk1Y0hMUTI2S2FjOXRwTzMyT1l4Uml3SFMwb25leTFsN3R1Wk5WMldKenQ3RDFPdGV2SWpwaEFQdEFYOHF4TFVfN1ptbUlycWhBOFI4dVU1cGNNWWpXNzjSAYQCQVVfeXFMT3o2VGVhWXlOUEhxSi1DUHlrVjdqZHVUMEJLVURXNEJmRnBydGEwVW93c1B6MTZBWG5aR1JZdzVkbG9MbzJsMGEtWWgwenZyU1EzaVFxbjVNODdIXzJfekYtV0xObmQwaldyQzY4OTM0WjFGTHdQY3pHQkhPS0t1dU9ka2J5aG5JVVA5XzE1eS1SWXJIOGRpWERSVmR5T0RPNXN6VDh1ZGc1UGd4T2J1R0dmb2RfWVdKdmlvQ2VoZjlSanBZWTdZTnZfZC1sZ3FpQ3ZNbjdGZ081YlNYZDhWdDhnRnk3MEFMRjFNcmpfVExheW5nZ2p6TWxiNWV1RVk3dmVGdmg?oc=5",
-      "source": "Moneycontrol.com",
-      "sourceDomain": "moneycontrol.com",
-      "topic": "Parliament & Women Quota",
-      "publishedAt": "2026-12-12T14:19:58.000Z",
-      "articleUrl": "https://www.moneycontrol.com/news/india/women-s-reservation-law-gets-president-s-nod-what-happens-next-how-delimitation-will-work-and-when-33-quota-kicks-in-14102419.html",
-      "thumbnail": "https://images.moneycontrol.com/static-mcnews/2026/12/20261212141853_women-reservation.png"
-    },
-    {
-      "id": "6efd25d1049739b7",
-      "title": "President grants assent to Delimitation Act and Constitutional Amendment Act to raise Lok Sabha strength to 850",
-      "url": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxOTU91OFN6UDl4WDdpaVhQQVozR19FMVMwOFNTSXdOM0dweFcxZXljNG4yYmhRZkNubFg5RE42NE9UNGtqaExxWHd4U2h1UHRSQlphV1dkN3lLUHU4YTc0NzNvOERTOGd4YzlreU5oaXRRdC1VVjZHc2RQZ3RqdnB6OGg0ZEZOZ3pKUWF5SklUN0VINk9lOThJcmMwRXQwY1NUS2k3ZnRqY3VlZFAxdjdiM2FWZk1Bdk5YMEhFRzZFS1U2akFzOE5USmJBNzJDSVRBbll6QlNKQmU1Yl9G0gHqAUFVX3lxTFBXZzA5MWJHc3pVUGE1ZVF6SzhSY3ZFQy1GUU9UdGZWSEl4SVRBSm44VUR5Y1ktSExIRFFqMExGQmptVmtWdzhYYlJwWXpDX0w3Q1F0dHgtR1htYUhKMUdhQ2NrM05hdHNCZTQyNGk3X19sU0doX2hzbF9XVXo1dDVrSlRYTTNNYVBlelVOWDBCcDlCUnNGYVhrYldHLUJwY1c4SndXTjNZSS1RSm90eGpidk1DR1F5d3gyX0ExN1NHTk5mb0ZpeVF6Y0NnaGJ6ZTlNc3BlUzgwVHdnd040VnJsTW1rcV9WcF8xUQ?oc=5",
-      "source": "Bar and Bench",
-      "sourceDomain": "barandbench.com",
-      "topic": "Delimitation & Census",
-      "publishedAt": "2026-12-12T13:40:57.000Z",
-      "articleUrl": "https://www.barandbench.com/news/president-grants-assent-to-delimitation-act-and-constitutional-amendment-act-to-raise-lok-sabha-strength-to-850",
-      "thumbnail": "https://media.assettype.com/barandbench%2F2026-12-01%2Ftjcji9eb%2FWhatsApp-Image-2026-12-01-at-4.50.10-PM.jpeg?w=1200&ar=40%3A21&auto=format%2Ccompress&ogImage=true&mode=crop&enlarge=true&overlay=false&overlay_position=bottom&overlay_width=100"
-    },
-    {
       "id": "e37fd4db0ecb2162",
       "title": "132nd Amendment Bill Assam Assembly Ratification: A Debate Centred on Women's Reservation and Delimitation",
       "url": "https://news.google.com/rss/articles/CBMimAJBVV95cUxOWkZHMzltdGViTEtkUGlsdnFYMWM2WFFFR0hCTHdxZkRVbFQzWmtySW9QQ182bWpnQ3QyREg5MGFqNTZRaDBiVHdoRG5EdjlEQ3dwZkxyczV3NFZtNHVhTWgzNy1pUzU5cVQ3MDNibFlmUXdEVkk1WnVqZjJEZEQySjRYTjdtUDlGcEhncGRUNFJ3YUgtUV9VNjN2NjQ2S01fTlNTVTlKOHdMRWRvYmJrU3RWc2pUeTk1bHd0YXV1czRCLXc1TU40WTU4QWpTcG95Yk40aDBXel9BODNzcnowNjNZVDBpQXFjWDc3c3lEbjBMRnA5MkMyak4waE1DMHdSV0xvU0RZZ08zNHdBRFpvOUlqeXF1MFVX?oc=5",
@@ -240,15 +273,26 @@
       "thumbnail": "https://assets-news-bcdn.dailyhunt.in/cmd/resize/1200x630_75/fetchdata20/images/a3/d1/80/a3d1803ef6b0406a7ab8e2b8e1a333a8e6165aa5befe4d0d0b338d4e6d42250b.webp"
     },
     {
-      "id": "c677776e1d40cc07",
+      "id": "b9fa484904136e5a",
       "title": "Delimitation and Women Reservation",
-      "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE81cVBmTE9OVTVGX04za1BVdFdUaVd0V0F3Nm9WSzdURXVUZThyN2VGRnQ3Vnl4bENBcXlBb2hKdUNRY0JXelFodUlLLVktRXVpMjhjdWR0aFNUYUFJT2ZMZkJ2dTFHWWIz?oc=5",
+      "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE5pc2VScjFCb3plN2dLNlRHY2gyUklZeEpCVHpRN0lrcktOOEwwUnZpQlIzVnhRbXQ1a1NZbEFhTkZMSWthSjlnMU1fcnlCRHlvdlN2QVk1VFF3V0lXMVQtdS1MR1d2SVZqdDVr?oc=5",
       "source": "Press Information Bureau",
       "sourceDomain": "pib.gov.in",
-      "topic": "Delimitation & Census",
+      "topic": "State Assemblies",
       "publishedAt": "2026-12-12T12:55:00.000Z",
-      "articleUrl": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2348833",
-      "thumbnail": "https://static.pib.gov.in/WriteReadData/userfiles/image/2026/dec/image003_20261212182832_525d2a.jpg"
+      "articleUrl": "https://www.pib.gov.in/PressReleseDetailm.aspx?PRID=2348833",
+      "thumbnail": "https://www.pib.gov.in/pib.gov.in/images/indian-emblem.png"
+    },
+    {
+      "id": "168f020364eca986",
+      "title": "UP Assembly passes resolution backing women's quota, delimitation bills",
+      "url": "https://news.google.com/rss/articles/CBMi6wFBVV95cUxNU1BjVUZGaXF6WDdEaFR0RHJMVlZOM3ljaHFId0ozdEdJc3NLZlNldnFwUFpsdGNRVzR2cXc5VVVyZHdjejBJVEdOVUhsdkttMWNKQnFmc0U0RDRlTGZOWEpEcHhTTzd0MGdmazUxRGNBaHpQaTY4MEFvd0t1TUFXVTRyQ29RLVo2UHBWRjFmZnVkQktxc1ZSR2NXMUNHRHU3UUxKaUNjczBjZDJKaTdlS2VueGVPcW1fSmRmeU9Oc3NwRl9NRGRtWU1nMEFZb2Rsc05hNDhBcjRKLU1GeTAzMWVaWGhvaE9VdlQw0gHwAUFVX3lxTFA2Wk5CazNGQjFocUt3MjdCTDhVRENkUVpoS1dBZWNUbjFxX1AwSjZWY0FzWVNnb3A0WnZhWHdwWGNTSl9oUkVLb2J5c3R3eERyYWdZTmRWYWpiTEZ4Qlp6R0U0LTNZUlE3Y1U2YTl5aF8xYU91Z0xrOXNmRjJBSmNHWWZkWVRhRlVzejBUdXF1d3lTMDFVRUZGZ01NTzdjTDBIdjVnakI0eVc3WTBkRG10bTdBallrTS16em1GSlJVem5YT2d1Nkgwa1dJN0xYSXF3RndITUZ2S3h2dkVPdXFqT3ZmUVN6dHhkc2dkSWszeg?oc=5",
+      "source": "The Economic Times",
+      "sourceDomain": "m.economictimes.com",
+      "topic": "State Assemblies",
+      "publishedAt": "2026-12-12T12:50:59.000Z",
+      "articleUrl": "https://m.economictimes.com/news/india/uttar-pradesh-assembly-passes-womens-quota-and-delimitation-resolution-sp-members-walk-out/articleshow/136681033.cms",
+      "thumbnail": "https://img.etimg.com/thumb/width-1200,height-900,imgsize-295968,resizemode-75,msid-136681033/news/india/uttar-pradesh-assembly-passes-womens-quota-and-delimitation-resolution-sp-members-walk-out.jpg"
     },
     {
       "id": "a61a09aa72c70623",
@@ -256,53 +300,10 @@
       "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQS0RPNkZCa3BtZ0N6cnZoZjhGNXJBWHBkRVlpMUoyVDRQYmUwZjl5bzZ4bWJ2ZVA4TDhsbGdJOGVPbDA4MkZRZFpVOFpWYktUdEFIZl9PaFlZMUlBNlNhamxGRmwyU083SHBpQ1JtRmhURnBGY0VReFB2bk1VUF85WS02c0ZySVR3a3ZudmpKdWJaLVF1YWFjbEJhZEZheVZCMXF30gGqAUFVX3lxTFBOUHpCd3hwaTZKZEtSSzFSOWJqT2xSWDAzN096NG9aTGRmS3N2V0JJTXp4V1NqQVk1YzJhVGU5ZlZjVFF3NWdPRXhrMGpKUmVDM1Z4ZThGOWprNjhTOTNfdHpLblV6RnRYZ2hVeWxjRl9Dal9aZG1LeGd3aVBvVjdyTmJ5QTdyQ0cwd19wQ1NRREhFZnAzeVRXdkVuRk12dlZxeFhvVFNDdUdB?oc=5",
       "source": "Frontline Magazine",
       "sourceDomain": "frontline.thehindu.com",
-      "topic": "Delimitation & Census",
+      "topic": "State Assemblies",
       "publishedAt": "2026-12-12T12:38:57.000Z",
       "articleUrl": "https://frontline.thehindu.com/politics/delimitation-commission-two-year-deadline/article71803983.ece",
       "thumbnail": "https://fl-i.thgim.com/public/incoming/48gisa/article71804022.ece/alternates/LANDSCAPE_1200/Slogans%20in%20Delhi"
-    },
-    {
-      "id": "3aaa165958e16b06",
-      "title": "President Murmu gives assent to bills for fresh delimitation to implement women’s reservation law",
-      "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPXzZPQWxpNERqTVNTVHV3MDRBT2IxdjNSV3R3Z0p0QUZucW1RNGloakgwM2pNMnhkSjJ1dGtCNlJIRGJ4TTMybHhoZXB1b0lwNGg5bVRrdGozbzV5dmZUOF9yekYwSnVoWGNkWmJCdjc0ZFBuNE0tVkc1YzRrdUYwRjFLRU5kcWlfY3g5THhlUWd3NE5KVExUa1BjR25ZRWhNM2g1ZG53QkhhbGpKcnfSAbQBQVVfeXFMUDVNeWNUa0NnYWVuNWR5SnM0ZVZ2Ri1hNGVJVm00bkxMdzIzbnkzd1NieU1mQk1McjJTWU43ZjVvSjVYTFNjR3gxdFo3YWtXTkI0bURXTWM1WkM0WXE0WDlOM1dsOFRwbFNuUnpYRVV6WXFQSkxHZElWaG13UFhWZGFSNFRtZGhKSkNMTGdfVTR0cmt0M1VXMVdzazdSR1lnQ3JwejRGdEtoQ0MzZWtfNjgtMHdJ?oc=5",
-      "source": "The Hindu",
-      "sourceDomain": "thehindu.com",
-      "topic": "Delimitation & Census",
-      "publishedAt": "2026-12-12T12:21:26.000Z",
-      "articleUrl": "https://www.thehindu.com/news/national/president-murmu-gives-assent-to-delimitation-bills/article71807725.ece",
-      "thumbnail": "https://th-i.thgim.com/public/incoming/wnmrd7/article71807726.ece/alternates/LANDSCAPE_1200/PTI12_11_2026_000173B.jpg"
-    },
-    {
-      "id": "a4973943d03371c7",
-      "title": "Can delimitation change political equations? The case from Assam, where it was done in 2023",
-      "url": "https://news.google.com/rss/articles/CBMiiwJBVV95cUxNWC05NFV3SDAzdUE2UUtUVkd0RUxIbVdXNHR2RWJzT3dtcU0xeGI4ZTgtTm83R19fQ1dOLTFRbjdGMmk2TjBIRG1wWUVleVlMMnNEcVNxNkJNdkhBVnhSS3pXbDJBaURZS0ltb2t4NlhuVHhKTFJnRXFEMmZnSkJibUhDcjBTZFZkU0lRZHV3N0h2dFhiVGlQMExNd1Ftclk1WDdGeUZ0ZHk4bTBMZ20xQ0RmaFJvMVdkRkdNU2FsUXpxUXNqQmtzaU1McEZCSG9NdXEwVFdRMGxrRldpQUlRY1FqRnowTUdSb0c4TUwxYjJ3aXhQQWRBWm1wODZ4b3NTVFVYeDdYaEhxLW8?oc=5",
-      "source": "Dailyhunt",
-      "sourceDomain": "m.dailyhunt.in",
-      "topic": "State Assemblies",
-      "publishedAt": "2026-12-12T10:49:53.000Z",
-      "articleUrl": "https://m.dailyhunt.in/news/india/english/the+telegraph-epaper-thtlgrph/can+delimitation+change+political+equations+the+case+from+assam+where+it+was+done+in+2023-newsid-n736573668",
-      "thumbnail": "https://assets-news-bcdn.dailyhunt.in/cmd/resize/1200x630_75/fetchdata20/images/69/2e/a7/692ea7164afa55a48e391ed491d341e182fbd655586a3ff33105459c264dfc0e.webp"
-    },
-    {
-      "id": "151236f66e81490b",
-      "title": "Delimitation 2026: Legislative Haste, Federal Costs and Democratic Risks",
-      "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxPRVRSQnFRRGl6eTZEMnY0bERWbHhnSXI5UUFVVzQwaUl1SmsxQ292bjFiUnNCb1NJYVNDdHRPRnNWaXZrWU5mZ1llUWdrQ3VCcTBKRUtzR1dBUTJ2UGZSbVVTQWJjUU52Z1FLVWd2TVd6V05USVJfQVVWZGxTeDNhMlpkVFp3ZTJwMGVLcE1ydE9iSjF4ZmpaWDJVNVkyd241UEdhWVBIX2tzY29PVHY2RndNOVRIZWZraTNyOGxB0gHEAUFVX3lxTE9zWkFKNFB2enl5Y2xfN0ZoaUdnVldWSWV0RzY2TUhtdlZWLVFJU040TVpiVXZTRlZfQ1RoU3RBeExSaDlIano5WW9BRl9FWWw5QV9QZ3VmNk5pcmdVVGpsV24yVndxdGRjS0kzQWNFVm9hVVIxNkhZdGxVV2xlUjZGYTlKaGtScU1SQnNzczFCY0YxMFJZQklfU2pVQ1FIVTRuMG9kY0pEb2piYVFDVVptVy1LWWRDM2ZaSTVHMG95eEc2ajE?oc=5",
-      "source": "Frontline Magazine",
-      "sourceDomain": "frontline.thehindu.com",
-      "topic": "State Assemblies",
-      "publishedAt": "2026-12-12T06:12:45.000Z",
-      "articleUrl": "https://frontline.thehindu.com/politics/delimitation-bill-lok-sabha-assemblies-census-2027-federalism/article71805095.ece",
-      "thumbnail": "https://fl-i.thgim.com/public/incoming/xdicie/article71805273.ece/alternates/LANDSCAPE_1200/amit-shah-delimitation.jpg"
-    },
-    {
-      "id": "e051c0f27a77be99",
-      "title": "Tripura Assembly ratifies women's reservation and delimitation Bills during the 11th special session",
-      "url": "https://news.google.com/rss/articles/CBMi9wFBVV95cUxNc3lwUGpEdzRkZkYtWFNiWS1HdWhIVGIyRWNDcHRnemI4OTVfc2x6ZFNmMGlYTUtxYjR2OVdSeFFSLXNpZG9ET0lKT0NGZHdhenNhODJiU3ZUN3ZjVVh5LUhTZThwWFJ5Y2lIV3Bjd1R2ZzhIdndmVjZjcHZIc2twQzZFMk50MUs3ZnNlZll6TlhhNkRiRTRUdEE2VFZfSzdvSi1MWENnS0FyYXdfZWR6Q3ZfZkc1T0lvMmtBcEQ1RTgxWTFlb2V1YllqenlrUXVyU1kwNWRsX1JzR2haRXVGRnBWUF94cEdvekFteVpJZ193aFczU1hj?oc=5",
-      "source": "ANI News",
-      "sourceDomain": "aninews.in",
-      "topic": "State Assemblies",
-      "publishedAt": "2026-12-11T14:38:00.000Z",
-      "articleUrl": "https://www.aninews.in/news/national/general-news/tripura-assembly-ratifies-womens-reservation-and-delimitation-bills-during-the-11th-special-session20261211200837/"
     }
   ]
 }
