@@ -1,7 +1,27 @@
 {
-  "updatedAt": "2026-12-15T10:13:07.679Z",
-  "sourceCount": 4,
+  "updatedAt": "2026-12-16T06:01:55.014Z",
+  "sourceCount": 1,
   "items": [
+    {
+      "id": "df1356cd9f12d0ec",
+      "title": "Why the rush to delimitation in the name of Women’s Reservation: asks Alka Lamba",
+      "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPQ1ZJbHJZVGhfVm0wZ2tSY1Z3U2taSkpmdFpmaTJ5YWlRcUZTLTNrYVdZdmstbE5RekJnVUxRSDBTTWx5T3V1OGw2NU5JRE5uQXRqaWJKX1YyekZhUkJ3c0wyMkk5OXJhS05DR1ZXWmdod2NBcXpMaWJBWnJfRzFUUlRRX2V1aUxJSTlqZ3NreEU2QzhYRWJvYVVVODN3WXJSa0syOEZTUU1uTHBNanZTX1g1a3U?oc=5",
+      "source": "Cityairnews",
+      "sourceDomain": "cityairnews.com",
+      "topic": "Parliament & Women Quota",
+      "publishedAt": "2026-12-15T16:17:03.000Z",
+      "articleUrl": "https://www.cityairnews.com/content/why-the-rush-to-delimitation-in-the-name-of-womens-reservation-asks-alka-lamba",
+      "thumbnail": "https://www.cityairnews.com/uploads/images/image-750x-2026-12-15-09:46:13pm-6b2167cd0afe0.jpg"
+    },
+    {
+      "id": "1f3e1b1f256dd96b",
+      "title": "Delimitation, women’s reservation are epoch-changing Acts. Prepare for dynamic disruptions",
+      "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNcmpNc0xVMTJNbk9WUGliUEJQZ05nZ1VTOHM1Mlludmxpb000S0tsbWlka0hLZ0lZZjAzU2cyeWFISmVkbkM2YUVFNFpqZnBuU1Utb2JwbWRfWS1wNnI3dW9aNHlPSWtyQVV4ckNQWkJOVy1yV3h2OWRpeTI1MldpeVl2T0JySk9QWkM4VVQzMER4UdIBlwFBVV95cUxNcHFvRDA1cTBtZ2luMEFuT1dnczhQVUNRM2txVFFmNmU0M0F5NUgtVzJEOEM3TnRCWG56eDZEY3ROQk9pb3BLbmFnSFp6QkFheGJnTnAwM0Nub2ZnWC1wd2pfamxPUklURk5qNlZmNzZldEtVODZWcWlCTjgyU1VBTHBIUktQUFZHZmtfaWxPcUdMY21RbkJV?oc=5",
+      "source": "ThePrint",
+      "sourceDomain": "theprint.in",
+      "topic": "Parliament & Women Quota",
+      "publishedAt": "2026-12-15T09:50:30.000Z"
+    },
     {
       "id": "dd02f69d5fd87d34",
       "title": "More spending, little revenue: The Northeast’s fiscal dilemma",
@@ -54,7 +74,8 @@
       "sourceDomain": "echoofarunachal.in",
       "topic": "Finance Commission & Tax",
       "publishedAt": "2026-12-15T00:05:09.000Z",
-      "articleUrl": "http://echoofarunachal.in/news_details.php?nid=40384"
+      "articleUrl": "http://echoofarunachal.in/news_details.php?nid=40384",
+      "thumbnail": "https://www.echoofarunachal.in/admin/postimages/a43a07e8f1c8ff59e3a5275b64c5f18d.gif"
     },
     {
       "id": "a84b8b44b868aea6",
@@ -97,7 +118,8 @@
       "sourceDomain": "arunachal24.in",
       "topic": "Finance Commission & Tax",
       "publishedAt": "2026-12-14T15:47:11.000Z",
-      "articleUrl": "https://arunachal24.in/arunachal-dy-cm-seeks-enhanced-central-support-for-infrastructure-in-pre-budget-meeting/"
+      "articleUrl": "https://arunachal24.in/arunachal-dy-cm-seeks-enhanced-central-support-for-infrastructure-in-pre-budget-meeting/",
+      "thumbnail": "https://arunachal24.in/wp-content/uploads/2026/12/Arunachal-Dy-CM-Seeks-Enhanced-Central-Support-for-Infrastructure-in-Pre-Budget-Meeting.jpg"
     },
     {
       "id": "252f885da6b04a9b",
@@ -218,17 +240,6 @@
       "thumbnail": "https://assets-news-bcdn.dailyhunt.in/cmd/resize/1200x630_75/fetchdata20/images/a3/d1/80/a3d1803ef6b0406a7ab8e2b8e1a333a8e6165aa5befe4d0d0b338d4e6d42250b.webp"
     },
     {
-      "id": "2ec962c367a70f31",
-      "title": "Delimitation Bill 2026: President Droupadi Murmu gives assent to amendment linked to women's reservation",
-      "url": "https://news.google.com/rss/articles/CBMi8wFBVV95cUxQUWpXZEpYUFU0VXN3R3Y4Rl85aFRycEstamxQc1Z6U21wVXBISWVXbThxcG9OWUZKak8zeUdDbG02MGVGanh2UERhOUdTZXNzcURROWwzSVByRlFCcURMX0lZVE1iQklrcWtEVXBaVWxtVzBwUFFRTFBzOEdSODc2VDhHakU3bFdPVTlyT1d6dktyS2kyUlp5Zkhndm11UFVSY1djQU1qd3ZNNVlERXhFcENUbU1qeGNEdV9QQlRGUzlIdF9vLWZHTXNuWXA0QmZFM3M0VFBwWmNWUEl1aGRXRW1HLXFLZDVMRFltT3M4RksyVUnSAfgBQVVfeXFMTkZMUjlUamJqVDhXU0pkUERMNmUyV0l0czN5NGl6U2g3SzY3QlZSVExFU1dwZ0I2blhTYzBEdUd5Z2dSaUlOR1piVjZsS0t4ODBoUnpoSzltQm5pdUoxTVlQSDRXaUtFMHhtcXJLT3NHVHo0d3pKSHYtaEhhU2RYMVhYWjF5RUJQc0RIdUZXalpjZ0RtZ2xRVnZ5LTZ6ZGdCR2ZqcE11Wk9uakJZZHY2NV9YaU02OEJGelFFRjZyYWxBYjhUZlI4YU5VSU5vMlpGRmFqZUlTSWNQMlFFUlcwOWlNbGYtTC1wOHQ1cEs3Q25xeGNGeldjbFk?oc=5",
-      "source": "Business Today",
-      "sourceDomain": "businesstoday.in",
-      "topic": "Parliament & Women Quota",
-      "publishedAt": "2026-12-12T13:00:05.000Z",
-      "articleUrl": "https://www.businesstoday.in/india/story/delimitation-bill-2026-president-droupadi-murmu-gives-assent-to-amendment-linked-to-womens-reservation-572864-2026-12-12",
-      "thumbnail": "https://akm-img-a-in.tosshub.com/businesstoday/images/story/202612/6b1d3d0f6514c-president-droupadi-murmu-has-given-her-assent-to-the-constitution-132nd-amendment-bill--2026-122446105-16x9.png"
-    },
-    {
       "id": "c677776e1d40cc07",
       "title": "Delimitation and Women Reservation",
       "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE81cVBmTE9OVTVGX04za1BVdFdUaVd0V0F3Nm9WSzdURXVUZThyN2VGRnQ3Vnl4bENBcXlBb2hKdUNRY0JXelFodUlLLVktRXVpMjhjdWR0aFNUYUFJT2ZMZkJ2dTFHWWIz?oc=5",
@@ -249,16 +260,6 @@
       "publishedAt": "2026-12-12T12:38:57.000Z",
       "articleUrl": "https://frontline.thehindu.com/politics/delimitation-commission-two-year-deadline/article71803983.ece",
       "thumbnail": "https://fl-i.thgim.com/public/incoming/48gisa/article71804022.ece/alternates/LANDSCAPE_1200/Slogans%20in%20Delhi"
-    },
-    {
-      "id": "c3acc0bb89adb34e",
-      "title": "President Murmu gives assent to delimitation, two other bills linked to women’s reservation",
-      "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxNTXFOLWtfaEpLYjhfS2d3WlpjVGJad05Oc0k4ZFFxcnpleTRQa1RNeXlYRHBDR1BpakMwQnFRSHVoN2JWdk1nTHFGN1c1YUY4NzR0bFhmUVZQdzYxTDhYVko5d0dPbFZCRHBNOTlyaF9qNDFrSy1oYkdQaERtUWVMVEttNENnSFF5Z0VmWXhndkxWeUZnYjhPaEVxdGpIa2d4UlBiSEp6T0ZEUm14SGg0VTlQeWdfTWtNQnFGYV9abG1VTXNmc3o3eENZWHUtU2xSNjRUNjcyb9IB3AFBVV95cUxNQ0FRcVNpQnc0anJHLXQwNXp6WndBRE80MUdkSFd2eHRJOTduQUFRYkZ3Z0g4OW43NEhtZ1RXMkFIdVBsOWpIZWNiWm1SMTl6RC05S0JTazJMUktNYmpRZVJJOElQclJJM01IRy1fcnpJaEVZZV8xOHpyOEFaZlVuTGg5MjlxZ3YwR1pBYWFmTWx2RlN6dFRPejJLV1dMLTRrMjE4UThUY29lRWtMMnRqLUFTdm1WQUV3TlI0M2lRR1FZTzB1R0NWOUE3blB4aDNnZWxLaWI2X3gwbjFG?oc=5",
-      "source": "The Statesman",
-      "sourceDomain": "thestatesman.com",
-      "topic": "Parliament & Women Quota",
-      "publishedAt": "2026-12-12T12:33:00.000Z",
-      "articleUrl": "https://www.thestatesman.com/india/president-murmu-gives-assent-to-delimitation-two-other-bills-linked-to-womens-reservation-1503673757.html"
     },
     {
       "id": "3aaa165958e16b06",
