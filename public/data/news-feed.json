@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-18T17:47:04.267Z",
-  "sourceCount": 4,
+  "updatedAt": "2026-12-19T05:31:37.691Z",
+  "sourceCount": 2,
   "items": [
     {
       "id": "7b604d1ce69fba1e",
@@ -9,7 +9,9 @@
       "source": "India Today",
       "sourceDomain": "indiatoday.in",
       "topic": "Parliament & Women Quota",
-      "publishedAt": "2026-12-18T02:19:05.000Z"
+      "publishedAt": "2026-12-18T02:19:05.000Z",
+      "articleUrl": "https://www.indiatoday.in/india/video/karnataka-cabinet-opposes-delimitation-law-and-supports-womens-reservation-quota-ytvd-3063726-2026-12-18",
+      "thumbnail": "https://akm-img-a-in.tosshub.com/indiatoday/images/video/202612/karnatakasupportswomensquota-s0-original-sixteen-to-nine.jpg?VersionId=pKvs7UCPMXDhk3ZCT6NKhJpu3iXlqHHm"
     },
     {
       "id": "a6e8bb1d8d817b21",
@@ -72,7 +74,9 @@
       "source": "TheWire.in",
       "sourceDomain": "m.thewire.in",
       "topic": "Delimitation & Census",
-      "publishedAt": "2026-12-16T15:30:45.000Z"
+      "publishedAt": "2026-12-16T15:30:45.000Z",
+      "articleUrl": "https://m.thewire.in/article/government/the-850-seat-lok-sabha-and-the-myths-that-support-it-six-fallacies-about-delimitation-debunked/amp",
+      "thumbnail": "https://m.thewire.in/sortd-service/imaginary/v22-01/jpg/large/high?url=dGhld2lyZS1pbi1wcm9kLXNvcnRkL21lZGlhYjc1ZGIxYTAtZjk2NS0xMWYxLTgyNTItMTE3ZDNlNmY0NTA4LndlYnA="
     },
     {
       "id": "bfd8ca51f01231c1",
@@ -90,7 +94,7 @@
       "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxQYlQwd0dQS01xNnZ0MS1oWmY3cTdrRkJWaUY1MENkQnlZQUt6ZktzNzNVSktESkJPNzFDVVcwRi1oNWY1SDZEYkU1YzNJb2ZvaWVWbl9xbXNnTUprU3JtZ1RIVEdxRUE5Y24tOElhYjlpSkMwZWRxUThyaXJXOXhfTldtd1JBYjJ5djRYUlM1MnY3bnBvV0VXOHFVWjRkN1RwQ1JBUVBBNm1CVm0w?oc=5",
       "source": "The Policy Edge",
       "sourceDomain": "policyedge.in",
-      "topic": "Delimitation & Census",
+      "topic": "Parliament & Women Quota",
       "publishedAt": "2026-12-16T11:33:59.000Z",
       "articleUrl": "https://www.policyedge.in/p/inquiry-insights-indias-delimitation-question-who-gains-from-lok-sabha-expansion",
       "thumbnail": "https://www.policyedge.in/images/og-image.png"
@@ -102,7 +106,9 @@
       "source": "Countercurrents",
       "sourceDomain": "countercurrents.org",
       "topic": "Parliament & Women Quota",
-      "publishedAt": "2026-12-16T10:56:21.000Z"
+      "publishedAt": "2026-12-16T10:56:21.000Z",
+      "articleUrl": "https://countercurrents.org/2026/12/dismantling-democracy-through-delimitation-unacceptable-womens-reservation-must-strengthen-not-weaken-federalism/",
+      "thumbnail": "https://countercurrents.org/wp-content/uploads/2026/12/delimitation-bill-1.jpg"
     },
     {
       "id": "df1356cd9f12d0ec",
@@ -114,17 +120,6 @@
       "publishedAt": "2026-12-15T16:17:03.000Z",
       "articleUrl": "https://www.cityairnews.com/content/why-the-rush-to-delimitation-in-the-name-of-womens-reservation-asks-alka-lamba",
       "thumbnail": "https://www.cityairnews.com/uploads/images/image-750x-2026-12-15-09:46:13pm-6b2167cd0afe0.jpg"
-    },
-    {
-      "id": "1f3e1b1f256dd96b",
-      "title": "Delimitation, women’s reservation are epoch-changing Acts. Prepare for dynamic disruptions",
-      "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNcmpNc0xVMTJNbk9WUGliUEJQZ05nZ1VTOHM1Mlludmxpb000S0tsbWlka0hLZ0lZZjAzU2cyeWFISmVkbkM2YUVFNFpqZnBuU1Utb2JwbWRfWS1wNnI3dW9aNHlPSWtyQVV4ckNQWkJOVy1yV3h2OWRpeTI1MldpeVl2T0JySk9QWkM4VVQzMER4UdIBlwFBVV95cUxNcHFvRDA1cTBtZ2luMEFuT1dnczhQVUNRM2txVFFmNmU0M0F5NUgtVzJEOEM3TnRCWG56eDZEY3ROQk9pb3BLbmFnSFp6QkFheGJnTnAwM0Nub2ZnWC1wd2pfamxPUklURk5qNlZmNzZldEtVODZWcWlCTjgyU1VBTHBIUktQUFZHZmtfaWxPcUdMY21RbkJV?oc=5",
-      "source": "ThePrint",
-      "sourceDomain": "theprint.in",
-      "topic": "Parliament & Women Quota",
-      "publishedAt": "2026-12-15T09:50:30.000Z",
-      "articleUrl": "https://theprint.in/opinion/delimitation-womens-reservation-dynamic-disruptions/3127075/",
-      "thumbnail": "https://staticprintenglish.theprint.in/wp-content/uploads/2026/12/Delimitation-bill-in-Rajya-Sabha.jpg"
     },
     {
       "id": "dd02f69d5fd87d34",
@@ -241,7 +236,7 @@
       "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxNZ0xVT2FySXJmSkQyM1V3VUwxSzRvOUZZdFFpdDBscThBZVRLMm1lVWVuVjFUVmxQMkptRWRPOVloOFJhTWQzaGNIR016eVJxdTNLbDlMZHk5eXlkaUZGOUU3S3NyTmJ6b2Y2TGdXdl9jXzFmYVJ6MG03R1h3R1JBMVFrT0ZzR1BuQW10dFloaHpVSGdVdXhRRzVOd2FCRktseEo2Z2pXY09BalR6WWZHTGVwZG5ZQXpZYndBdDduVVYxWFFzaWNpNkZ3?oc=5",
       "source": "The Hindu",
       "sourceDomain": "thehindu.com",
-      "topic": "Delimitation & Census",
+      "topic": "State Assemblies",
       "publishedAt": "2026-12-14T11:34:58.000Z",
       "articleUrl": "https://www.thehindu.com/infographics/2026-12-14/delimitation-bill-decoded-bigger-lok-sabha-india-political-map-redrawn/index.html",
       "thumbnail": "https://www.thehindu.com/incoming/71813764-doc88qlj6bdqep182idkhyfjpeg"
@@ -263,7 +258,7 @@
       "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE4ybWdkSzdSUnlpSzhQTlg0ZU5IUkRxa29lalZ4bXBLMGwwN2JTdU4tdEhxU082aEVxVUlqMlpjOWhIU2dwcWhBcWRRbDR1bGVocHVxMnF6SDI3bHFZa0t5cFhtZzg?oc=5",
       "source": "Britannica",
       "sourceDomain": "britannica.com",
-      "topic": "Delimitation & Census",
+      "topic": "State Assemblies",
       "publishedAt": "2026-12-14T08:00:00.000Z",
       "articleUrl": "https://www.britannica.com/topic/Delimitation-in-India"
     },
@@ -298,6 +293,17 @@
       "publishedAt": "2026-12-12T12:55:00.000Z",
       "articleUrl": "https://www.pib.gov.in/PressReleseDetailm.aspx?PRID=2348833",
       "thumbnail": "https://www.pib.gov.in/pib.gov.in/images/indian-emblem.png"
+    },
+    {
+      "id": "168f020364eca986",
+      "title": "UP Assembly passes resolution backing women's quota, delimitation bills",
+      "url": "https://news.google.com/rss/articles/CBMi6wFBVV95cUxNU1BjVUZGaXF6WDdEaFR0RHJMVlZOM3ljaHFId0ozdEdJc3NLZlNldnFwUFpsdGNRVzR2cXc5VVVyZHdjejBJVEdOVUhsdkttMWNKQnFmc0U0RDRlTGZOWEpEcHhTTzd0MGdmazUxRGNBaHpQaTY4MEFvd0t1TUFXVTRyQ29RLVo2UHBWRjFmZnVkQktxc1ZSR2NXMUNHRHU3UUxKaUNjczBjZDJKaTdlS2VueGVPcW1fSmRmeU9Oc3NwRl9NRGRtWU1nMEFZb2Rsc05hNDhBcjRKLU1GeTAzMWVaWGhvaE9VdlQw0gHwAUFVX3lxTFA2Wk5CazNGQjFocUt3MjdCTDhVRENkUVpoS1dBZWNUbjFxX1AwSjZWY0FzWVNnb3A0WnZhWHdwWGNTSl9oUkVLb2J5c3R3eERyYWdZTmRWYWpiTEZ4Qlp6R0U0LTNZUlE3Y1U2YTl5aF8xYU91Z0xrOXNmRjJBSmNHWWZkWVRhRlVzejBUdXF1d3lTMDFVRUZGZ01NTzdjTDBIdjVnakI0eVc3WTBkRG10bTdBallrTS16em1GSlJVem5YT2d1Nkgwa1dJN0xYSXF3RndITUZ2S3h2dkVPdXFqT3ZmUVN6dHhkc2dkSWszeg?oc=5",
+      "source": "The Economic Times",
+      "sourceDomain": "m.economictimes.com",
+      "topic": "State Assemblies",
+      "publishedAt": "2026-12-12T12:50:59.000Z",
+      "articleUrl": "https://m.economictimes.com/news/india/uttar-pradesh-assembly-passes-womens-quota-and-delimitation-resolution-sp-members-walk-out/articleshow/136681033.cms",
+      "thumbnail": "https://img.etimg.com/thumb/width-1200,height-900,imgsize-295968,resizemode-75,msid-136681033/news/india/uttar-pradesh-assembly-passes-womens-quota-and-delimitation-resolution-sp-members-walk-out.jpg"
     }
   ]
 }
