@@ -1,7 +1,17 @@
 {
-  "updatedAt": "2026-12-21T05:58:41.443Z",
+  "updatedAt": "2026-12-21T21:12:50.903Z",
   "sourceCount": 4,
   "items": [
+    {
+      "id": "bfd8ca51f01231c1",
+      "title": "Delimitation and Women’s Reservation: What the New Laws Mean for India’s Electoral System",
+      "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNcWJQOUlJWEpOZGNfMWlkRlZJNUtWZ1k4cVNNalFzNThCNVdpUmp4RUJDSjk1NDJXQmRqaG5mU2ZVWlJzRHZUSGgxRDUta3lzTi1RUk9fWTE0TUxSZmtXR0JZT3NrMlNnaFFXLVVMTFN1Ql9tNGJSdDhFc2pXU09GVlFwN1UzMThSVWQwSF95MTA5b2YxcVFEUFc1SUZRZHNyS2FOLUNBRXBFRElsaUZQSEpB?oc=5",
+      "source": "DD News",
+      "sourceDomain": "ddnews.gov.in",
+      "topic": "Delimitation & Census",
+      "publishedAt": "2026-12-21T15:32:50.000Z",
+      "articleUrl": "https://ddnews.gov.in/en/delimitation-and-womens-reservation-what-the-new-laws-mean-for-indias-electoral-system/"
+    },
     {
       "id": "c1b27a716147c166",
       "title": "Will Delimitation Of Lok Sabha Constituencies Be Done Before 2029 Polls?",
@@ -155,16 +165,6 @@
       "thumbnail": "https://cms.thewire.in/wp-content/uploads/2026/12/download-10-1200x600.webp"
     },
     {
-      "id": "bfd8ca51f01231c1",
-      "title": "Delimitation and Women’s Reservation: What the New Laws Mean for India’s Electoral System",
-      "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNcWJQOUlJWEpOZGNfMWlkRlZJNUtWZ1k4cVNNalFzNThCNVdpUmp4RUJDSjk1NDJXQmRqaG5mU2ZVWlJzRHZUSGgxRDUta3lzTi1RUk9fWTE0TUxSZmtXR0JZT3NrMlNnaFFXLVVMTFN1Ql9tNGJSdDhFc2pXU09GVlFwN1UzMThSVWQwSF95MTA5b2YxcVFEUFc1SUZRZHNyS2FOLUNBRXBFRElsaUZQSEpB?oc=5",
-      "source": "DD News",
-      "sourceDomain": "ddnews.gov.in",
-      "topic": "Parliament & Women Quota",
-      "publishedAt": "2026-12-16T12:42:25.000Z",
-      "articleUrl": "https://ddnews.gov.in/en/delimitation-and-womens-reservation-what-the-new-laws-mean-for-indias-electoral-system/"
-    },
-    {
       "id": "8efe0940677ef181",
       "title": "[Inquiry & Insights] India's Delimitation Question: Who Gains from Lok Sabha Expansion?",
       "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxQYlQwd0dQS01xNnZ0MS1oWmY3cTdrRkJWaUY1MENkQnlZQUt6ZktzNzNVSktESkJPNzFDVVcwRi1oNWY1SDZEYkU1YzNJb2ZvaWVWbl9xbXNnTUprU3JtZ1RIVEdxRUE5Y24tOElhYjlpSkMwZWRxUThyaXJXOXhfTldtd1JBYjJ5djRYUlM1MnY3bnBvV0VXOHFVWjRkN1RwQ1JBUVBBNm1CVm0w?oc=5",
@@ -187,6 +187,16 @@
       "thumbnail": "https://countercurrents.org/wp-content/uploads/2026/12/delimitation-bill-1.jpg"
     },
     {
+      "id": "1f3e1b1f256dd96b",
+      "title": "Delimitation, women’s reservation are epoch-changing Acts. Prepare for dynamic disruptions",
+      "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNcmpNc0xVMTJNbk9WUGliUEJQZ05nZ1VTOHM1Mlludmxpb000S0tsbWlka0hLZ0lZZjAzU2cyeWFISmVkbkM2YUVFNFpqZnBuU1Utb2JwbWRfWS1wNnI3dW9aNHlPSWtyQVV4ckNQWkJOVy1yV3h2OWRpeTI1MldpeVl2T0JySk9QWkM4VVQzMER4UdIBlwFBVV95cUxNcHFvRDA1cTBtZ2luMEFuT1dnczhQVUNRM2txVFFmNmU0M0F5NUgtVzJEOEM3TnRCWG56eDZEY3ROQk9pb3BLbmFnSFp6QkFheGJnTnAwM0Nub2ZnWC1wd2pfamxPUklURk5qNlZmNzZldEtVODZWcWlCTjgyU1VBTHBIUktQUFZHZmtfaWxPcUdMY21RbkJV?oc=5",
+      "source": "ThePrint",
+      "sourceDomain": "theprint.in",
+      "topic": "Parliament & Women Quota",
+      "publishedAt": "2026-12-15T09:50:30.000Z",
+      "articleUrl": "https://theprint.in/opinion/delimitation-womens-reservation-dynamic-disruptions/3127075/"
+    },
+    {
       "id": "dd02f69d5fd87d34",
       "title": "More spending, little revenue: The Northeast’s fiscal dilemma",
       "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxNNXFkUE9ycG54bVlJX2ppTGtKeGY1dVpROWxYMFNIeDFXQ1BSQkYyRWxZOGU1QjEwVXhqNEt6NlVKZjhtQml4Vi1tSy00cEZZeVlDamlqOHlRUFZZaXNfdGxwT2RDcVR1S0l2c1k1VnB3Wjh1d3EtY3RhVFkxSDFnMGotbjFiTWVTbGk1VjI0elVxV1BjTVg1VVdYcXc3dw?oc=5",
@@ -207,17 +217,6 @@
       "publishedAt": "2026-12-15T06:15:39.000Z",
       "articleUrl": "https://www.socialnews.xyz/2026/12/14/arunachal-in-pre-budget-meet-seeks-special-funds-for-strategic-rail-projects-airport-upgrade/",
       "thumbnail": "https://s3.socialnews.xyz/wp-content/uploads/2026/12/14/202612144047575.jpg"
-    },
-    {
-      "id": "5d0dbcd5ee31c499",
-      "title": "Women's Reservation, 50% Seat Expansion and Delimitation: Three Major Laws Receive Presidential Assent",
-      "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPQUI0aTg1d2FkZURWUUo4LUwwX3VWdkNaeVg3Q3pZTGlEYVI1c2NGMld2QjVoWG9NZGlDSl9ZM3JmaXNITkZvWENxVDYwUzlWU1lNaWpJZ0JXZGphc3VPWVp5OFJLQ3VlSnNKUUF2elFIMWpnLXZNb3FjOHNka0w1Y0lnZmc4UGVfVk1QN0pFM0VSZw?oc=5",
-      "source": "SCC Online",
-      "sourceDomain": "scconline.com",
-      "topic": "Delimitation & Census",
-      "publishedAt": "2026-12-15T04:30:40.000Z",
-      "articleUrl": "https://www.scconline.com/blog/post/2026/12/15/women-reservation-delimitation-acts-2026/",
-      "thumbnail": "https://blog-images.scconline.com/blobblogscconl28830c17bf/blog/wp-content/uploads/2026/12/Women-Reservation-Delimitation-Acts-2026.jpg"
     },
     {
       "id": "c2044e35380ea46d",
