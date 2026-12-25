@@ -1,7 +1,18 @@
 {
-  "updatedAt": "2026-12-24T19:01:54.338Z",
-  "sourceCount": 2,
+  "updatedAt": "2026-12-25T06:38:14.165Z",
+  "sourceCount": 4,
   "items": [
+    {
+      "id": "f30fecdb899251aa",
+      "title": "Narendra Modi’s BJP Wants the Keys to Every Constituency",
+      "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQTWtVeS1TUDN0b25OZUVJX05FeTdqb3lIUkVXQjdnTER6OXVwUGZOZzU5VGtua1ZjdEMzSFdIZW1oQ1hkV2lQRWEzYzFZWTRiZC1VQTM3V1M3WHIxcTIxNThRSVdyQW5FVC1zMUtRZmVET3M4a2xmMFNhcHBCTjliWVVvSXBuM3VpODZTbnpwdy1XOTJXMHFfZUc4Y2gtcTc1aVBVLVZ2b0tWSjg?oc=5",
+      "source": "Fair Observer",
+      "sourceDomain": "fairobserver.com",
+      "topic": "Delimitation & Census",
+      "publishedAt": "2026-12-24T10:57:00.000Z",
+      "articleUrl": "https://www.fairobserver.com/world-news/india-news/narendra-modis-bjp-wants-the-keys-to-every-constituency/",
+      "thumbnail": "https://www.fairobserver.com/wp-content/uploads/2026/12/India-map-1.jpg"
+    },
     {
       "id": "4b6398968ca1ee69",
       "title": "How delimitation handed Jammu to the BJP in 2024",
@@ -94,7 +105,7 @@
       "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxNNlhKYW55UHhKRG54OGtySHBMNHNUTGRWb2xnWjdjYWhveTlGRkNXbURaQURubXNYRldwMTNOeEVseDZ3QnVpM1RpMEFQV1FNZk9OVTlxbnZ0U1h0THVLVFVzOGhpQ1FjckhON0FudDVLdFdsX2dIWHFKUEFENUpYbnJ3TnNRdEhlWUdYZndhZGI2RXphTVlzNThOVUZTNDlXelc2YmNxNHlpTnpxVlVJRzlYcUszRHE4Q0xTWDRvN3F4d9IBzwFBVV95cUxPLXpKbklsYmR4MU1HUnYweXBULVc0cFNfOUFUOWlEYmI0UEZIVFJSYkwwMWxoVVExZ0VNdDB4QkFLeG9IdmZGRzV3ZTJ3UlJwbHVsNFpXLTBHbTYxbVUxRjBURk45Nm81RGxoNVU5VFlZRHAxNWxEVHlFZjVWa0JmdVBZa1FlamxSQWN2cFpHcG1tZFY1Zkk4czdVbmhNY3UyMGhCZUEybHFJR2l1ZUVuNWplZGhFVlNDOHQ2SHlWQ2w1TnB1UFVabkNiMDE0dms?oc=5",
       "source": "The Leaflet",
       "sourceDomain": "theleaflet.in",
-      "topic": "Parliament & Women Quota",
+      "topic": "Delimitation & Census",
       "publishedAt": "2026-12-20T06:09:34.000Z",
       "articleUrl": "https://theleaflet.in/opinion/delimitation-under-the-cover-of-womens-reservation-hollows-out-the-cause-of-womens-empowerment",
       "thumbnail": "https://cf-images.assettype.com/theleaflet%2F2026-07-11%2Feoa4bh3k%2FChatGPT-Image-Jul-11-2026-055425-PM.png?w=1200&ar=40%3A21&auto=format%2Ccompress&ogImage=true&mode=crop&enlarge=true&overlay=false&overlay_position=bottom&overlay_width=100"
@@ -120,17 +131,6 @@
       "publishedAt": "2026-12-18T02:19:05.000Z",
       "articleUrl": "https://www.indiatoday.in/india/video/karnataka-cabinet-opposes-delimitation-law-and-supports-womens-reservation-quota-ytvd-3063726-2026-12-18",
       "thumbnail": "https://akm-img-a-in.tosshub.com/indiatoday/images/video/202612/karnatakasupportswomensquota-s0-original-sixteen-to-nine.jpg?VersionId=pKvs7UCPMXDhk3ZCT6NKhJpu3iXlqHHm"
-    },
-    {
-      "id": "9cf6c38d9713e949",
-      "title": "Delimitation panel faces mathematical hurdle over 50% Lok Sabha seat hike",
-      "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxNNE5GSE8wTnZYZUpVVkxYdVU5bUNReDN3aHVWd2tjYkl4WU5SSWxWQ19SRlNGbDNEVUVjS29Dc3N5Ulo3bVlXNTM5TFlkSzJwR0tCSmI5V0EwZlRtR1BUaHVKVWdIc0JKTnJYRzZwb0lPWWZjVWZDNVpPV0NubTRSM3prMlNpMC1TeVF4STVfb0Q4Y2dFSm9KVDVnMUVIZnFVTzBCTnpfdThRbDhKVG9kc0psa0tvU1Z6cjEzTmdzVdIBxAFBVV95cUxPVXJJWUVzZ0FkdVlJQm5vYXRfWnNlTjVyWGlwWDZzZXVfYWNVajVxdWtLTXd3ZDNPLXZmeVZxS2lha2NQYldJWUFqR25NdVdGalF4eVJzZ2VPaFdHQjRBbm9JSnFlaWppaUxpeUp1RDJqaGNtbXhGQ21Ea0RzZnFmc2ljRV8wWUg2dVZWb05QbEU2UTFMRnNYenhBb0pOb3F2N21zSjFnZnM3dnNGVE80Ymk2UUZKYWptNEdmNVlUVDB2d29L?oc=5",
-      "source": "India Today",
-      "sourceDomain": "indiatoday.in",
-      "topic": "Delimitation & Census",
-      "publishedAt": "2026-12-17T14:37:01.000Z",
-      "articleUrl": "https://www.indiatoday.in/india/story/lok-sabha-delimitation-fractional-seats-50-percent-expansion-ptag-3063482-2026-12-17",
-      "thumbnail": "https://akm-img-a-in.tosshub.com/indiatoday/images/story/202612/delimitation-panel-faces-mathematical-hurdle-over-50-lok-sabha-seat-hike-173608166-16x9_0.jpg?VersionId=U40xd75AQkYrupwmcSR2PhOREyCUB5ih"
     },
     {
       "id": "a6e8bb1d8d817b21",
@@ -185,6 +185,17 @@
       "publishedAt": "2026-12-16T16:49:11.000Z",
       "articleUrl": "https://theprint.in/india/bjp-using-womens-reservation-as-pretext-to-push-political-agenda-through-delimitation-shobha-ojha/3128784/",
       "thumbnail": "https://staticprintenglish.theprint.in/wp-content/uploads/2023/06/theprint_default_image_new.jpg"
+    },
+    {
+      "id": "8efe0940677ef181",
+      "title": "[Inquiry & Insights] India's Delimitation Question: Who Gains from Lok Sabha Expansion?",
+      "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxQYlQwd0dQS01xNnZ0MS1oWmY3cTdrRkJWaUY1MENkQnlZQUt6ZktzNzNVSktESkJPNzFDVVcwRi1oNWY1SDZEYkU1YzNJb2ZvaWVWbl9xbXNnTUprU3JtZ1RIVEdxRUE5Y24tOElhYjlpSkMwZWRxUThyaXJXOXhfTldtd1JBYjJ5djRYUlM1MnY3bnBvV0VXOHFVWjRkN1RwQ1JBUVBBNm1CVm0w?oc=5",
+      "source": "The Policy Edge",
+      "sourceDomain": "policyedge.in",
+      "topic": "Parliament & Women Quota",
+      "publishedAt": "2026-12-16T11:33:59.000Z",
+      "articleUrl": "https://www.policyedge.in/p/inquiry-insights-indias-delimitation-question-who-gains-from-lok-sabha-expansion",
+      "thumbnail": "https://www.policyedge.in/images/og-image.png"
     },
     {
       "id": "dd02f69d5fd87d34",
