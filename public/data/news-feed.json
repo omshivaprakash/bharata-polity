@@ -1,7 +1,29 @@
 {
-  "updatedAt": "2026-12-31T06:58:41.172Z",
-  "sourceCount": 4,
+  "updatedAt": "2026-12-31T20:02:06.427Z",
+  "sourceCount": 3,
   "items": [
+    {
+      "id": "b8953dc35368c788",
+      "title": "Centre constitutes Delimitation Commission to redraw Lok Sabha, Assembly constituencies",
+      "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxNNkVMdGwtXzBjQV9DWUR6WVpOWFBCUVlGNVlsZXdGQlRqckNIS2UybE5iS3BfeUN1aGFwdmN4dVR1MWI5OG9kZ3FvaWdWc0F6bU9kR1VKZjdaVllfUGNNUTd4SW9RT1kwaklBRnhQVFQ4Skk0NEpRQjNUVnZJcDQ5a1Y0LVI3SVJmTnpfY3JQNGhDVDFZVWNhTl8zR3d0cXlxdVZaUVJlQ3VzV0JUd2FhZHRHZGtvV192ZWxDbXZpUmN6ZnZT?oc=5",
+      "source": "The South First",
+      "sourceDomain": "thesouthfirst.com",
+      "topic": "State Assemblies",
+      "publishedAt": "2026-12-31T12:31:50.000Z",
+      "articleUrl": "https://thesouthfirst.com/beyond-south/centre-constitutes-delimitation-commission-to-redraw-lok-sabha-assembly-constituencies/",
+      "thumbnail": "https://static.thesouthfirst.com/wp-content/uploads/2026/07/Lok-Sabha-1-1.jpg"
+    },
+    {
+      "id": "9fda978ba22464ab",
+      "title": "India sets up commission to redraw country's electoral map",
+      "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxONWw5dHVwRmdoNVFzTEN3eHQ3a2hibEp6NzF3SkVuSEoybmlNVHFBTFNFcGNxMFcwcGI2bEdOZThYNnFYWDVENDg2b2hjbGpsVHVqTU9mZ3I2UFFlV1o4VnZBWV9JYVV6S0NRRTlfQjcwS1B4X2lYemtQd09ldWdyMFRjMVZreUZxMHdVM1NvYjFfQ18w0gGUAUFVX3lxTE9Jc2ppY2tES0F6cDRHbnktRmtCSU5uOV9tVzRkNTRzUkw5NFprZENzbjZYQUl2ZVhKU3paTWh5T0R4bzRNR0RsOVZ4LW5yTkxCcXg4UHF6MWxLRU5zWTkxcGlCZm5LVlFNMkN3QkdRdHVKanpjX0xRb19LblY3Q3dzbWx2bDhiczF2VlBJZlk3QUFDUmQ?oc=5",
+      "source": "DW.com",
+      "sourceDomain": "dw.com",
+      "topic": "Delimitation & Census",
+      "publishedAt": "2026-12-31T08:26:21.000Z",
+      "articleUrl": "https://www.dw.com/en/india-sets-up-commission-to-redraw-countrys-electoral-map/a-80323490",
+      "thumbnail": "https://static.dw.com/image/80112915_6.jpg"
+    },
     {
       "id": "4a5aaaf22b8d98c7",
       "title": "Fifth Delimitation Commission gets two years to redraw India's electoral map",
@@ -35,15 +57,25 @@
       "thumbnail": "https://img.etimg.com/thumb/width-1200,height-900,imgsize-263426,resizemode-75,msid-137186650/news/new-updates/who-is-justice-satish-chandra-sharma-what-is-his-power-as-delimitation-commission-of-india-chairman-and-how-will-he-redraw-lok-sabha-seats.jpg"
     },
     {
-      "id": "9fda978ba22464ab",
-      "title": "India sets up commission to redraw country's electoral map",
-      "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxONWw5dHVwRmdoNVFzTEN3eHQ3a2hibEp6NzF3SkVuSEoybmlNVHFBTFNFcGNxMFcwcGI2bEdOZThYNnFYWDVENDg2b2hjbGpsVHVqTU9mZ3I2UFFlV1o4VnZBWV9JYVV6S0NRRTlfQjcwS1B4X2lYemtQd09ldWdyMFRjMVZreUZxMHdVM1NvYjFfQ18w0gGUAUFVX3lxTE9Jc2ppY2tES0F6cDRHbnktRmtCSU5uOV9tVzRkNTRzUkw5NFprZENzbjZYQUl2ZVhKU3paTWh5T0R4bzRNR0RsOVZ4LW5yTkxCcXg4UHF6MWxLRU5zWTkxcGlCZm5LVlFNMkN3QkdRdHVKanpjX0xRb19LblY3Q3dzbWx2bDhiczF2VlBJZlk3QUFDUmQ?oc=5",
-      "source": "DW.com",
-      "sourceDomain": "dw.com",
+      "id": "0c637283cdefc0c5",
+      "title": "Centre constitutes Delimitation Commission to redraw boundaries of Lok Sabha and State Assembly constituencies",
+      "url": "https://news.google.com/rss/articles/CBMi_gFBVV95cUxPLWJERUc1UFlqOEVwX1RhM2lXcmVReHFuaHNtNXhORGdiN2wtZXVUeXZmZHpxODJEWV9NUTlnZHAteERxWFM2R3ZhOWl4cVlxSnZ5MFlsQ19iX2ZMSWVfNTNZbkxhMHpjdVBhVzQtQlI5cUsyV3I0VmpwUUtqVGRXd190Mm5JcmhHWGpzc3FXdzFrVk1iRnh6MWMxLXZDWnRZdkxUQzJsSnRMSlYzSHVjdWFVWDdUS2FmT0Jfbm5sM3g0MU4yeWVteFV3MUpzZVdTVEpUQ1dCMENPMGVORlE1ajBNWmQzczdvMkdWTWZmY19UX2k2ck1udWdNSnVUUQ?oc=5",
+      "source": "News On AIR",
+      "sourceDomain": "newsonair.gov.in",
       "topic": "Delimitation & Census",
-      "publishedAt": "2026-12-30T23:23:46.000Z",
-      "articleUrl": "https://www.dw.com/en/india-sets-up-commission-to-redraw-countrys-electoral-map/a-80323490",
-      "thumbnail": "https://static.dw.com/image/80112915_6.jpg"
+      "publishedAt": "2026-12-31T02:25:12.000Z",
+      "articleUrl": "https://newsonair.gov.in/centre-constitutes-delimitation-commission-to-redraw-boundaries-of-lok-sabha-and-state-assembly-constituencies-in-view-of-changes-in-population/"
+    },
+    {
+      "id": "a2046ef013cf001e",
+      "title": "At a Glance: New Delimitation Commission",
+      "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxOWDhLR2xwemhQeUNNaTRqc0Vva2FWa0FkSlNLRURoSlpQcno3bl9JMzRibllYelMxaUtKdVR5YmVQMlRadms0QXhDUTRISWVYelJGQlJuMjZXeWxkdkJ4bGswRTJVWjlaV0lMVWp5TmpXOGxfSk0yeVNwX1JwanAwaTctcXpWbmZ0enl3WUlFTQ?oc=5",
+      "source": "Governance Now",
+      "sourceDomain": "governancenow.com",
+      "topic": "Delimitation & Census",
+      "publishedAt": "2026-12-31T00:50:19.000Z",
+      "articleUrl": "http://www.governancenow.com/news/regular-story/at-a-glace-new-delimitation-commission",
+      "thumbnail": "https://governancenow.com/temp/parliament_3.jpg"
     },
     {
       "id": "e222e886c40f0194",
@@ -154,16 +186,6 @@
       "thumbnail": "https://images.indianexpress.com/2026/12/22-Karnataka-Assembly-delimitation-bill.jpg"
     },
     {
-      "id": "bfd8ca51f01231c1",
-      "title": "Delimitation and Women’s Reservation: What the New Laws Mean for India’s Electoral System",
-      "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNcWJQOUlJWEpOZGNfMWlkRlZJNUtWZ1k4cVNNalFzNThCNVdpUmp4RUJDSjk1NDJXQmRqaG5mU2ZVWlJzRHZUSGgxRDUta3lzTi1RUk9fWTE0TUxSZmtXR0JZT3NrMlNnaFFXLVVMTFN1Ql9tNGJSdDhFc2pXU09GVlFwN1UzMThSVWQwSF95MTA5b2YxcVFEUFc1SUZRZHNyS2FOLUNBRXBFRElsaUZQSEpB?oc=5",
-      "source": "DD News",
-      "sourceDomain": "ddnews.gov.in",
-      "topic": "Delimitation & Census",
-      "publishedAt": "2026-12-21T15:32:50.000Z",
-      "articleUrl": "https://ddnews.gov.in/en/delimitation-and-womens-reservation-what-the-new-laws-mean-for-indias-electoral-system/"
-    },
-    {
       "id": "b6acf84c3be5e222",
       "title": "CM DR. RIO BRIEFS MEDIA ON BUDGET 2026-2027",
       "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTFBNZGd0bWtsc0w4R2FKcDNVSnJROWprZWpzNFZCNU40Zk9SYU5Yb0Z6YVdWRXRqczdhd0d3T0lmSWZYZXpkM2xCUmtVQld1cFdmMldiZmkybjBiQmJmSzBzTEhSWTBPMm5zSVE0SV9qLXUwd2s5aVdNUXlR?oc=5",
@@ -182,17 +204,6 @@
       "topic": "Parliament & Women Quota",
       "publishedAt": "2026-12-21T04:46:00.000Z",
       "articleUrl": "https://www.aninews.in/news/national/general-news/chhattisgarh-cm-sai-highlights-womens-reservation-delimitation-and-trade-deals-at-bjp-national-executive-meeting20261221101634/"
-    },
-    {
-      "id": "c1b27a716147c166",
-      "title": "Will Delimitation Of Lok Sabha Constituencies Be Done Before 2029 Polls?",
-      "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxPV1RJZnZTak9Nd01NazhGWGJ3MlN5Y3ozTHJvWUxWMW5fVFJxRk5PdDlON18wbWVoRWxVZ0lQdUl1dE1JcHFxaFRQSHZRNkgtckpSZng5aU9ucE9CYmgtZEhTdXBrYl93NER1TVNJVEp3cUg0elI1X3Bha0VWWkcxOFFQanBJYUhyd2gtWVZtTjlWWXZGUnRjZUJxUDdEOVFDRmw2OW15eWFQNTMwenBENUhtZ0VsVW95TDJ0OU1fMNIBwgFBVV95cUxQT3NSQ1J4aXZnczl4TnJndnZUaTFYRmlxbm5HWkxMNEp0VTRJNjdaMUo1M3VpSWpVcWdnMVpNc290NjQ1eUFCTWJiT2tXeG1Lbmw4YVhKaW93N1Ewa3JJQm5ia09OLTNJSmdNUTIxdEFmMFpwNXp1OHBZY0RQdVpDWW90RkJla2tjN19GOUtSLWl2S0ZIekpjbk03TkNLRFQ4YUZtWjVzeVpBUVdrM3ZxNDM4cVBzR0ZRZDQ4b0xzQTNkZw?oc=5",
-      "source": "Rediff.com",
-      "sourceDomain": "rediff.com",
-      "topic": "Delimitation & Census",
-      "publishedAt": "2026-12-21T04:34:03.000Z",
-      "articleUrl": "https://www.rediff.com/news/interview/will-delimitation-of-lok-sabha-constituencies-be-done-before-2029-polls/20261221.htm",
-      "thumbnail": "https://im.rediff.com/1200-630/news/2026/dec/01narendra-modi.jpg"
     },
     {
       "id": "7fadaa4fbdb4ec82",
@@ -291,17 +302,6 @@
       "publishedAt": "2026-12-15T04:06:07.000Z",
       "articleUrl": "https://m.dailyhunt.in/news/india/english/north+east+now-epaper-norteast/arunachal+chowna+mein+seeks+special+himalayan+package+higher+central+funding+ahead+of+union+budget-newsid-n736796379",
       "thumbnail": "https://assets-news-bcdn.dailyhunt.in/cmd/resize/1200x630_75/fetchdata20/images/42/9b/fb/429bfbaa9e2c88fca8d9d8dde5000e1065db0c21074f07388a865f528016b8fe.webp"
-    },
-    {
-      "id": "ba1bb8a295ad7884",
-      "title": "Mein seeks special funding package, major infrastructure push for Arunachal at pre-Budget consultation",
-      "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE00SjNmeE90M3pIYllMRzhDYzZhRkFWZ1pEdi1tQkt4dTBoVTZnREk3eFcwelltM1hLTWQwbGxQb0lWVmJoRG1Zby15TU9YNEpBaUt0cC14Q3ZHeTZPZEctSHFn?oc=5",
-      "source": "Echo Of Arunachal",
-      "sourceDomain": "echoofarunachal.in",
-      "topic": "Finance Commission & Tax",
-      "publishedAt": "2026-12-15T00:05:09.000Z",
-      "articleUrl": "http://echoofarunachal.in/news_details.php?nid=40384",
-      "thumbnail": "https://www.echoofarunachal.in/admin/postimages/a43a07e8f1c8ff59e3a5275b64c5f18d.gif"
     }
   ]
 }
