@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-31T20:02:06.427Z",
-  "sourceCount": 3,
+  "updatedAt": "2027-01-01T07:23:47.409Z",
+  "sourceCount": 4,
   "items": [
     {
       "id": "b8953dc35368c788",
@@ -12,6 +12,16 @@
       "publishedAt": "2026-12-31T12:31:50.000Z",
       "articleUrl": "https://thesouthfirst.com/beyond-south/centre-constitutes-delimitation-commission-to-redraw-lok-sabha-assembly-constituencies/",
       "thumbnail": "https://static.thesouthfirst.com/wp-content/uploads/2026/07/Lok-Sabha-1-1.jpg"
+    },
+    {
+      "id": "0cc8f62535361b03",
+      "title": "\"Shamefully celebrating betrayal\": Randeep Surjewala alleges 'revenge' on Karnataka over Rs 2,762 crore drought aid against Rs 22 thousand crore demand",
+      "url": "https://news.google.com/rss/articles/CBMitAJBVV95cUxQSGdac3hlZTBOSENCWmY5YWtfcEhVMWZJaUJjYWMwbGJPSUJHSE0yLTU3cVFmVEJYbzhIclpLUXRSaHRTek53bGhMU2lzbTZlVFV2MnNXVHU1dk51dVBSZlMxM0pMVWVFS0pBTU1jeUxwTXJ2Zkh0d190YXRWeXVWdWxhZUVjUXZQV0NPTWFzNG1NSEZjcnZaZXkwcnhDUTNqNGcwTFdGWlVDWjJQb3NISnU3aWE5Zmk0b1VjLWJkQ0pBaGdhZ3RGUzUzOXowenVKWHpjdzdaWVY4eFdMUFZBeWxGRGk1dlVXdlMzaVAxTC1KSVJOZ2R3STlRYUdrTWJIZU9VdXhSOFVCYXBEZDcwZ1ZMNU1jbE5wOGxiOGtpeF9ybExrY3F3QnJ5dmJlTHdnM25tcA?oc=5",
+      "source": "ANI News",
+      "sourceDomain": "aninews.in",
+      "topic": "Finance Commission & Tax",
+      "publishedAt": "2026-12-31T08:49:00.000Z",
+      "articleUrl": "https://www.aninews.in/news/national/general-news/shamefully-celebrating-betrayal-randeep-surjewala-alleges-revenge-on-karnataka-over-rs-2762-crore-drought-aid-against-rs-22-thousand-crore-demand20261231141925/"
     },
     {
       "id": "9fda978ba22464ab",
@@ -291,17 +301,6 @@
       "publishedAt": "2026-12-15T06:15:39.000Z",
       "articleUrl": "https://www.socialnews.xyz/2026/12/14/arunachal-in-pre-budget-meet-seeks-special-funds-for-strategic-rail-projects-airport-upgrade/",
       "thumbnail": "https://s3.socialnews.xyz/wp-content/uploads/2026/12/14/202612144047575.jpg"
-    },
-    {
-      "id": "c2044e35380ea46d",
-      "title": "Arunachal: Chowna Mein seeks special Himalayan package, higher central funding ahead of Union Budget",
-      "url": "https://news.google.com/rss/articles/CBMimAJBVV95cUxPd2dNYnEzX2dWYjNESDVMaTYwSXUwaFIzTGJhMFVfTnJZQ3ZNRy0yelFHSmh3ZFAzbkR5eGUtY0JtRHRZY3pObHpyaS1mZEVhT3pRQW9RRkQwNHhyck1nQ1FHOVE4eGZqUEJlYVpTOEctVmNpejFYNVhBNXJkMkkyNkM4Z1dpMEhWYkNGb25QUDdEYy1kYUVnSmxYRTM0YVJFZGdOLW1zYTZLOEhkdEExMkZveHpYWWFvM1IzSUNTVGhobTE5VkR6S05xYXBrTGpGbVBIUkVtWU5qcURMNXFzcDJaNWdFVVpFXzVPTDFYdnpLM0FrNmtnd2dYYXItRXJHZGlxZnBPZ0c3S1FfR25tUG14ajJqZG80?oc=5",
-      "source": "Dailyhunt",
-      "sourceDomain": "m.dailyhunt.in",
-      "topic": "Finance Commission & Tax",
-      "publishedAt": "2026-12-15T04:06:07.000Z",
-      "articleUrl": "https://m.dailyhunt.in/news/india/english/north+east+now-epaper-norteast/arunachal+chowna+mein+seeks+special+himalayan+package+higher+central+funding+ahead+of+union+budget-newsid-n736796379",
-      "thumbnail": "https://assets-news-bcdn.dailyhunt.in/cmd/resize/1200x630_75/fetchdata20/images/42/9b/fb/429bfbaa9e2c88fca8d9d8dde5000e1065db0c21074f07388a865f528016b8fe.webp"
     }
   ]
 }
