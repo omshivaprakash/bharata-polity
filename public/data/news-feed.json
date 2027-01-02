@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-01T20:12:33.914Z",
+  "updatedAt": "2027-01-02T06:53:43.116Z",
   "sourceCount": 4,
   "items": [
     {
@@ -9,8 +9,19 @@
       "source": "News On AIR",
       "sourceDomain": "newsonair.gov.in",
       "topic": "Delimitation & Census",
-      "publishedAt": "2027-01-01T18:07:21.000Z",
+      "publishedAt": "2027-01-01T23:42:51.000Z",
       "articleUrl": "https://newsonair.gov.in/centre-constitutes-delimitation-commission-to-redraw-boundaries-of-lok-sabha-and-state-assembly-constituencies-in-view-of-changes-in-population/"
+    },
+    {
+      "id": "2f42b88d96089742",
+      "title": "DELIMITATION AND WOMEN’S RESERVATION BILLS",
+      "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxPOGpjdVF6QTE3RUk3THhxbjZwR0dOSXRRMEg1OTg5SjdPdlZZQl9rNFpVOFRTOG1kUjE2NXQzOXFJTElFYkd6cHd5YzNnQzFZTHpMcWNrU3RFZU1iWnM5Nzlra3Zhc2RERlRQamxPZk5EZmFYR0tGbkx1WEh3Y3VxV0VCbw?oc=5",
+      "source": "The Indian Panorama",
+      "sourceDomain": "theindianpanorama.news",
+      "topic": "Parliament & Women Quota",
+      "publishedAt": "2027-01-01T20:36:48.000Z",
+      "articleUrl": "https://www.theindianpanorama.news/delimitation-and-womens-reservation-bills/",
+      "thumbnail": "https://www.theindianpanorama.news/wp-content/uploads/2027/01/60-1.jpg"
     },
     {
       "id": "d1ca86b3312c4437",
@@ -257,17 +268,6 @@
       "publishedAt": "2026-12-20T08:14:16.000Z",
       "articleUrl": "https://www.indiatoday.in/india/video/prime-minister-modi-felicitated-for-passage-of-womens-reservation-and-delimitation-bills-ytvd-3065259-2026-12-20",
       "thumbnail": "https://akm-img-a-in.tosshub.com/indiatoday/images/video/202612/modihonoured-s0-original-sixteen-to-nine.jpg?VersionId=ATQJUywkcVIExqRX3KtPE9GasfmOzt8c"
-    },
-    {
-      "id": "7b604d1ce69fba1e",
-      "title": "Karnataka cabinet to oppose delimitation law and back women's reservation quota in special session - India Today",
-      "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxOTkNLbU1RMmJra19kZUs1allNVFo1Z0VlaGU3a3k2TF8xRmZyZnduVmtFTGtiamxDX3VnTUE0WXBRT3gzbFRkbXNUNW5zMkJsdFA4RFRwRGJEaU9TZUhvRkh0cTF0QVVoTDJzZ1VrVExuYmRpRFRxR3Vwa0J6OWlTTktjV1A1aFZtR01zQ1lxM1Z5Sm13VjBoZ0l4a2Jwd2ZnTW52YnpTMVpBcGZqX3F2bl8yUHduNnZibVBMODVvVkNWenY2cnRvNGhFT1ZNaFd4cTRWZzV6bG5ld9IB3wFBVV95cUxPd2ZpbmlJQ2dBcXp6Vnhwc2htTndHa01JQTRmRUEteTFfY1dPZjFweTdOaWtKVU1vTmlvT2poX2VFR0NxTi00aHpsMHl1MDZLMDFxVmw1eWVMSTVUYnhSSS1GRko4Qk10a0JNUko5MVFWYkhza001ZmNhamZDWGZPSkduT29SeVVlenBueEtMRHh4OU5aUnREdlB2d1NjcVNpSTZZMGgyazYzMGVDSTBOdjVGaDVZeXZQanQ1SFJnMUY2WWJEQWRWaEU5d05NMmZETk50VVZPcXFKSWdFS2o4?oc=5",
-      "source": "India Today",
-      "sourceDomain": "indiatoday.in",
-      "topic": "Parliament & Women Quota",
-      "publishedAt": "2026-12-18T02:19:05.000Z",
-      "articleUrl": "https://www.indiatoday.in/india/video/karnataka-cabinet-opposes-delimitation-law-and-supports-womens-reservation-quota-ytvd-3063726-2026-12-18",
-      "thumbnail": "https://akm-img-a-in.tosshub.com/indiatoday/images/video/202612/karnatakasupportswomensquota-s0-original-sixteen-to-nine.jpg?VersionId=pKvs7UCPMXDhk3ZCT6NKhJpu3iXlqHHm"
     },
     {
       "id": "a6e8bb1d8d817b21",
